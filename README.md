@@ -1,21 +1,16 @@
-# KEO-UDVI-EBP (V15.7.4-FINALE)
+# KEO-UDVI-EBP V15.7.4-FINALE — version publique (2026-12-11)
 
-## 📌 Présentation
-Ce dépôt contient l'architecture complète du système KEO-UDVI-EBP, un cadre méthodologique et de sécurité conçu pour encadrer l'usage de l'Intelligence Artificielle dans un contexte médico-social (Balise Psy).
+Partage public : attestations externes retirées (acte officiel, liasse, synthèse de campagne) ;
+les PDF dérivés du maître restent dans `compatible/` ; aucun identifiant personnel ni secret réel.
+Conditionnement en ZIP dans ZIP.
 
-## 📦 Contenu de l'archive
-L'archive ZIP déposée contient les 5 piliers de l'architecture :
-- **KEO-UDVI-EBP_V15.7.4-FINALE** : Le Master Prompt (le texte fondateur).
-- **KEO_CUSTOM_INSTRUCTIONS** : Les instructions personnalisées (cadre déontologique et garde-fous).
-- **KEO_SKILL** : Les compétences (fiches PSY 001 à 030 et MS 001 à 060).
-- **KEO_PLUGINS** : Les modules d'extension.
-- **KEO_AGENT** : Les workflows d'orchestration.
+| ZIP interne | Rôle |
+|---|---|
+| `KEO-UDVI-EBP_maitre-master.zip` | Maître texte unique ; audit ; `compatible/` (2 PDF dérivés + `.txt` obsolète) |
+| `keo-skill-competence-skills.zip` | Compétence / Skill |
+| `keo-custom-instructions-instructions-personnalisees.zip` | 36 plateformes, variantes, multi-ia |
+| `keo-plugins-briques-plugins.zip` | Gabarits A2A / MCP / OpenAPI (stubs non déployés) |
+| `keo-agent-orchestration-workflows-agents.zip` | Agent / workflows / orchestration / sécurité |
+| `keo-memoire-knowledge-connaissances.zip` | 12 connaissances unifiées |
 
-*(Note : Le rapport de validation technique PDF a été envoyé séparément par mail aux destinataires concernés).*
-
-## 🛡️ Philosophie
-*L'IA prépare. L'humain décide.*
-Ce projet ne pose aucun diagnostic, ne prescrit rien, et oriente systématiquement vers des professionnels humains en cas de crise. Il agit comme un filtre de sécurité.
-
-## 🔒 Confidentialité
-Ce dépôt est public. Toute diffusion externe nécessite l'accord de la direction de Balise Psy.
+Règles : un seul maître ; `MONO_IA` par défaut ; attestations externes `[RAPPORTÉ — NON REPRODUIT]` ; hash ≠ chiffrement ≠ signature.
