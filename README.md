@@ -29,4 +29,6 @@ Le 2026-12-13, les contrôles structurels ont été rejoués dans un répertoire
 
 ## Licence
 
-L'archive et ses six ZIP internes ne contiennent pas de fichier de licence. La licence du dépôt canonique du maître n'est pas incluse dans cette archive et sa portée sur les autres paquets n'est pas établie ici. La disponibilité publique du dépôt ne constitue pas à elle seule une autorisation générale de réutilisation.
+Le contenu de ce dépôt (archive `iZqojhNDhmHpdXZN.zip` et ses six ZIP internes, fichiers `.github/`, manifestes) est placé par son auteur sous licence **Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)**, la même que le dépôt canonique du maître [`av974/Keo-udvi-ebp`](https://github.com/av974/Keo-udvi-ebp). Texte officiel : [`LICENSE`](LICENSE) — <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.
+
+La licence porte sur le droit d'auteur ; elle ne constitue ni validation clinique, ni certification, ni affiliation. Le cadre est fourni « tel quel », sans garantie (section 5 du `LICENSE`).
