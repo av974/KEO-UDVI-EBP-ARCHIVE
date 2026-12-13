@@ -19,7 +19,9 @@ Règles : un seul maître ; `MONO_IA` par défaut ; attestations externes `[RAPP
 
 `iZqojhNDhmHpdXZN.zip` est la seule copie des six paquets dans ce dépôt. Ne pas extraire les ZIP internes ici : cela créerait des copies parallèles susceptibles de diverger. Le manifeste racine donne leurs empreintes complètes.
 
-`.github/keo-mcp/keo_mcp_server.py` est un serveur MCP local en STDIO, en lecture seule et sans accès réseau. Il lit directement l’archive, mais n'est ni lancé ni configuré automatiquement : le client MCP de l'utilisateur doit l'enregistrer. Les fichiers contenus dans les ZIP ne sont pas chargés automatiquement par Copilot comme instructions, agent ou skill. Les intégrations A2A/MCP/OpenAPI du paquet Plugins restent des gabarits non déployés.
+`.github/agents/keo-udvi-ebp.agent.md` déclare le serveur `keo-local` dans `mcp-servers`. La [documentation GitHub sur la configuration des agents personnalisés](https://docs.github.com/en/copilot/reference/custom-agents-configuration#mcp-server-configuration-details), consultée le 2026-12-13, indique que les outils MCP déclarés dans ce profil peuvent être utilisés par l'agent cloud. Le démarrage effectif du serveur lors d'une tâche avec cet agent reste **[NON TESTÉ]**. Pour tout autre client MCP, il faut enregistrer le serveur manuellement.
+
+Le profil agent et `.github/copilot-instructions.md` sont présents hors des ZIP : Copilot coding agent peut appliquer les instructions du dépôt et le profil KEO lorsqu'il est utilisé. Les fichiers contenus dans les ZIP ne sont pas chargés automatiquement comme profil agent, instructions ou skill. La [documentation GitHub sur les instructions du dépôt](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) a été consultée le 2026-12-13. Les intégrations A2A/MCP/OpenAPI du paquet Plugins restent des gabarits non déployés.
 
 ## Contrôles reproduits
 
