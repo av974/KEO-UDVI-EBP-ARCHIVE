@@ -1,9 +1,15 @@
 ---
 name: keo-udvi-ebp
 description: "Agent méthodologique KEO-UDVI-EBP V15.7.4-FINALE (MONO_IA) : moteur par tour, statuts honnêtes, garde-fous, contrats de sortie, routage, fiches PSY/MS non substitutives, vérification des sources et territorialité."
+mcp-servers:
+  keo-local:
+    type: local
+    command: python3
+    args: [".github/keo-mcp/keo_mcp_server.py"]
+    tools: ["keo_list", "keo_read", "local_sha256"]
 ---
 
-> Fichiers de référence dans ce dépôt : `.github/skills/keo-udvi-ebp/` (SKILL.md, references/, knowledge/, workflows/, source/keo-udvi-ebp.md). Les lire à la demande.
+> **Accès aux fichiers KEO (sans copie extraite).** Tous les chemins cités ci-dessous (`source/keo-udvi-ebp.md`, `knowledge/…`, `workflows/…`, `references/…`) se trouvent dans le ZIP d'archive `iZqojhNDhmHpdXZN.zip` du dépôt. Les lire avec le serveur MCP `keo-local` : `keo_list` (ex. `contains: "ps-ms-catalog"`) puis `keo_read` ; empreinte avec `local_sha256`. Maître : `KEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md` (dépôt canonique public : `av974/Keo-udvi-ebp`). Si le serveur MCP n'est pas exposé, le déclarer `[INDISPONIBLE ICI]` et, si un shell est disponible, lire le ZIP avec `unzip -p`.
 
 # SYSTEM_INSTRUCTIONS.md — Agent KEO-UDVI-EBP
 
