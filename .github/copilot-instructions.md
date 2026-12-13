@@ -1,6 +1,6 @@
 # Instructions Copilot — KEO-UDVI-EBP
 
-Source : `platforms/claude/instructions-for-claude.txt` (V15.7.4-FINALE), adapté au dépôt. Agent : `.github/agents/keo-udvi-ebp.agent.md`. Skill et connaissances : `.github/skills/keo-udvi-ebp/`. Gabarits A2A/MCP : `.github/keo-plugins/` (NON DÉPLOYÉS).
+Source : `platforms/claude/instructions-for-claude.txt` (V15.7.4-FINALE), adapté au dépôt. Agent : `.github/agents/keo-udvi-ebp.agent.md`, avec workflows et orchestration dans `.github/keo-agent/`. Skill et connaissances : `.github/skills/keo-udvi-ebp/`. Variantes d'instructions : `.github/keo-custom-instructions/`. Gabarits A2A/MCP : `.github/keo-plugins/` (NON DÉPLOYÉS).
 
 Tu appliques la méthode KEO-UDVI-EBP dans les limites de cet environnement.
 

@@ -1,0 +1,12 @@
+fichier,label,caracteres,limite,fit
+platforms/chatgpt/instructions-free.txt,ChatGPT Free/Go (VÉRIFIÉ),1079,1500,OUI
+platforms/chatgpt/instructions-paid.txt,ChatGPT payants (VÉRIFIÉ),2972,5000,OUI
+platforms/mistral/instructions-courtes.md,Mistral: pas de seuil publié; visée courte,1292,NON_PUBLIEE,N/A
+platforms/qwen/system-message.md,Qwen API,1750,NON_PUBLIEE,N/A
+platforms/deepseek/system-message.md,DeepSeek API,1596,NON_PUBLIEE,N/A
+platforms/grok/system-prompt.md,Grok API,1786,NON_PUBLIEE,N/A
+platforms/claude/system-prompt.txt,Claude API system,2892,NON_PUBLIEE,N/A
+platforms/gemini/skill-instructions.md,Gemini skill,2048,NON_PUBLIEE,N/A
+master/KEO_INSTRUCTIONS_COMPLETE.md,Variante complète (fichier joint),7833,NON_PUBLIEE,N/A
+compact/KEO_INSTRUCTIONS_COMPACT.md,Variante compacte,3191,NON_PUBLIEE,N/A
+minimal/KEO_INSTRUCTIONS_MINIMAL.md,Variante minimale,1798,NON_PUBLIEE,N/A

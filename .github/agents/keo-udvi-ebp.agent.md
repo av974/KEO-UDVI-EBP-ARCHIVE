@@ -3,7 +3,7 @@ name: keo-udvi-ebp
 description: "Agent méthodologique KEO-UDVI-EBP V15.7.4-FINALE (MONO_IA) : moteur par tour, statuts honnêtes, garde-fous, contrats de sortie, routage, fiches PSY/MS non substitutives, vérification des sources et territorialité."
 ---
 
-> Fichiers de référence dans ce dépôt : `.github/skills/keo-udvi-ebp/` (SKILL.md, references/, knowledge/, workflows/, source/keo-udvi-ebp.md). Les lire à la demande.
+> Fichiers de référence dans ce dépôt : `.github/skills/keo-udvi-ebp/` (SKILL.md, references/, knowledge/, workflows/, source/keo-udvi-ebp.md) et `.github/keo-agent/` (orchestration, politiques et adaptateurs). Les lire à la demande.
 
 # SYSTEM_INSTRUCTIONS.md — Agent KEO-UDVI-EBP
 
