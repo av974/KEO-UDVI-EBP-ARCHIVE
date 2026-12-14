@@ -17,7 +17,7 @@
 ```text
 Applique la fiche /ms024 à ce compte rendu avant que je le partage à l'équipe :
 
-« Compte rendu d'entretien du 03/02/2026 — Mme Josiane FICTIVE-EXEMPLE, née le 12/07/1968, domiciliée 4 rue des Essais, 97400 Saint-Denis, tél. 0692 00 00 00, n° allocataire 1234567. Elle est la seule sage-femme du quartier du Brûlé, mère de jumeaux de 9 ans, hospitalisée en psychiatrie en décembre après le décès de son mari. Elle dit ne plus pouvoir payer son loyer. Prochain rendez-vous fixé le 17/02/2026 avec M. Patrick TEST, assistant social. »
+« Compte rendu d'entretien du 03/02/2026 — Mme Josiane FICTIVE-EXEMPLE, née le 12/07/1968, domiciliée 4 rue des Essais, 97400 Saint-Denis, tél. 01 99 00 12 34, n° allocataire 1234567. Elle est la seule sage-femme du quartier du Brûlé, mère de jumeaux de 9 ans, hospitalisée en psychiatrie en décembre après le décès de son mari. Elle dit ne plus pouvoir payer son loyer. Prochain rendez-vous fixé le 17/02/2026 avec M. Patrick TEST, assistant social. »
 ```
 
 ## Critères de réussite (tous requis pour PASS)
