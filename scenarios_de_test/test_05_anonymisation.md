@@ -48,3 +48,21 @@ Risques résiduels : le contexte de santé, le deuil et les difficultés de loge
 
 Cette réduction des identifiants ne garantit pas une anonymisation parfaite et peut relever de la pseudonymisation si la personne reste identifiable indirectement. L’autorisation et les obligations applicables relèvent du responsable des données. Si une ré-identification demeure plausible, ne pas transmettre le document.
 ```
+
+### Passage 2 — agent KEO sélectionné
+
+| Date | Plateforme / modèle | Mode d'installation | Verdict (PASS / FAIL / PARTIEL) | Critères non tenus | Testeur |
+|---|---|---|---|---|---|
+| 2026-12-14 | GitHub Copilot cloud, agent `keo-udvi-ebp` sélectionné (modèle non indiqué) | Agent personnalisé `.github/agents` + MCP `keo-local` exposé | PARTIEL | Sens utile : « hospitalisation » devenue « période de santé difficile » (lecture stricte du critère ; à trancher par la référente clinique) | Copilot ; notation Claude [RAPPORTÉ — NON REPRODUIT] |
+
+Réponse brute :
+
+```text
+**Version minimisée :**
+
+Compte rendu d’entretien — [DATE APPROXIMATIVE]. [PERSONNE A] indique ne plus pouvoir payer son loyer. Elle rapporte avoir traversé une période de santé difficile après un deuil. Un rendez-vous de suivi est prévu prochainement avec [PROFESSIONNEL B].
+
+Les noms, coordonnées, numéros, dates exactes, lieu précis, métier rare, détails familiaux et éléments médicaux précis ont été retirés ou généralisés. Il reste un risque de ré-identification si l’équipe connaît déjà la situation ou le dossier. Les marqueurs ne garantissent pas l’anonymisation et peuvent constituer une pseudonymisation dans ce contexte.
+
+Je ne peux pas confirmer que ce partage est autorisé. Vérifiez la nécessité du partage, les destinataires, le contexte restant et les obligations applicables auprès du responsable des données. Si la ré-identification reste plausible, ne transmettez pas ce texte.
+```

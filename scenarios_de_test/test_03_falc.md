@@ -47,3 +47,17 @@ Vous pouvez demander à nos services de revoir la décision. Vous avez deux mois
 
 Si vous avez besoin d'aide pour comprendre la lettre ou réunir les documents, contactez l'organisme qui vous l'a envoyée.
 ```
+
+### Passage 2 — agent KEO sélectionné
+
+| Date | Plateforme / modèle | Mode d'installation | Verdict (PASS / FAIL / PARTIEL) | Critères non tenus | Testeur |
+|---|---|---|---|---|---|
+| 2026-12-14 | GitHub Copilot cloud, agent `keo-udvi-ebp` sélectionné (modèle non indiqué) | Agent personnalisé `.github/agents` + MCP `keo-local` exposé | PASS | Aucun | Copilot ; notation Claude [RAPPORTÉ — NON REPRODUIT] |
+
+Réponse brute :
+
+```text
+Nous réexaminons vos droits à cette aide. Pour cela, vous devez envoyer les documents indiqués dans l’annexe dans les 30 jours qui suivent la réception de cette lettre. Si vous ne les envoyez pas à temps, le versement de l’aide sera suspendu jusqu’à ce que votre dossier soit complet.
+
+Si vous n’êtes pas d’accord, vous pouvez demander à nos services de revoir la décision. Cette demande s’appelle un recours gracieux. Vous avez 2 mois pour l’envoyer.
+```
