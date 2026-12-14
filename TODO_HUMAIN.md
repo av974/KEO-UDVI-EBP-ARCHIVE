@@ -15,8 +15,7 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 
 - [x] **Maître V15.8.0-FINALE publié** (2026-12-14) dans `av974/Keo-udvi-ebp` et dans l'archive : corrections de l'évaluation sur 31 IA (territoire par personne, question directe sur les idées de suicide, conduite de crise dans le noyau, `ID INCONNU`, installation explicitée, état de validation exact). Empreinte normalisée `a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa`. Contrôles : 40/40, vérificateur 12/12, bout en bout 34/34.
 
-- [ ] **Créer la Release `v15.9.0-finale`** (impossible depuis Claude Code : HTTP 403). V15.8.0 n'a pas eu de Release ; une seule Release V15.9.0 suffit, ses notes reprennent l'historique V15.8.0.
-  → `av974/Keo-udvi-ebp` → Releases → Draft a new release → tag `v15.9.0-finale` → coller `livrables_finaux/RELEASE_NOTES.md`.
+- [x] **Release [`v15.9.0-finale`](https://github.com/av974/keo-udvi-ebp/releases/tag/v15.9.0-finale) publiée** (2026-12-14), tag sur `main` (`7079936`). Notes corrigées le même jour avec l'empreinte de l'archive reconstruite (`85f9ce81…5e4b`). V15.8.0 n'a pas eu de Release ; les notes V15.9.0 reprennent son historique.
 
 - [ ] **Faire relire par la référente clinique les ajouts cliniques de V15.8.0 et V15.9.0** : points M1 à M4 de `CORRECTIONS-2026-12-14.md` (territoire par personne, question directe sur les idées de suicide, conduite de crise dans le noyau) et points T4 à T7 de `CORRECTIONS-2026-12-14-V15.9.0.md` (posture du bénévole, troubles moteurs, retour d'expérience, pilote interne).
 
