@@ -1,0 +1,45 @@
+# KEO-UDVI-EBP V15.7.4-FINALE — mise à jour du 2026-12-14
+
+> Texte à coller dans la Release GitHub (`av974/Keo-udvi-ebp`, tag `v15.7.4-finale` → Edit), à la suite du texte existant.
+> La modification des Releases est bloquée depuis la session Claude Code (HTTP 403) : action manuelle.
+
+---
+
+## ➕ Mise à jour 2026-12-14 — archive d'installation, contrôles et licence
+
+### 📦 Archive d'installation (source unique, sans doublon)
+* Dépôt : [av974/KEO-UDVI-EBP-ARCHIVE](https://github.com/av974/KEO-UDVI-EBP-ARCHIVE)
+* `iZqojhNDhmHpdXZN.zip` — 1 856 680 octets — SHA-256 `c0eae67b7b5d8028005eab1f258a2195332d9dddc858f6578077ecc6af55d7ff`
+* Six paquets internes : maître, skill, instructions personnalisées (36 plateformes), agent/orchestration, connaissances (12 fichiers), plugins (gabarits A2A/MCP/OpenAPI). Empreintes complètes : `MANIFEST-ZIP.md`.
+* Le maître n'est pas extrait dans l'archive : sa copie canonique reste ce dépôt (`keo-udvi-ebp.md`).
+
+### 🤖 GitHub Copilot
+* Agent personnalisé : `.github/agents/keo-udvi-ebp.agent.md`
+* Instructions du dépôt : `.github/copilot-instructions.md`
+* Serveur MCP local réel : `.github/keo-mcp/keo_mcp_server.py` (STDIO, lecture seule, sans réseau ; outils `keo_list`, `keo_read`, `local_sha256`), déclaré dans le profil d'agent ; il lit directement le ZIP.
+
+### 🛠️ Correctifs
+* `MANIFEST-ZIP.md` : taille et SHA-256 du ZIP maître corrigés (1 455 802 octets, `f64a666b…`), empreintes complètes des 7 archives (PR #3).
+* README de l'archive : source unique, conditions d'activation, contrôles reproduits, limites (PR #3).
+* Licence **CC BY-NC-SA 4.0** ajoutée à l'archive, alignée sur ce dépôt.
+* Site vitrine : version source V15.7.4-FINALE et liens d'installation.
+
+### ✅ Contrôles exécutés (2026-12-13 et 2026-12-14)
+| Contrôle | Résultat |
+|---|---|
+| Skill | PASS 14/14 |
+| Agent | PASS 10/10 |
+| Plugins | PASS 10/10 |
+| Instructions (longueurs) | PASS 6/6 |
+| Serveur MCP local (client MCP officiel + JSON-RPC brut) | 3 outils ; empreinte du maître conforme |
+
+Reproduits indépendamment par Claude Code et par GitHub Copilot. Empreinte normalisée §7.2.1 du maître : `ced1b6571bd03ede5cd9c0f4211ff612b32db943e40bb12bbb334ee78e741650`.
+
+### ⚠️ Limites connues
+* Démarrage du serveur MCP par l'agent cloud Copilot : **NON TESTÉ** (test manuel requis).
+* A2A : gabarit uniquement, aucun serveur hébergé.
+* GitHub affiche « NOASSERTION » pour la licence : l'outil de détection de GitHub (Licensee 10.1.0) ne reconnaît que CC-BY-4.0, CC-BY-SA-4.0 et CC0-1.0 parmi les licences Creative Commons. Le fichier `LICENSE` est le texte officiel ; la licence s'applique.
+* Les tests sont structurels : ils ne valident ni le comportement dans les plateformes IA, ni une validation clinique.
+* Un hash n'est ni un chiffrement ni une signature.
+
+*Note déontologique : outil d'orientation et de méthode ; pas de diagnostic, pas de prescription, ne remplace jamais un professionnel ni un humain.*

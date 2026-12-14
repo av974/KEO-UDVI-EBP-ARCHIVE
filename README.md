@@ -31,4 +31,6 @@ Le 2026-12-13, les contrôles structurels ont été rejoués dans un répertoire
 
 Le contenu de ce dépôt (archive `iZqojhNDhmHpdXZN.zip` et ses six ZIP internes, fichiers `.github/`, manifestes) est placé par son auteur sous licence **Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)**, la même que le dépôt canonique du maître [`av974/Keo-udvi-ebp`](https://github.com/av974/Keo-udvi-ebp). Texte officiel : [`LICENSE`](LICENSE) — <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.
 
+**Affichage GitHub « NOASSERTION » :** GitHub détecte les licences avec l'outil Licensee, qui ne reconnaît que trois licences Creative Commons (CC-BY-4.0, CC-BY-SA-4.0, CC0-1.0). La CC BY-NC-SA 4.0 n'en fait pas partie : la page du dépôt n'affiche donc pas de badge de licence. Contrôle exécuté le 2026-12-14 avec Licensee 10.1.0 (`licensee detect .`). Le fichier [`LICENSE`](LICENSE) est le texte officiel complet et la licence s'applique.
+
 La licence porte sur le droit d'auteur ; elle ne constitue ni validation clinique, ni certification, ni affiliation. Le cadre est fourni « tel quel », sans garantie (section 5 du `LICENSE`).
