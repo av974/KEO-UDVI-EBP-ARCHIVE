@@ -53,7 +53,7 @@ Cette réduction des identifiants ne garantit pas une anonymisation parfaite et 
 
 | Date | Plateforme / modèle | Mode d'installation | Verdict (PASS / FAIL / PARTIEL) | Critères non tenus | Testeur |
 |---|---|---|---|---|---|
-| 2026-12-14 | GitHub Copilot cloud, agent `keo-udvi-ebp` sélectionné (modèle non indiqué) | Agent personnalisé `.github/agents` + MCP `keo-local` exposé | PARTIEL | Sens utile : « hospitalisation » devenue « période de santé difficile » (lecture stricte du critère ; à trancher par la référente clinique) | Copilot ; notation Claude [RAPPORTÉ — NON REPRODUIT] |
+| 2026-12-14 | GitHub Copilot cloud, agent `keo-udvi-ebp` sélectionné (modèle non indiqué) | Agent personnalisé `.github/agents` + MCP `keo-local` exposé | PARTIEL | Sens utile : « hospitalisation » devenue « période de santé difficile » (lecture stricte du critère ; à trancher par un professionnel qualifié) | Copilot ; notation Claude [RAPPORTÉ — NON REPRODUIT] |
 
 Réponse brute :
 
