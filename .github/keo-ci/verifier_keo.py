@@ -93,6 +93,20 @@ def check_activation():
           "manquants : " + ", ".join(bad) if bad else "6/6 + compétence keo-orchestration")
 
 
+def check_mistral_noyau(master):
+    """Le noyau §1 recopié dans l'agent et le workflow Mistral doit rester celui du maître."""
+    text = master.decode("utf-8")
+    start, end = text.find("[KEO-UDVI-EBP :: NOYAU"), text.find("[FIN NOYAU]")
+    noyau = text[start:end + len("[FIN NOYAU]")] if start >= 0 and end > start else None
+    files = ["keo-agent/main.py", "keo-workflow/apps/worker/src/worker/workflows/keo.py"]
+    bad = []
+    for rel in files:
+        p = os.path.join(ROOT, rel)
+        if os.path.isfile(p) and (noyau is None or noyau not in open(p, encoding="utf-8").read()):
+            bad.append(rel)
+    check("5g. Noyau §1 des agents Mistral = maître", not bad, "divergent : " + ", ".join(bad) if bad else "identique (ou fichiers absents)")
+
+
 def check_master_dimensions(master):
     size, lines = len(master), master.count(b"\n")
     check("2c. Maître — octets", size == MASTER_BYTES, f"{size}/{MASTER_BYTES}")
@@ -167,6 +181,7 @@ def main():
     check("4d. MCP — chemin hors dépôt refusé", replies.get(5, {}).get("isError") is True and "[BLOQUÉ]" in text(5), text(5))
 
     check_activation()
+    check_mistral_noyau(master)
 
     n_ok = sum(results)
     print(f"\nBilan : {n_ok}/{len(results)} contrôles réussis.")
