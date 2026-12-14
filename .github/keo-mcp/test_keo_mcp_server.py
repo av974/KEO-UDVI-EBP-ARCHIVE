@@ -13,6 +13,10 @@ SERVER = pathlib.Path(__file__).with_name("keo_mcp_server.py")
 spec = importlib.util.spec_from_file_location("keo_mcp_server", SERVER)
 server = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(server)
+verifier_spec = importlib.util.spec_from_file_location(
+    "verifier_keo", SERVER.parent.parent / "keo-ci" / "verifier_keo.py")
+verifier = importlib.util.module_from_spec(verifier_spec)
+verifier_spec.loader.exec_module(verifier)
 
 
 class TargetedToolsTest(unittest.TestCase):
@@ -87,6 +91,15 @@ class TargetedToolsTest(unittest.TestCase):
         self.assertTrue(replies[2]["result"]["isError"])
         self.assertFalse(replies[3]["result"]["isError"])
         self.assertFalse(replies[4]["result"]["isError"])
+
+    def test_master_dimensions_check_each_threshold(self):
+        master = server._zip_bytes(server.MASTER_PATH)
+        for data, expected in ((master, [True, True]),
+                               (master + b"x", [False, True]),
+                               (master.replace(b"\n", b"x", 1), [True, False])):
+            with self.subTest(expected=expected), mock.patch.object(verifier, "check") as check:
+                verifier.check_master_dimensions(data)
+                self.assertEqual([call.args[1] for call in check.call_args_list], expected)
 
 
 if __name__ == "__main__":
