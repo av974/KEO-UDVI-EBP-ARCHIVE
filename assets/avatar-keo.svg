@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="KEO">
+  <rect width="512" height="512" fill="#14213d"/>
+  <circle cx="256" cy="256" r="200" fill="none" stroke="#e0b34a" stroke-width="10"/>
+  <path d="M150 380 L215 250 L170 150 M215 250 L300 190 L360 130 M215 250 L330 330 L370 390" fill="none" stroke="#e0b34a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="470" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="#f1e9d2" text-anchor="middle">KEO</text>
+</svg>
