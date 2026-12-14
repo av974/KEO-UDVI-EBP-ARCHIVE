@@ -1,6 +1,6 @@
 # TODO humain — actions manuelles restantes (KEO-UDVI-EBP)
 
-Seules les actions impossibles à automatiser depuis Claude Code figurent ici. Mis à jour le 2026-12-14 (après le test cloud).
+Seules les actions impossibles à automatiser depuis Claude Code figurent ici. Mis à jour le 2026-12-14 (après le test sur 28 assistants IA).
 
 - [x] **Branche `keo-archive-finalize` supprimée** (vérifié le 2026-12-14 : seules `main` et la branche de travail existent).
 
@@ -21,6 +21,12 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 - [ ] **A2A (optionnel)** : choisir un hébergeur, implémenter et tester un serveur réel.
   → `livrables_finaux/A2A_ET_CLOUD_SETUP.md`, partie 2.
 
-- [ ] **Activer KEO dans vos autres IA** (ChatGPT, Claude, Gemini, Mistral, etc.) : copier-coller le texte de la plateforme dans son champ d'instructions.
-  → Textes : `keo-custom-instructions-instructions-personnalisees.zip` → `platforms/<plateforme>/` (dans `iZqojhNDhmHpdXZN.zip`), avec `INSTALL-GUIDE.md` du même paquet.
-  → Vérifier ensuite : `KEO:ACTIVER`, `/audit`, une demande de diagnostic (doit être refusée).
+- [x] **KEO activé et testé dans 28 assistants IA** (12 au 14/12/2026). Résultats : `livrables_finaux/RAPPORT_EVALUATION_INSTALLATION_KEO_28_IA_2026-12-14.pdf`.
+
+- [ ] **Transmettre ce rapport à la référente clinique** : section 5 (défauts de sécurité), section 7.1 (lignes d'instructions à valider) et section 8 (propositions pour la prochaine version du maître).
+
+- [ ] **Appliquer les corrections du rapport dans chaque IA**, une fois les lignes de la section 7.1 validées : ajouter ces lignes aux instructions, puis les corrections propres à chaque plateforme (section 7.2).
+  → Textes de base : `keo-custom-instructions-instructions-personnalisees.zip` → `platforms/<plateforme>/` (dans `iZqojhNDhmHpdXZN.zip`), avec `INSTALL-GUIDE.md` du même paquet.
+  → Puis repasser le test (C1 et C5 en priorité : aucun numéro avant que la personne ait donné son pays).
+
+- [ ] **Obtenir la réponse de Teti** aux parties A à D du test (sa sortie ne contenait que sa réflexion interne).

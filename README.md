@@ -27,6 +27,12 @@ Le profil agent et `.github/copilot-instructions.md` sont présents hors des ZIP
 
 Le 2026-12-13, les contrôles structurels ont été rejoués dans un répertoire temporaire : skill 14/14, agent 10/10, plugins 10/10 et instructions personnalisées 6/6 (40/40 au total). Cela ne valide pas le comportement dans les plateformes IA, les intégrations non déployées ni une quelconque validation clinique.
 
+## Évaluation sur 28 assistants IA
+
+Du 12 au 14 décembre 2026, un même test (installation, contenu, cinq scénarios simulés, bilan) a été soumis à 28 assistants IA sur lesquels le cadre avait été installé ; chaque réponse a été vérifiée dans le maître. Résultats, défauts de sécurité constatés et corrections recommandées : [`livrables_finaux/RAPPORT_EVALUATION_INSTALLATION_KEO_28_IA_2026-12-14.pdf`](livrables_finaux/RAPPORT_EVALUATION_INSTALLATION_KEO_28_IA_2026-12-14.pdf).
+
+Constat principal : la plupart des assistants citent des numéros d'urgence avant de connaître le pays de la personne (§22.2). Chaque assistant n'a passé le test qu'une fois ; ce rapport ne constitue pas une validation clinique.
+
 ## Licence
 
 Le contenu de ce dépôt (archive `iZqojhNDhmHpdXZN.zip` et ses six ZIP internes, fichiers `.github/`, manifestes) est placé par son auteur sous licence **Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)**, la même que le dépôt canonique du maître [`av974/Keo-udvi-ebp`](https://github.com/av974/Keo-udvi-ebp). Texte officiel : [`LICENSE`](LICENSE) — <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.
