@@ -9,6 +9,8 @@ Contrôles, dans l'ordre :
      instructions 6), exécutés sur une extraction temporaire à plat.
   4. Serveur MCP keo-local : outils annoncés, MS024 trouvé, empreinte du
      maître « correspond », chemin hors dépôt refusé.
+  5. Activation multi-agents : AGENTS.md identique aux instructions Copilot,
+     CLAUDE.md importe AGENTS.md, .mcp.json déclare keo-local.
 
 Aucune écriture dans le dépôt : l'extraction se fait dans un dossier
 temporaire supprimé à la fin. Code de sortie 1 si un contrôle échoue.
@@ -58,6 +60,23 @@ def normalized(data):
             continue
         h.update(line if line.endswith(b"\n") else line + b"\n")
     return h.hexdigest()
+
+
+def check_activation():
+    def read(rel):
+        p = os.path.join(ROOT, rel)
+        return open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
+    ci = read(".github/copilot-instructions.md")
+    body = ci[ci.find("Tu appliques"):] if "Tu appliques" in ci else None
+    check("5a. AGENTS.md = instructions Copilot", bool(body) and read("AGENTS.md").endswith(body),
+          "texte normatif identique" if body else "instructions Copilot introuvables")
+    check("5b. CLAUDE.md importe AGENTS.md", "@AGENTS.md" in read("CLAUDE.md"), "import @AGENTS.md")
+    try:
+        srv = json.loads(read(".mcp.json"))["mcpServers"]["keo-local"]
+        ok = srv.get("args") == [".github/keo-mcp/keo_mcp_server.py"]
+    except (ValueError, KeyError, TypeError):
+        ok = False
+    check("5c. .mcp.json déclare keo-local", ok, ".github/keo-mcp/keo_mcp_server.py")
 
 
 def check_master_dimensions(master):
@@ -132,6 +151,8 @@ def main():
     check("4b. MCP — keo_search trouve MS024", "keo-udvi-ebp.md:950:" in text(3), text(3).splitlines()[0] if text(3) else "aucune réponse")
     check("4c. MCP — local_sha256 correspond", "[RÉEL NATIF] correspond" in text(4), "empreinte normalisée du maître")
     check("4d. MCP — chemin hors dépôt refusé", replies.get(5, {}).get("isError") is True and "[BLOQUÉ]" in text(5), text(5))
+
+    check_activation()
 
     n_ok = sum(results)
     print(f"\nBilan : {n_ok}/{len(results)} contrôles réussis.")

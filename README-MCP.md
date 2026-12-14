@@ -24,6 +24,17 @@ Observé le 14/12/2026 à 20:09 : dans une session de l'agent cloud avec le prof
 `keo-udvi-ebp`, les outils `keo_read`, `keo_status` et `keo_psy_fiche` ont été
 appelés nativement. Un essai antérieur, dans une autre session, ne les exposait pas.
 
+Activation dans les autres agents de code (ajoutée le 14/12/2026) :
+
+- **Claude Code** : `.mcp.json` (portée projet) déclare `keo-local` ; Claude Code
+  demande l'approbation du serveur au premier lancement dans ce dépôt
+  (`claude mcp list` l'affiche « Pending approval » tant qu'elle n'est pas donnée).
+  `CLAUDE.md` importe `AGENTS.md`.
+- **Codex, Cursor, Jules et autres agents lisant `AGENTS.md`** : `AGENTS.md`
+  reprend le texte de `.github/copilot-instructions.md` ; le vérificateur
+  (contrôle 5a) échoue s'ils divergent. L'enregistrement du serveur MCP reste à
+  faire dans chaque client, avec la commande `python3 .github/keo-mcp/keo_mcp_server.py`.
+
 La compétence projet `.github/skills/keo-udvi-ebp/SKILL.md` renvoie à la
 compétence et aux références du ZIP sans les recopier. Un hôte Copilot
 compatible peut la charger lorsqu'elle est pertinente ; cela ne prouve pas

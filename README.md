@@ -27,6 +27,8 @@ l'activation du cadre dans l'hôte ni une validation clinique.
 
 Le profil agent, `.github/copilot-instructions.md` et l'entrée de compétence `.github/skills/keo-udvi-ebp/SKILL.md` sont présents hors des ZIP. Un hôte Copilot compatible peut les utiliser ; la compétence renvoie à sa source dans le ZIP, qui n'est pas chargée automatiquement. Leur disponibilité effective dépend de l'hôte et de la session. La [documentation GitHub sur les instructions du dépôt](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) a été consultée le 2026-12-13. Les intégrations A2A/MCP/OpenAPI du paquet Plugins restent des gabarits non déployés.
 
+Pour les autres agents de code : `AGENTS.md` (Codex, Cursor, Jules…) reprend les mêmes instructions, `CLAUDE.md` les importe pour Claude Code, et `.mcp.json` déclare `keo-local` pour Claude Code (approbation demandée au premier lancement). Le vérificateur contrôle leur cohérence (5a–5c). Détails : `README-MCP.md`.
+
 ## Contrôles reproduits
 
 Le 2026-12-14, sur le maître V15.9.0-FINALE (188 765 octets, 1 961 lignes, empreinte normalisée `250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36`) : vérificateur du dépôt `verifier_keo.py` 12/12, dont les 40 tests structurels des paquets (skill 14/14, agent 10/10, plugins 10/10, instructions personnalisées 6/6) ; test de bout en bout A2A → orchestrateur → MCP → maître 34/34 (`deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.9.0.log`). Les corrections de V15.9.0 sont décrites dans `CORRECTIONS-2026-12-14.md` (paquet maître).
