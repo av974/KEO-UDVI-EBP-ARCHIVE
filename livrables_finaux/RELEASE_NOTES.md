@@ -1,7 +1,46 @@
-# KEO-UDVI-EBP V15.7.4-FINALE — mise à jour du 2026-12-14
+# KEO-UDVI-EBP V15.8.0-FINALE — notes de version (2026-12-14)
 
-> Texte à coller dans la Release GitHub (`av974/Keo-udvi-ebp`, tag `v15.7.4-finale` → Edit), à la suite du texte existant.
-> La modification des Releases est bloquée depuis la session Claude Code (HTTP 403) : action manuelle.
+> Texte de la Release GitHub `v15.8.0-finale` du dépôt `av974/Keo-udvi-ebp`.
+
+---
+
+## 🆕 V15.8.0-FINALE — 2026-12-14
+
+### 📄 Maître `keo-udvi-ebp.md`
+* 186 418 octets · 1 959 lignes · signature `KEO-UDVI-EBP-V15.8.0-FINALE-2026-12-14`
+* Empreinte normalisée §7.2.1 : `a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa`
+* Empreinte brute : `7803b4996bacaf713c46fe24e8222e074ff81c358f20434bb02175336e28bfa6`
+* Incrément mineur (§16.2) : règles modifiées, hiérarchie inchangée. Les actes signés restent valables (§16.6).
+
+### 🛠️ Corrections (évaluation sur 31 assistants IA, décembre 2026)
+* **Territoire par personne** : le pays se détermine pour chaque personne et chaque conversation, jamais hérité (§22.2 point 6, noyau §1, fiches PSY004, PSY018, MS019, MS052, P017).
+* **Question directe sur les idées de suicide** en cas de détresse, d'idées noires ou de demande de diagnostic (PSY003, avec renvois depuis PSY012, PSY018, P017).
+* **Conduite de crise dans le noyau portable** : toujours répondre, même si le reste du cadre n'est pas chargé ; sécurité sans numéro, puis demander le pays.
+* **`ID INCONNU`** valable pour `/pNNN`, `/psyNNN` et `/msNNN` (§11.2).
+* **Installation explicitée** : KEO s'installe par l'utilisateur ou l'administrateur et s'active dans chaque conversation où il est chargé (§0).
+* **État de validation exact** : affiliation et validation clinique établies uniquement par les actes signés du dossier de validation de décembre 2026 (§13.2) ; l'usage individuel n'est pas restreint.
+
+### 📦 Archive d'installation
+* `iZqojhNDhmHpdXZN.zip` — 1 426 732 octets — SHA-256 `4a6cc1aa30b933900d922f49bc66ddc78c667c7bc11ec4f4d7bbc357b861298c` ([av974/KEO-UDVI-EBP-ARCHIVE](https://github.com/av974/KEO-UDVI-EBP-ARCHIVE))
+* Six paquets alignés sur V15.8.0 ; 36 blocs plateformes complétés (conduite de crise, territoire par personne, `ID INCONNU`).
+* Signe « ≡ » corrigé en « ≠ » dans 5 fichiers (hash ≠ chiffrement ≠ signature ; publié ≠ joignable).
+* Variante obsolète `compatible/keo-udvi-ebp.txt` retirée ; PDF complet (48 pages) et compact (14 pages) régénérés à partir du maître.
+
+### ✅ Contrôles exécutés le 2026-12-14
+| Contrôle | Résultat |
+|---|---|
+| Skill | PASS 14/14 |
+| Agent | PASS 10/10 |
+| Plugins | PASS 10/10 |
+| Instructions (longueurs) | PASS 6/6 |
+| Vérificateur du dépôt d'archive (`verifier_keo.py`) | 12/12 |
+| Test de bout en bout A2A → orchestrateur → MCP → maître | 34/34 |
+
+Contrôles structurels et techniques : ils ne valent ni validation clinique, ni certification, ni affiliation.
+
+---
+
+# Historique — mise à jour V15.7.4-FINALE du 2026-12-14
 
 ---
 

@@ -1,9 +1,9 @@
-# Rapport technique global — les 6 dossiers KEO-UDVI-EBP V15.7.4-FINALE
+# Rapport technique global — les 6 dossiers KEO-UDVI-EBP V15.8.0-FINALE
 
 - **Date :** 2026-12-14
 - **Dépôt :** `av974/KEO-UDVI-EBP-ARCHIVE`
-- **Source unique :** `iZqojhNDhmHpdXZN.zip`. Il n'a été ni modifié ni extrait dans le dépôt : SHA-256 `c0eae67b7b5d8028005eab1f258a2195332d9dddc858f6578077ecc6af55d7ff`, vérifié avant et après le test de bout en bout.
-- **Maître :** inchangé. Empreinte normalisée §7.2.1 : `ced1b6571bd03ede5cd9c0f4211ff612b32db943e40bb12bbb334ee78e741650`.
+- **Source unique :** `iZqojhNDhmHpdXZN.zip`, reconstruit le 2026-12-14 pour V15.8.0-FINALE et non extrait dans le dépôt : 1 426 732 octets, SHA-256 `4a6cc1aa30b933900d922f49bc66ddc78c667c7bc11ec4f4d7bbc357b861298c`, vérifié avant et après le test de bout en bout.
+- **Maître :** `keo-udvi-ebp.md` V15.8.0-FINALE, 186 418 octets, 1 959 lignes. Empreinte normalisée §7.2.1 : `a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa` ; brute `7803b4996bacaf713c46fe24e8222e074ff81c358f20434bb02175336e28bfa6`. Corrections : `CORRECTIONS-2026-12-14.md` du paquet maître.
 
 ## Définition des statuts
 
@@ -55,7 +55,8 @@ iZqojhNDhmHpdXZN.zip ── maître (fiches PSY/MS), SYSTEM_INSTRUCTIONS.md, rou
 
 ## Test de bout en bout (`deploiement_A2A/test_global_e2e.py`)
 
-- **Version 0.2 (authentification et rédacteur IA) :** 34/34 en local, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14_v0.2.log`. Le test vérifie aussi l'image Docker en CI (refus de démarrer sans clé, 401 sans clé, réponse PSY004 avec clé).
+- **Passage sur V15.8.0-FINALE (2026-12-14) :** 34/34 en local, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.8.0.log`. Vérificateur du dépôt (`verifier_keo.py`) : 12/12, dont les 40 tests structurels des paquets.
+- **Version 0.2 (authentification et rédacteur IA, maître V15.7.4) :** 34/34 en local, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14_v0.2.log`. Le test vérifie aussi l'image Docker en CI (refus de démarrer sans clé, 401 sans clé, réponse PSY004 avec clé).
 - **Version 0.1 :** 19/19 en local (`deploiement_A2A/RESULTATS_E2E_2026-12-14.log`) et en CI (run 49244335019).
 
 | Contrôle | Résultat |

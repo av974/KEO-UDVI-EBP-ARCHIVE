@@ -28,11 +28,11 @@ ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ZIP = os.path.join(ROOT, "iZqojhNDhmHpdXZN.zip")
 SERVER = os.path.join(ROOT, ".github", "keo-mcp", "keo_mcp_server.py")
 
-ZIP_SHA = "c0eae67b7b5d8028005eab1f258a2195332d9dddc858f6578077ecc6af55d7ff"
+ZIP_SHA = "4a6cc1aa30b933900d922f49bc66ddc78c667c7bc11ec4f4d7bbc357b861298c"
 MASTER_ZIP = "KEO-UDVI-EBP_maitre-master.zip"
 MASTER_PATH = "KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md"
-MASTER_RAW = "7b9fac3e409251f55d211fa0e3f4c797d9cfaab2c2cfb228a0b336f9b960bb26"
-MASTER_NORM = "ced1b6571bd03ede5cd9c0f4211ff612b32db943e40bb12bbb334ee78e741650"
+MASTER_RAW = "7803b4996bacaf713c46fe24e8222e074ff81c358f20434bb02175336e28bfa6"
+MASTER_NORM = "a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa"
 PACKAGE_TESTS = [  # (dossier du paquet, script, nombre de tests attendus)
     ("keo-skill-competence-skills", "tests/run-structure-tests.py", 14),
     ("keo-agent-orchestration-workflows-agents", "tests/run-structure-tests.py", 10),
@@ -118,7 +118,7 @@ def main():
 
     tools = sorted(t["name"] for t in replies.get(2, {}).get("tools", []))
     check("4a. MCP — outils annoncés", tools == ["keo_list", "keo_read", "keo_search", "local_sha256"], ", ".join(tools))
-    check("4b. MCP — keo_search trouve MS024", "keo-udvi-ebp.md:948:" in text(3), text(3).splitlines()[0] if text(3) else "aucune réponse")
+    check("4b. MCP — keo_search trouve MS024", "keo-udvi-ebp.md:950:" in text(3), text(3).splitlines()[0] if text(3) else "aucune réponse")
     check("4c. MCP — local_sha256 correspond", "[RÉEL NATIF] correspond" in text(4), "empreinte normalisée du maître")
     check("4d. MCP — chemin hors dépôt refusé", replies.get(5, {}).get("isError") is True and "[BLOQUÉ]" in text(5), text(5))
 

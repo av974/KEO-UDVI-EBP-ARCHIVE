@@ -1,11 +1,11 @@
 # Fiche de validation — déploiement institutionnel ou à enjeu (§13.2)
 
-**Cadre :** KEO-UDVI-EBP V15.7.4-FINALE — maître `keo-udvi-ebp.md`, signature `KEO-UDVI-EBP-V15.7.4-FINALE-2026-11-13`
-**Empreinte du maître (SHA-256 normalisée §7.2.1) :** `ced1b6571bd03ede5cd9c0f4211ff612b32db943e40bb12bbb334ee78e741650`
+**Cadre :** KEO-UDVI-EBP V15.8.0-FINALE — maître `keo-udvi-ebp.md`, signature `KEO-UDVI-EBP-V15.8.0-FINALE-2026-12-14`
+**Empreinte du maître (SHA-256 normalisée §7.2.1) :** `a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa`
 
 > **Portée de ce document.** Gabarit vierge, à remplir **pour chaque déploiement** institutionnel ou à enjeu (données sensibles, décision à effet juridique, situation de crise, contexte de sécurité). Il documente les cinq conditions du §13.2 du maître.
-> Il ne constitue **ni** une validation clinique, **ni** une certification, **ni** une affiliation, et ne remplace pas l'acte officiel externe mentionné au §13.2.
-> Les conditions ne sont pas déclarées satisfaites par la validation initiale du cadre : chacune doit être confirmée par les responsables compétents (§13.2).
+> Il ne constitue **ni** une validation clinique, **ni** une certification, **ni** une affiliation, et ne remplace pas les actes signés du dossier de validation mentionnés au §13.2.
+> Les conditions ne sont pas déclarées satisfaites par la seule signature des actes : chacune doit être confirmée par les responsables compétents (§13.2).
 > Ne pas publier une version remplie sans l'accord écrit des signataires (données personnelles de tiers).
 
 ---

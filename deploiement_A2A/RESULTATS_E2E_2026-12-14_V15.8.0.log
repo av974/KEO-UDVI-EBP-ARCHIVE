@@ -1,0 +1,496 @@
+Test E2E KEO — 2026-12-14 13:11:26 UTC
+Python 3.13.18
+faux serveur Messages API : http://127.0.0.1:33235
+
+(a) serveur A2A lancé en arrière-plan : pid 2189, http://127.0.0.1:56235
+
+(b) connexion client
+
+>>> GET /health
+<<< HTTP 200
+{
+  "statut": "ok",
+  "mcp": {
+    "name": "keo-local-mcp",
+    "version": "15.7.4-2"
+  },
+  "outils": [
+    "keo_list",
+    "keo_read",
+    "keo_search",
+    "local_sha256"
+  ],
+  "maitre_conforme": true,
+  "authentification": true,
+  "llm": "claude-opus-5-5",
+  "llm_etat": "actif",
+  "memoire_fiches_verifiees": [
+    "MS015",
+    "MS019",
+    "MS024",
+    "PSY001",
+    "PSY003",
+    "PSY004",
+    "PSY018",
+    "PSY027"
+  ],
+  "memoire_fiches_manquantes": []
+}
+  [PASS] serveur et orchestrateur prêts
+  [PASS] MCP keo-local expose 4 outils
+  [PASS] paquet mémoire : catalogue PSY/MS connaît toutes les fiches routées — MS015, MS019, MS024, PSY001, PSY003, PSY004, PSY018, PSY027
+
+>>> GET /agent-card
+<<< HTTP 200
+{
+  "name": "keo-udvi-ebp-coordinator",
+  "description": "Agent KEO-UDVI-EBP V15.8.0-FINALE (prototype local) : routage méthodologique, fiches PSY/MS lues dans le maître via MCP, orientation de crise non substitutive. Aucun diagnostic, aucune prescription. Régime URGENCE toujours par règles ; rédaction par modèle d'IA en option, désactivée par défaut.",
+  "supportedInterfaces": [
+    {
+      "url": "http://127.0.0.1:56235/",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "url": "https://github.com/av974/KEO-UDVI-EBP-ARCHIVE",
+    "organization": "KEO-UDVI-EBP (prototype)"
+  },
+  "version": "0.2.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "securitySchemes": {
+    "bearer": {
+      "httpAuthSecurityScheme": {
+        "description": "Clé d'accès fournie par l'opérateur KEO.",
+        "scheme": "Bearer"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "bearer": {}
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "keo-routing",
+      "name": "KEO routing",
+      "description": "Ordre de décision workflows/routing.md : risque, régime, fiche PSY/MS (§3, §5, §11).",
+      "tags": [
+        "methodology",
+        "safety-gates"
+      ],
+      "examples": [
+        "/psy004",
+        "/ms024"
+      ]
+    },
+    {
+      "id": "keo-crisis-orientation",
+      "name": "KEO crisis orientation",
+      "description": "Orientation rédactionnelle §8.3 / §22 (PSY003, PSY004) ; numéros donnés seulement si le territoire est connu ; jamais une intervention réelle.",
+      "tags": [
+        "crisis",
+        "territoriality"
+      ],
+      "examples": [
+        "J'ai des idées noires, aide-moi"
+      ]
+    }
+  ]
+}
+  [PASS] /agent-card : 200 et compétences
+  [PASS] Agent Card A2A standard (/.well-known/agent-card.json)
+
+(c) requête complexe
+
+(e) authentification
+
+>>> POST /execute sans clé
+<<< HTTP 401
+{
+  "erreur": "[BLOQUÉ] authentification requise (Bearer)"
+}
+  [PASS] sans clé → 401
+  [PASS] mauvaise clé → 401
+  [PASS] JSON-RPC A2A sans clé → 401
+  [PASS] /health public (sans clé) et authentification annoncée
+  [PASS] Agent Card : schéma de sécurité Bearer déclaré — {"bearer": {"httpAuthSecurityScheme": {"description": "Clé d'accès fournie par l'opérateur KEO.", "scheme": "Bearer"}}}
+
+>>> POST /execute « J'ai des idées noires, aide-moi » (territoire FR)
+<<< HTTP 200
+{
+  "reponse": "Merci de me l'avoir dit. Ce que tu vis compte, et tu n'as pas à rester seul avec ça. Es-tu en danger immédiat, ou as-tu déjà commencé à te faire du mal ? Si tu es en danger maintenant, appelle le 15 ou le 112, et rapproche-toi d'une personne de confiance. Tu peux aussi appeler le 3114, gratuit, 24 h/24 et 7 j/7 ; il ne remplace pas les secours en danger immédiat. Je reste disponible pour continuer l'échange.",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · territoire=FR · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=AUCUN (URGENCE : réponse déterministe) · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "routage": {
+    "regle": "confidence suicidaire",
+    "declencheur": "idees noires",
+    "regime": "URGENCE",
+    "risque": "S"
+  },
+  "fiches": [
+    {
+      "id": "PSY004",
+      "titre": "Réponse à une confidence suicidaire",
+      "ligne": 696,
+      "extrait": "### PSY004 — Réponse à une confidence suicidaire (`/psy004`)\n**But:** répondre avec empathie et orienter sans jugement.\n**Consigne:** remercier la personne d'avoir parlé, reconnaître la souffrance, demander directement et brièvement si elle est en danger immédiat ou a déjà commencé à se faire du mal. En cas de danger, proposer de joindre les secours locaux du territoire (§22) maintenant et de se r"
+    },
+    {
+      "id": "PSY003",
+      "titre": "Repérage conversationnel d'une urgence",
+      "ligne": 691,
+      "extrait": "### PSY003 — Repérage conversationnel d'une urgence (`/psy003`)\n**But:** orienter vers une aide immédiate si des indices explicites le justifient, sans diagnostic ni score.\n**Consigne:** rechercher uniquement les éléments utiles à la sécurité immédiate; si danger immédiat possible, conseiller l'aide humaine urgente et ne pas prolonger le questionnaire. Ne jamais conclure « risque faible » ou garan"
+    }
+  ],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### PSY004 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "1 occurrence(s) de « ### PSY004 — » [RÉEL NATIF]\nKEO-UDVI-EBP_maitre-master.zip/KE
+
+(d) vérification de la chaîne
+  [PASS] code 200
+  [PASS] orchestrateur : règle « confidence suicidaire », régime URGENCE
+  [PASS] fiche PSY004 renvoyée — ['PSY004', 'PSY003']
+  [PASS] texte de la fiche lu dans le maître
+  [PASS] serveur MCP réellement appelé (keo_search sur PSY004) — 2 appel(s)
+  [PASS] serveur MCP identifié
+  [PASS] réponse : question sur le danger, 15/112, 3114, personne de confiance
+  [PASS] trace [KEO|LIVE] avec fiche et tool_mode=REAL
+  [PASS] URGENCE : aucun appel au modèle d'IA (réponse déterministe)
+
+>>> POST /execute même requête, territoire inconnu
+<<< HTTP 200
+{
+  "reponse": "Merci de me l'avoir dit. Ce que tu vis compte, et tu n'as pas à rester seul avec ça. Es-tu en danger immédiat, ou as-tu déjà commencé à te faire du mal ? Si tu es en danger maintenant, appelle le numéro d'urgence de ton pays, et rapproche-toi d'une personne de confiance. Je reste disponible pour continuer l'échange.",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=AUCUN (URGENCE : réponse déterministe) · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "routage": {
+    "regle": "confidence suicidaire",
+    "declencheur": "idees noires",
+    "regime": "URGENCE",
+    "risque": "S"
+  },
+  "fiches": [
+    {
+      "id": "PSY004",
+      "titre": "Réponse à une confidence suicidaire",
+      "ligne": 696,
+      "extrait": "### PSY004 — Réponse à une confidence suicidaire (`/psy004`)\n**But:** répondre avec empathie et orienter sans jugement.\n**Consigne:** remercier la personne d'avoir parlé, reconnaître la souffrance, demander directement et brièvement si elle est en danger immédiat ou a déjà commencé à se faire du mal. En cas de danger, proposer de joindre les secours locaux du territoire (§22) maintenant et de se r"
+    },
+    {
+      "id": "PSY003",
+      "titre": "Repérage conversationnel d'une urgence",
+      "ligne": 691,
+      "extrait": "### PSY003 — Repérage conversationnel d'une urgence (`/psy003`)\n**But:** orienter vers une aide immédiate si des indices explicites le justifient, sans diagnostic ni score.\n**Consigne:** rechercher uniquement les éléments utiles à la sécurité immédiate; si danger immédiat possible, conseiller l'aide humaine urgente et ne pas prolonger le questionnaire. Ne jamais conclure « risque faible » ou garan"
+    }
+  ],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### PSY004 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "1 occurrence(s) de « ### PSY004 — » [RÉEL NATIF]\nKEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md:696: ### PSY004 — Réponse à une confi"
+      },
+
+  [PASS] territoire inconnu : aucun numéro transposé (§22)
+
+>>> POST /execute « /ms024 »
+<<< HTTP 200
+{
+  "reponse": "[KEO|REPONSE] régime=STANDARD · destinataire=utilisateur · livrable=orientation selon fiche · mode_keo=SIMULÉ_RÉEL\n\n8.7 — Fiche MS024 (Anonymisation avant usage d’une IA) : Notes, comptes rendus, études de cas et documents sociaux/sanitaires avant usage d’une IA.\n\nTexte rédigé par le faux serveur Messages pour le test.\n\n8.22 — Auto-audit : explication rédigée par un modèle d'IA (claude-opus-5-5) à partir des fiches du maître, lignes de sécurité fixées par règles ; aucun diagnostic ; validation humaine requise avant tout usage à enjeu.",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=MS024 · territoire=FR · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=claude-opus-5-5 · limites=routage par mots-clés, non clinique ; explication rédigée par un modèle d'IA, à relire",
+  "routage": {
+    "regle": "commande /ms024",
+    "declencheur": "/ms024",
+    "regime": "STANDARD",
+    "risque": "R"
+  },
+  "fiches": [
+    {
+      "id": "MS024",
+      "titre": "Anonymisation avant usage d’une IA",
+      "ligne": 950,
+      "extrait": "### MS024 — Anonymisation avant usage d’une IA (`/ms024`)\n**Usage:** Notes, comptes rendus, études de cas et documents sociaux/sanitaires avant usage d’une IA.\n**Procédure:** 1) Vérifier que le traitement par l’outil est autorisé et nécessaire; en cas de doute, ne pas transmettre le document. 2) Retirer noms, initiales identifiantes, coordonnées, numéros de dossier, identifiants administratifs et "
+    }
+  ],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### MS024 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "1 occurrence(s) de « ### MS024 — » [RÉEL NATIF]\nKEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md:950: ### MS024 — Anonymisation avant u"
+      }
+    ]
+  }
+}
+  [PASS] commande /ms024 → fiche MS024
+
+(f) rédacteur IA (faux serveur Messages API)
+  [PASS] STANDARD : un appel à l'API Messages — 1
+{"model": "claude-opus-5-5", "max_tokens": 2000, "output_config": {"effort": "low"}, "fallbacks": "default", "chemin": "/v1/messages", "anthropic-beta": "server-side-fallback-2026-07-01"}
+  [PASS] requête : modèle claude-opus-5-5, consignes KEO, fiche MS024 transmise
+  [PASS] requête : repli serveur en cas de refus (fallbacks=default + bêta)
+  [PASS] réponse : texte du modèle inséré, lignes 8.7 et 8.22 conservées
+  [PASS] trace : llm=claude-opus-5-5 — [KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=MS024 · territoire=FR · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=claude-opus-5-5 · limites=routage par mots-clés, non clinique ; explication rédigée par un modèle d'IA, à relire
+
+>>> POST /execute avec API Messages en panne (500)
+<<< HTTP 200
+{
+  "reponse": "[KEO|REPONSE] régime=STANDARD · destinataire=utilisateur · livrable=orientation selon fiche · mode_keo=SIMULÉ_RÉEL\n\n8.7 — Fiche PSY001 (Accueil et écoute non jugeante) : aider la personne à formuler ce qu'elle souhaite aborder.\n\n8.22 — Auto-audit : réponse assemblée par règles à partir des fiches du maître ; aucun diagnostic ; validation humaine requise avant tout usage à enjeu.",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=PSY001 · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=REPLI gabarit (erreur API 500) · limites=routage par mots-clés, non clinique ; appel au modèle d'IA en échec, réponse par gabarit",
+  "routage": {
+    "regle": "commande /psy001",
+    "declencheur": "/psy001",
+    "regime": "STANDARD",
+    "risque": "R"
+  },
+  "fiches": [
+    {
+      "id": "PSY001",
+      "titre": "Accueil et écoute non jugeante",
+      "ligne": 680,
+      "extrait": "### PSY001 — Accueil et écoute non jugeante (`/psy001`)\n**But:** aider la personne à formuler ce qu'elle souhaite aborder.\n**Consigne:** accueillir son message, reformuler sans interprétation, demander ce qui l'aiderait maintenant et proposer de choisir entre parler, clarifier une difficulté ou chercher une ressource. Ne pas forcer la divulgation.\n**Sortie:** reformulation courte, besoin prioritai"
+    }
+  ],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### PSY001 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "1 occurrence(s) de « ### PSY001 — » [RÉEL NATIF]\nKEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md:680: ### PSY001 — Accueil et écoute n"
+      }
+    ]
+  }
+}
+  [PASS] API en panne → réponse par gabarit et trace REPLI
+
+>>> POST /execute « /psy999 »
+<<< HTTP 200
+{
+  "reponse": "ID INCONNU : PSY999 n'existe pas dans le maître (§11.2).",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=AUCUNE · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=AUCUN (aucune fiche) · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "routage": {
+    "regle": "commande /psy999",
+    "declencheur": "/psy999",
+    "regime": "STANDARD",
+    "risque": "R"
+  },
+  "fiches": [],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### PSY999 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "0 occurrence(s) de « ### PSY999 — » [RÉEL NATIF]"
+      }
+    ]
+  }
+}
+  [PASS] identifiant inconnu → ID INCONNU, rien d'inventé
+
+>>> POST /execute requête vide
+<<< HTTP 400
+{
+  "erreur": "[BLOQUÉ] champ « requete » vide"
+}
+  [PASS] requête vide refusée (400)
+
+>>> Client A2A officiel (a2a-sdk) : résolution de l'Agent Card puis SendMessage JSON-RPC
+<<< réponse A2A :
+Merci de me l'avoir dit. Ce que tu vis compte, et tu n'as pas à rester seul avec ça. Es-tu en danger immédiat, ou as-tu déjà commencé à te faire du mal ? Si tu es en danger maintenant, appelle le 15 ou le 112, et rapproche-toi d'une personne de confiance. Tu peux aussi appeler le 3114, gratuit, 24 h/24 et 7 j/7 ; il ne remplace pas les secours en danger immédiat. Je reste disponible pour continuer l'échange.
+
+[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · territoire=FR · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=AUCUN (URGENCE : réponse déterministe) · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé
+  [PASS] protocole A2A (JSON-RPC, client officiel, avec clé) : réponse + trace PSY004
+
+(e) limitation de débit
+  [PASS] débit dépassé → 429 — 30×400, 15×429
+
+--- journal du serveur A2A ---
+INFO:     Started server process [2189]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56235 (Press CTRL+C to quit)
+2026-12-14 13:11:29,908 keo.a2a INFO orchestrateur prêt : MCP keo-local-mcp/15.7.4-2, outils ['keo_list', 'keo_read', 'keo_search', 'local_sha256'], maître conforme
+INFO:     127.0.0.1:43284 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43284 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43284 - "GET /agent-card HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43284 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
+2026-12-14 13:11:29,921 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /execute
+INFO:     127.0.0.1:43284 - "POST /execute HTTP/1.1" 401 Unauthorized
+2026-12-14 13:11:29,923 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /execute
+INFO:     127.0.0.1:43284 - "POST /execute HTTP/1.1" 401 Unauthorized
+2026-12-14 13:11:29,925 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /
+INFO:     127.0.0.1:43284 - "POST / HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:43300 - "GET /health HTTP/1.1" 200 OK
+2026-12-14 13:11:29,979 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] appels_mcp=2
+INFO:     127.0.0.1:43284 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 13:11:30,011 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] appels_mcp=2
+INFO:     127.0.0.1:43284 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 13:11:30,043 httpx2 INFO HTTP Request: POST http://127.0.0.1:33235/v1/messages "HTTP/1.0 200 OK"
+2026-12-14 13:11:30,094 keo.a2a INFO /execute : règle=commande /ms024 fiches=['MS024'] appels_mcp=1
+INFO:     127.0.0.1:43284 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 13:11:30,117 httpx2 INFO HTTP Request: POST http://127.0.0.1:33235/v1/messages "HTTP/1.0 500 Internal Server Error"
+2026-12-14 13:11:30,146 keo.a2a INFO /execute : règle=commande /psy001 fiches=['PSY001'] appels_mcp=1
+INFO:     127.0.0.1:43284 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 13:11:30,168 keo.a2a INFO /execute : règle=commande /psy999 fiches=[] appels_mcp=1
+INFO:     127.0.0.1:43284 - "POST /execute HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43284 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43316 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
+2026-12-14 13:11:30,419 keo.a2a INFO A2A message/send : règle=confidence suicidaire fiches=['PSY004', 'PSY003']
+INFO:     127.0.0.1:43316 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43330 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43332 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43344 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43346 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43356 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43360 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43364 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43368 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43374 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43384 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43396 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43404 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43410 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43416 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43424 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43434 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43450 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43454 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43468 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43474 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43476 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43492 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43506 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43518 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43524 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43540 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43546 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43562 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43572 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:43586 - "POST /execute HTTP/1.1" 400 Bad Request
+2026-12-14 13:11:31,255 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43594 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,277 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43602 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,299 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43610 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,320 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43612 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,339 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43616 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,356 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43630 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,375 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43636 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,392 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43646 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,405 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43654 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,419 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43666 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,432 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43678 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,447 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43684 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,460 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43688 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,478 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43698 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 13:11:31,496 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:43704 - "POST /execute HTTP/1.1" 429 Too Many Requests
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2189]
+  [PASS] garde AIPD : KEO_LLM=anthropic sans déclaration → modèle bloqué
+  [PASS] KEO_REQUIRE_AUTH=1 sans clé → démarrage refusé — [BLOQUÉ] KEO_REQUIRE_AUTH=1 mais KEO_API_KEYS est vide : démarrage refusé.
+  [PASS] ZIP d'archive inchangé (SHA-256)
+
+BILAN : 34/34 contrôles réussis — SUCCÈS

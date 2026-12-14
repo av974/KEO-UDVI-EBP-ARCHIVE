@@ -51,7 +51,7 @@ SYSTEM_INSTRUCTIONS = ORCH + "SYSTEM_INSTRUCTIONS.md"
 ROUTING = ORCH + "workflows/routing.md"
 MEMOIRE_CATALOG = ("keo-memoire-knowledge-connaissances.zip/keo-memoire-knowledge-connaissances/"
                    "knowledge/ps-ms-catalog.md")
-EXPECTED_MASTER_SHA = "ced1b6571bd03ede5cd9c0f4211ff612b32db943e40bb12bbb334ee78e741650"
+EXPECTED_MASTER_SHA = "a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa"
 
 
 class MCPError(RuntimeError):

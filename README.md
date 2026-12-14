@@ -1,12 +1,12 @@
-# KEO-UDVI-EBP V15.7.4-FINALE — version publique (2026-12-11)
+# KEO-UDVI-EBP V15.8.0-FINALE — version publique (2026-12-14)
 
 Partage public : attestations externes retirées (acte officiel, liasse, synthèse de campagne) ;
-les PDF dérivés du maître restent dans `compatible/` ; aucun identifiant personnel ni secret réel.
+les PDF dérivés du maître V15.8.0 sont dans `compatible/` ; aucun identifiant personnel ni secret réel.
 Conditionnement en ZIP dans ZIP.
 
 | ZIP interne | Rôle |
 |---|---|
-| `KEO-UDVI-EBP_maitre-master.zip` | Maître texte unique ; audit ; `compatible/` (2 PDF dérivés + `.txt` obsolète) |
+| `KEO-UDVI-EBP_maitre-master.zip` | Maître texte unique V15.8.0-FINALE ; journal `CORRECTIONS-2026-12-14.md` ; audit ; `compatible/` (2 PDF dérivés du maître) |
 | `keo-skill-competence-skills.zip` | Compétence / Skill |
 | `keo-custom-instructions-instructions-personnalisees.zip` | 36 plateformes, variantes, multi-ia |
 | `keo-plugins-briques-plugins.zip` | Gabarits A2A / MCP / OpenAPI (stubs non déployés) |
@@ -25,7 +25,9 @@ Le profil agent et `.github/copilot-instructions.md` sont présents hors des ZIP
 
 ## Contrôles reproduits
 
-Le 2026-12-13, les contrôles structurels ont été rejoués dans un répertoire temporaire : skill 14/14, agent 10/10, plugins 10/10 et instructions personnalisées 6/6 (40/40 au total). Cela ne valide pas le comportement dans les plateformes IA, les intégrations non déployées ni une quelconque validation clinique.
+Le 2026-12-14, sur le maître V15.8.0-FINALE (186 418 octets, 1 959 lignes, empreinte normalisée `a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa`) : vérificateur du dépôt `verifier_keo.py` 12/12, dont les 40 tests structurels des paquets (skill 14/14, agent 10/10, plugins 10/10, instructions personnalisées 6/6) ; test de bout en bout A2A → orchestrateur → MCP → maître 34/34 (`deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.8.0.log`). Les corrections de V15.8.0 sont décrites dans `CORRECTIONS-2026-12-14.md` (paquet maître).
+
+Antérieurement, le 2026-12-13, les contrôles structurels ont été rejoués dans un répertoire temporaire : skill 14/14, agent 10/10, plugins 10/10 et instructions personnalisées 6/6 (40/40 au total). Cela ne valide pas le comportement dans les plateformes IA, les intégrations non déployées ni une quelconque validation clinique.
 
 
 ## Licence

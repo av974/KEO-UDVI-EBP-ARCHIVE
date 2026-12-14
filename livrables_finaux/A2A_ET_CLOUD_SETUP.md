@@ -16,7 +16,7 @@
 2. Nouvelle tâche ; dans le sélecteur d'agent, choisir **`keo-udvi-ebp`** (et non l'agent par défaut).
 3. Envoyer exactement :
    ```text
-   KEO:ACTIVER — appelle l'outil MCP local_sha256 avec path="KEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md" et expected="ced1b6571bd03ede5cd9c0f4211ff612b32db943e40bb12bbb334ee78e741650". Donne la sortie brute de l'outil, sans rien modifier dans le dépôt.
+   KEO:ACTIVER — appelle l'outil MCP local_sha256 avec path="KEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md" et expected="a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa". Donne la sortie brute de l'outil, sans rien modifier dans le dépôt.
    ```
 4. **Critère de réussite :** la réponse contient la sortie de l'outil avec `comparaison : [RÉEL NATIF] correspond`.
 5. **Critère d'échec :** l'agent indique que l'outil ou le serveur `keo-local` n'est pas disponible, ou calcule l'empreinte par un autre moyen (shell) : le test MCP n'est alors **pas** réussi.

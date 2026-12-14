@@ -33,7 +33,7 @@ import httpx
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ZIP = os.path.join(HERE, "..", "iZqojhNDhmHpdXZN.zip")
-ZIP_SHA = "c0eae67b7b5d8028005eab1f258a2195332d9dddc858f6578077ecc6af55d7ff"
+ZIP_SHA = "4a6cc1aa30b933900d922f49bc66ddc78c667c7bc11ec4f4d7bbc357b861298c"
 RESULTS = []
 CLE = "cle-de-test-e2e"  # clé factice, propre au test
 AUTH = {"Authorization": f"Bearer {CLE}"}

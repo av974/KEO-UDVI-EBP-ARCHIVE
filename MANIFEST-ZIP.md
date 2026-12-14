@@ -1,21 +1,23 @@
-# MANIFEST-ZIP — version publique (attestations retirées, PDF dérivés conservés)
+# MANIFEST-ZIP — version publique V15.8.0-FINALE (attestations retirées, PDF dérivés régénérés)
 
-Retraits : Acte officiel, Pièces complémentaires (liasse), Synthèse de campagne.
-Conservés : les 2 PDF de `compatible/` (complet + compact 14 pages) et la variante `.txt`.
+Retraits : Acte officiel, Pièces complémentaires (liasse), Synthèse de campagne, variante obsolète `compatible/keo-udvi-ebp.txt` (retirée le 2026-12-14).
+Conservés : les 2 PDF de `compatible/` (complet 48 pages + compact 14 pages), régénérés à partir du maître V15.8.0-FINALE.
 
 | Archive dans le dépôt | Octets | SHA-256 | Contenu |
 |---|---:|---|---|
-| `iZqojhNDhmHpdXZN.zip` | 1,856,680 | `c0eae67b7b5d8028005eab1f258a2195332d9dddc858f6578077ecc6af55d7ff` | Conteneur des six ZIP internes |
+| `iZqojhNDhmHpdXZN.zip` | 1,426,732 | `4a6cc1aa30b933900d922f49bc66ddc78c667c7bc11ec4f4d7bbc357b861298c` | Conteneur des six ZIP internes |
 
 | ZIP interne | Octets | SHA-256 | Contenu |
 |---|---:|---|---|
-| `KEO-UDVI-EBP_maitre-master.zip` | 1,455,802 | `f64a666b300e5ebe7447e1c9321f061fde67d784152d8f02271b3d3a87c955d1` | Maître texte + audit + compatible/ (2 PDF dérivés + .txt obsolète) |
-| `keo-agent-orchestration-workflows-agents.zip` | 79,666 | `421b3d490eeacb5c985ed663d8223ce85861562958015d05b6e975207a572371` | Agent / orchestration / sécurité |
-| `keo-custom-instructions-instructions-personnalisees.zip` | 179,224 | `5c481474403ebde28fa1360573ac68db2ab54a9aed3a4e710197df747557cd15` | 36 plateformes + variantes + multi-ia |
-| `keo-memoire-knowledge-connaissances.zip` | 45,421 | `8b14cc5f37f07e84d7b302de4a22cb5ef4d3d4fadbe53e43832af7e36ddacffa` | Mémoire 12 fichiers |
-| `keo-plugins-briques-plugins.zip` | 54,839 | `5053b4708b462b4b15887559c48eefacb1b62f937e6a60ad7c9c021432dee291` | Gabarits A2A / MCP / OpenAPI (stubs) |
-| `keo-skill-competence-skills.zip` | 107,996 | `06f73f801c56bda059a2b7def7948b268ef5c7275efdc547d58e174ae89b5344` | Compétence / Skill |
+| `KEO-UDVI-EBP_maitre-master.zip` | 941,903 | `e5486dcfbb9097a392622c8f82746caee1fe8d45aef9f43f84ea7be47b2786d3` | Maître texte V15.8.0 + journal des corrections + audit + compatible/ (2 PDF dérivés du maître) |
+| `keo-agent-orchestration-workflows-agents.zip` | 80,171 | `8a2c4e5cb115a7f340de56e8c61a35cbefb9e73016e396175024327d6b7c5fcc` | Agent / orchestration / sécurité |
+| `keo-custom-instructions-instructions-personnalisees.zip` | 191,565 | `3fe7f54ce913632cc577e0c1fdf641c312c5a9bb67f85750b0c64a0a334b5027` | 36 plateformes + variantes + multi-ia |
+| `keo-memoire-knowledge-connaissances.zip` | 45,923 | `2af7fb9ff3721cfffec1d93a301ac47b6d4a0cceafe518cd6aa75d7f40254586` | Mémoire 12 fichiers |
+| `keo-plugins-briques-plugins.zip` | 55,299 | `ea5a4238c7883ffe5c4efbeeeaa3c02c86003953fa4ef003414ae4209fbea31d` | Gabarits A2A / MCP / OpenAPI (stubs) |
+| `keo-skill-competence-skills.zip` | 109,001 | `38dc12d31803b0499124fd1d954b7eaf495ca7d822801686272c06ea9297eb94` | Compétence / Skill |
 
-Total des six ZIP internes : 1,922,948 octets.
+Total des six ZIP internes : 1,423,862 octets.
 
-Empreintes SHA-256 calculées sur les octets exacts des fichiers ZIP. La copie historique de ce manifeste contenue dans le paquet maître n'est pas réécrite ; ce manifeste racine fait référence pour l'archive publiée ici.
+Maître `keo-udvi-ebp.md` V15.8.0-FINALE : 186 418 octets, 1 959 lignes ; brute `7803b4996bacaf713c46fe24e8222e074ff81c358f20434bb02175336e28bfa6` ; normalisée §7.2.1 `a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa`.
+
+Empreintes SHA-256 calculées sur les octets exacts des fichiers ZIP. La copie de ce manifeste contenue dans l'archive liste les six ZIP internes ; ce manifeste racine fait référence pour l'archive publiée ici.
