@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Vérification automatique KEO-UDVI-EBP (bibliothèque standard uniquement).
+"""Vérification automatique KEO-UDVI-EBP (bibliothèque standard ; le test du
+paquet agent, lui, demande PyYAML, installé par le workflow).
 
 Contrôles, dans l'ordre :
   1. Empreinte SHA-256 du ZIP d'archive (MANIFEST-ZIP.md / README).
