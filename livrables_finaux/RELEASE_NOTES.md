@@ -27,6 +27,7 @@ Intégrées comme améliorations éditoriales. Cette relecture n'a pas valeur de
 * Défauts corrigés pendant l'audit : phrase de crise mal insérée dans la variante complète ; ligne §16.7 erronée dans deux extraits ; copie du noyau de l'agent incomplète.
 * Correctif du 14/12 : numéro de version interne de la compétence (`SKILL.md`) et de l'agent (`agent.yaml`) resté à 15.7.4, corrigé en 15.9.0 ; archive reconstruite, tests rejoués (14/14, 10/10, 10/10, 12/12, E2E 34/34).
 * PDF complet (49 pages) et compact (14 pages) régénérés à partir du maître.
+* Erratum connu (14/12) : dans le paquet instructions, `platforms/chatgpt/instructions-paid.txt` indique « V15.9.0-FINALE … 2026-11-13 » ; la bonne date est 2026-12-14, le contenu est bien V15.9.0. L'archive n'est pas reconstruite pour cela, car son empreinte est citée dans le registre de traçabilité et l'avenant ; correction prévue dans la prochaine version.
 * PR #4 (fusionnée le 14/12) : serveur MCP `keo-local` porté de 4 à 8 outils (`keo_psy_fiche`, `keo_ms_fiche`, `keo_crisis_protocol` et `keo_status` ajoutés) ; vérificateur 14/14 ; 8 tests unitaires du serveur. Le même jour à 20:09, l'agent cloud Copilot `keo-udvi-ebp` a appelé nativement `keo_read`, `keo_status` et `keo_psy_fiche`.
 
 ### ✅ Contrôles exécutés le 2026-12-14

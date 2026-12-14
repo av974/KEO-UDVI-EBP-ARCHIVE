@@ -31,6 +31,8 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 
 - [ ] **Tester les agents Mistral** (`keo-agent/`, `keo-workflow/`) avec votre clé Mistral (`agents chat`), sans données personnelles tant que l'AIPD n'est pas signée.
 
+- [ ] **Prochaine version (V15.9.1 ou suivante)** : corriger la date de `platforms/chatgpt/instructions-paid.txt` (2026-11-13 → date de la version) ; trancher le 3919 (horaires, §22.4 l. 1932) et sourcer le 3020 (l. 1930). Erratum consigné dans les notes de version.
+
 - [ ] **Réinstaller V15.9.0 dans chaque IA** : remplacer l'ancien fichier maître et les anciennes instructions par ceux de l'archive V15.9.0 ; vérifier l'empreinte du fichier installé (`859b4e11…` brute).
 
 - [ ] **Dépôt Copyright01 (optionnel)** : le certificat CR-2026-42292 horodate l'archive de novembre (V15.7.x) et reste valable pour elle. Pour horodater V15.9.0, effectuer un nouveau dépôt.
