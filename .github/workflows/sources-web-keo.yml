@@ -1,0 +1,89 @@
+name: Sources web KEO (bloc C)
+
+# Ouvre les sources primaires citées par le maître pour C1–C5
+# et consigne URL, date, code HTTP, empreinte de la page et extraits.
+# Lecture seule : aucun commit, aucune écriture dans le dépôt.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ouvrir les sources et extraire
+        shell: python3 {0}
+        run: |
+          import datetime, hashlib, html, os, re, urllib.request
+
+          SOURCES = [
+              ("C1 — 3018 (7 j/7, 9 h–23 h)",
+               "https://www.service-public.gouv.fr/particuliers/vosdroits/F32239",
+               ["3018"]),
+              ("C2 — 3133 remplace 3977 (1er mars 2026)",
+               "https://www.info.gouv.fr/actualite/contre-la-maltraitance-des-adultes-vulnerables-appelez-le-3133",
+               ["3133", "3977"]),
+              ("C3 — 3114 (24 h/24, 7 j/7)",
+               "https://3114.fr/",
+               ["24h/24", "24 h/24", "24h / 24", "7j/7", "7 j/7"]),
+              ("C4 — 3919 (24 h/24, 7 j/7)",
+               "https://www.service-public.gouv.fr/particuliers/actualites/A16929",
+               ["3919"]),
+              ("C5 — FIPS 203 (13/08/2024)", "https://csrc.nist.gov/pubs/fips/203/final", ["August 13, 2024", "08/13/2024"]),
+              ("C5 — FIPS 204 (13/08/2024)", "https://csrc.nist.gov/pubs/fips/204/final", ["August 13, 2024", "08/13/2024"]),
+              ("C5 — FIPS 205 (13/08/2024)", "https://csrc.nist.gov/pubs/fips/205/final", ["August 13, 2024", "08/13/2024"]),
+          ]
+
+          def texte(raw):
+              s = raw.decode("utf-8", "replace")
+              s = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", s)
+              s = re.sub(r"(?s)<[^>]+>", " ", s)
+              return re.sub(r"\s+", " ", html.unescape(s))
+
+          out = ["# Sources web KEO — bloc C", ""]
+          for nom, url, termes in SOURCES:
+              date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+              out += [f"## {nom}", f"- URL : {url}", f"- Date de consultation : {date}"]
+              try:
+                  req = urllib.request.Request(url, headers={
+                      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) keo-verification-sources",
+                      "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8"})
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      raw = r.read()
+                      out.append(f"- HTTP : {r.status} ; URL finale : {r.geturl()}")
+                  out.append(f"- SHA-256 de la page reçue : {hashlib.sha256(raw).hexdigest()} ({len(raw)} octets)")
+                  t = texte(raw)
+                  extraits = []
+                  for terme in termes:
+                      for m in re.finditer(re.escape(terme), t):
+                          e = t[max(0, m.start() - 160): m.end() + 160].strip()
+                          if e not in extraits:
+                              extraits.append(e)
+                          if len(extraits) >= 4:
+                              break
+                  if extraits:
+                      out.append("- Extraits (texte de la page, mot pour mot) :")
+                      out += [f"  > {e}" for e in extraits[:4]]
+                  else:
+                      out.append(f"- Extraits : AUCUN des termes {termes} trouvé dans la page reçue")
+              except Exception as exc:
+                  out.append(f"- ÉCHEC : {type(exc).__name__}: {exc}")
+              out.append("")
+
+          rapport = "\n".join(out)
+          print(rapport)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(rapport + "\n")
+          with open("sources_web_keo.md", "w", encoding="utf-8") as f:
+              f.write(rapport + "\n")
+
+      - name: Conserver le rapport
+        uses: actions/upload-artifact@v4
+        with:
+          name: sources-web-keo
+          path: sources_web_keo.md
+          retention-days: 90
