@@ -2,7 +2,7 @@
 
 - **Date :** 2026-12-14
 - **Dépôt :** `av974/KEO-UDVI-EBP-ARCHIVE`
-- **Source unique :** `iZqojhNDhmHpdXZN.zip`, reconstruit le 2026-12-14 pour V15.9.0-FINALE et non extrait dans le dépôt : 1 446 424 octets, SHA-256 `f431c29d27ba938bfa2db008a6b3c823f32ac2597bcc5b3c424652eb483724f8`, vérifié avant et après le test de bout en bout.
+- **Source unique :** `iZqojhNDhmHpdXZN.zip`, reconstruit le 2026-12-14 pour V15.9.0-FINALE et non extrait dans le dépôt : 1 446 496 octets, SHA-256 `85f9ce812388e1007f6c6178e2c864e4fe2646d4a786fba64eda0aa9920e5e4b`, vérifié avant et après le test de bout en bout.
 - **Maître :** `keo-udvi-ebp.md` V15.9.0-FINALE, 188 765 octets, 1 961 lignes. Empreinte normalisée §7.2.1 : `250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36` ; brute `859b4e1110a772dba8bbac5143b9f026b3bb18c0c3f782a3e56727a97227e162`. Corrections : `CORRECTIONS-2026-12-14.md` (V15.8.0) et `CORRECTIONS-2026-12-14-V15.9.0.md` (V15.9.0) du paquet maître.
 
 ## Définition des statuts

@@ -22,9 +22,10 @@ Intégrées comme améliorations éditoriales. Cette relecture n'a pas valeur de
 * **Déploiement progressif** (§13.2) : pilote interne suivi, puis ouverture au public après bilan documenté.
 
 ### 📦 Archive d'installation
-* `iZqojhNDhmHpdXZN.zip` — 1 446 424 octets — SHA-256 `f431c29d27ba938bfa2db008a6b3c823f32ac2597bcc5b3c424652eb483724f8` ([av974/KEO-UDVI-EBP-ARCHIVE](https://github.com/av974/KEO-UDVI-EBP-ARCHIVE))
+* `iZqojhNDhmHpdXZN.zip` — 1 446 496 octets — SHA-256 `85f9ce812388e1007f6c6178e2c864e4fe2646d4a786fba64eda0aa9920e5e4b` ([av974/KEO-UDVI-EBP-ARCHIVE](https://github.com/av974/KEO-UDVI-EBP-ARCHIVE))
 * Six paquets alignés sur V15.9.0 ; 36 blocs plateformes et toutes les variantes complétés (posture du bénévole).
 * Défauts corrigés pendant l'audit : phrase de crise mal insérée dans la variante complète ; ligne §16.7 erronée dans deux extraits ; copie du noyau de l'agent incomplète.
+* Correctif du 14/12 : numéro de version interne de la compétence (`SKILL.md`) et de l'agent (`agent.yaml`) resté à 15.7.4, corrigé en 15.9.0 ; archive reconstruite, tests rejoués (14/14, 10/10, 10/10, 12/12, E2E 34/34).
 * PDF complet (49 pages) et compact (14 pages) régénérés à partir du maître.
 
 ### ✅ Contrôles exécutés le 2026-12-14
