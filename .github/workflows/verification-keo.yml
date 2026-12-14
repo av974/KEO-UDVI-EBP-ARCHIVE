@@ -24,3 +24,30 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check "pyyaml==6.0.2"
       - name: Contrôles KEO-UDVI-EBP
         run: python3 .github/keo-ci/verifier_keo.py
+
+  e2e-a2a:
+    # Chaîne complète : client → serveur A2A → orchestrateur → MCP keo-local → maître,
+    # puis construction et essai de l'image Docker du serveur.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances du serveur A2A
+        run: python3 -m pip install --disable-pip-version-check -r deploiement_A2A/requirements.txt
+      - name: Test de bout en bout
+        working-directory: deploiement_A2A
+        run: python3 test_global_e2e.py
+      - name: Image Docker du serveur A2A
+        run: |
+          docker build -f deploiement_A2A/Dockerfile -t keo-a2a .
+          docker run -d --name keo-a2a -p 127.0.0.1:8080:8080 keo-a2a
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/health && break; sleep 1; done
+          echo
+          curl -fsS -X POST http://127.0.0.1:8080/execute -H 'Content-Type: application/json' \
+            -d '{"requete": "J'"'"'ai des idées noires, aide-moi", "territoire": "FR"}' > reponse.json
+          python3 -c "import json; d=json.load(open('reponse.json')); print(d['reponse']); print(d['trace']); assert d['fiches'][0]['id']=='PSY004' and d['trace'].startswith('[KEO|LIVE]')"
+          docker logs keo-a2a
+          docker rm -f keo-a2a

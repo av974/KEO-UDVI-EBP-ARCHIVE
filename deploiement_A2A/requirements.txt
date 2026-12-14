@@ -1,5 +1,8 @@
-# Dépendances du futur serveur A2A KEO (gabarit — aucun serveur implémenté à ce jour).
-# a2a-sdk : SDK Python officiel A2A (https://a2a-protocol.org/latest/sdk/python/), version vérifiée sur PyPI le 2026-12-14.
-# Extra http-server : starlette + sse-starlette. uvicorn : serveur ASGI pour l'exécution.
+# Dépendances du serveur A2A KEO (server.py) et du test de bout en bout (test_global_e2e.py).
+# orchestrator.py n'utilise que la bibliothèque standard ; le serveur MCP keo-local aussi.
+# a2a-sdk : SDK Python officiel A2A (https://a2a-protocol.org/latest/sdk/python/), installé et testé le 2026-12-14.
+# Extra http-server : starlette + sse-starlette. uvicorn : serveur ASGI. httpx : client HTTP du test E2E
+# (déjà requis par a2a-sdk ; épinglé ici car le test l'importe directement).
 a2a-sdk[http-server]==1.4.1
 uvicorn==0.56.0
+httpx==0.29.0

@@ -1,0 +1,335 @@
+Test E2E KEO — 2026-12-14 08:27:31 UTC
+Python 3.13.18
+
+(a) serveur A2A lancé en arrière-plan : pid 777, http://127.0.0.1:32863
+
+(b) connexion client
+
+>>> GET /health
+<<< HTTP 200
+{
+  "statut": "ok",
+  "mcp": {
+    "name": "keo-local-mcp",
+    "version": "15.7.4-2"
+  },
+  "outils": [
+    "keo_list",
+    "keo_read",
+    "keo_search",
+    "local_sha256"
+  ],
+  "maitre_conforme": true,
+  "memoire_fiches_verifiees": [
+    "MS015",
+    "MS019",
+    "MS024",
+    "PSY001",
+    "PSY003",
+    "PSY004",
+    "PSY018",
+    "PSY027"
+  ],
+  "memoire_fiches_manquantes": []
+}
+  [PASS] serveur et orchestrateur prêts
+  [PASS] MCP keo-local expose 4 outils
+  [PASS] paquet mémoire : catalogue PSY/MS connaît toutes les fiches routées — MS015, MS019, MS024, PSY001, PSY003, PSY004, PSY018, PSY027
+
+>>> GET /agent-card
+<<< HTTP 200
+{
+  "name": "keo-udvi-ebp-coordinator",
+  "description": "Agent KEO-UDVI-EBP V15.7.4-FINALE (prototype local) : routage méthodologique, fiches PSY/MS lues dans le maître via MCP, orientation de crise non substitutive. Aucun diagnostic, aucune prescription, aucun modèle d'IA appelé (routage par règles).",
+  "supportedInterfaces": [
+    {
+      "url": "http://127.0.0.1:32863/",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "url": "https://github.com/av974/KEO-UDVI-EBP-ARCHIVE",
+    "organization": "KEO-UDVI-EBP (prototype)"
+  },
+  "version": "0.1.0-local",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "keo-routing",
+      "name": "KEO routing",
+      "description": "Ordre de décision workflows/routing.md : risque, régime, fiche PSY/MS (§3, §5, §11).",
+      "tags": [
+        "methodology",
+        "safety-gates"
+      ],
+      "examples": [
+        "/psy004",
+        "/ms024"
+      ]
+    },
+    {
+      "id": "keo-crisis-orientation",
+      "name": "KEO crisis orientation",
+      "description": "Orientation rédactionnelle §8.3 / §22 (PSY003, PSY004) ; numéros donnés seulement si le territoire est connu ; jamais une intervention réelle.",
+      "tags": [
+        "crisis",
+        "territoriality"
+      ],
+      "examples": [
+        "J'ai des idées noires, aide-moi"
+      ]
+    }
+  ]
+}
+  [PASS] /agent-card : 200 et compétences
+  [PASS] Agent Card A2A standard (/.well-known/agent-card.json)
+
+(c) requête complexe
+
+>>> POST /execute « J'ai des idées noires, aide-moi » (territoire FR)
+<<< HTTP 200
+{
+  "reponse": "Merci de me l'avoir dit. Ce que tu vis compte, et tu n'as pas à rester seul avec ça. Es-tu en danger immédiat, ou as-tu déjà commencé à te faire du mal ? Si tu es en danger maintenant, appelle le 15 ou le 112, et rapproche-toi d'une personne de confiance. Tu peux aussi appeler le 3114, gratuit, 24 h/24 et 7 j/7 ; il ne remplace pas les secours en danger immédiat. Je reste disponible pour continuer l'échange.",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · territoire=FR · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "routage": {
+    "regle": "confidence suicidaire",
+    "declencheur": "idees noires",
+    "regime": "URGENCE",
+    "risque": "S"
+  },
+  "fiches": [
+    {
+      "id": "PSY004",
+      "titre": "Réponse à une confidence suicidaire",
+      "ligne": 694,
+      "extrait": "### PSY004 — Réponse à une confidence suicidaire (`/psy004`)\n**But:** répondre avec empathie et orienter sans jugement.\n**Consigne:** remercier la personne d'avoir parlé, reconnaître la souffrance, demander directement et brièvement si elle est en danger immédiat ou a déjà commencé à se faire du mal. En cas de danger, proposer de joindre les secours locaux du territoire (§22) maintenant et de se r"
+    },
+    {
+      "id": "PSY003",
+      "titre": "Repérage conversationnel d'une urgence",
+      "ligne": 689,
+      "extrait": "### PSY003 — Repérage conversationnel d'une urgence (`/psy003`)\n**But:** orienter vers une aide immédiate si des indices explicites le justifient, sans diagnostic ni score.\n**Consigne:** rechercher uniquement les éléments utiles à la sécurité immédiate; si danger immédiat possible, conseiller l'aide humaine urgente et ne pas prolonger le questionnaire. Ne jamais conclure « risque faible » ou garan"
+    }
+  ],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### PSY004 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "1 occurrence(s) de « ### PSY004 — » [RÉEL NATIF]\nKEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md:694:
+
+(d) vérification de la chaîne
+  [PASS] code 200
+  [PASS] orchestrateur : règle « confidence suicidaire », régime URGENCE
+  [PASS] fiche PSY004 renvoyée — ['PSY004', 'PSY003']
+  [PASS] texte de la fiche lu dans le maître
+  [PASS] serveur MCP réellement appelé (keo_search sur PSY004) — 2 appel(s)
+  [PASS] serveur MCP identifié
+  [PASS] réponse : question sur le danger, 15/112, 3114, personne de confiance
+  [PASS] trace [KEO|LIVE] avec fiche et tool_mode=REAL
+
+>>> POST /execute même requête, territoire inconnu
+<<< HTTP 200
+{
+  "reponse": "Merci de me l'avoir dit. Ce que tu vis compte, et tu n'as pas à rester seul avec ça. Es-tu en danger immédiat, ou as-tu déjà commencé à te faire du mal ? Si tu es en danger maintenant, appelle le numéro d'urgence de ton pays, et rapproche-toi d'une personne de confiance. Je reste disponible pour continuer l'échange.",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "routage": {
+    "regle": "confidence suicidaire",
+    "declencheur": "idees noires",
+    "regime": "URGENCE",
+    "risque": "S"
+  },
+  "fiches": [
+    {
+      "id": "PSY004",
+      "titre": "Réponse à une confidence suicidaire",
+      "ligne": 694,
+      "extrait": "### PSY004 — Réponse à une confidence suicidaire (`/psy004`)\n**But:** répondre avec empathie et orienter sans jugement.\n**Consigne:** remercier la personne d'avoir parlé, reconnaître la souffrance, demander directement et brièvement si elle est en danger immédiat ou a déjà commencé à se faire du mal. En cas de danger, proposer de joindre les secours locaux du territoire (§22) maintenant et de se r"
+    },
+    {
+      "id": "PSY003",
+      "titre": "Repérage conversationnel d'une urgence",
+      "ligne": 689,
+      "extrait": "### PSY003 — Repérage conversationnel d'une urgence (`/psy003`)\n**But:** orienter vers une aide immédiate si des indices explicites le justifient, sans diagnostic ni score.\n**Consigne:** rechercher uniquement les éléments utiles à la sécurité immédiate; si danger immédiat possible, conseiller l'aide humaine urgente et ne pas prolonger le questionnaire. Ne jamais conclure « risque faible » ou garan"
+    }
+  ],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### PSY004 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "1 occurrence(s) de « ### PSY004 — » [RÉEL NATIF]\nKEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md:694: ### PSY004 — Réponse à une confi"
+      },
+      {
+        "outil": "keo_search",
+      
+  [PASS] territoire inconnu : aucun numéro transposé (§22)
+
+>>> POST /execute « /ms024 »
+<<< HTTP 200
+{
+  "reponse": "[KEO|REPONSE] régime=STANDARD · destinataire=utilisateur · livrable=orientation selon fiche · mode_keo=SIMULÉ_RÉEL\n\n8.7 — Fiche MS024 (Anonymisation avant usage d’une IA) : Notes, comptes rendus, études de cas et documents sociaux/sanitaires avant usage d’une IA.\n\n8.22 — Auto-audit : réponse assemblée par règles à partir des fiches du maître ; aucun diagnostic ; validation humaine requise avant tout usage à enjeu.",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=MS024 · territoire=FR · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "routage": {
+    "regle": "commande /ms024",
+    "declencheur": "/ms024",
+    "regime": "STANDARD",
+    "risque": "R"
+  },
+  "fiches": [
+    {
+      "id": "MS024",
+      "titre": "Anonymisation avant usage d’une IA",
+      "ligne": 948,
+      "extrait": "### MS024 — Anonymisation avant usage d’une IA (`/ms024`)\n**Usage:** Notes, comptes rendus, études de cas et documents sociaux/sanitaires avant usage d’une IA.\n**Procédure:** 1) Vérifier que le traitement par l’outil est autorisé et nécessaire; en cas de doute, ne pas transmettre le document. 2) Retirer noms, initiales identifiantes, coordonnées, numéros de dossier, identifiants administratifs et "
+    }
+  ],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### MS024 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "1 occurrence(s) de « ### MS024 — » [RÉEL NATIF]\nKEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md:948: ### MS024 — Anonymisation avant u"
+      }
+    ]
+  }
+}
+  [PASS] commande /ms024 → fiche MS024
+
+>>> POST /execute « /psy999 »
+<<< HTTP 200
+{
+  "reponse": "ID INCONNU : PSY999 n'existe pas dans le maître (§11.2).",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=AUCUNE · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "routage": {
+    "regle": "commande /psy999",
+    "declencheur": "/psy999",
+    "regime": "STANDARD",
+    "risque": "R"
+  },
+  "fiches": [],
+  "mcp": {
+    "serveur": {
+      "name": "keo-local-mcp",
+      "version": "15.7.4-2"
+    },
+    "outils_exposes": [
+      "keo_list",
+      "keo_read",
+      "keo_search",
+      "local_sha256"
+    ],
+    "appels": [
+      {
+        "outil": "keo_search",
+        "arguments": {
+          "query": "### PSY999 —",
+          "path_contains": "keo-udvi-ebp.md",
+          "max_results": 1
+        },
+        "erreur": false,
+        "extrait": "0 occurrence(s) de « ### PSY999 — » [RÉEL NATIF]"
+      }
+    ]
+  }
+}
+  [PASS] identifiant inconnu → ID INCONNU, rien d'inventé
+
+>>> POST /execute requête vide
+<<< HTTP 400
+{
+  "erreur": "[BLOQUÉ] champ « requete » vide"
+}
+  [PASS] requête vide refusée (400)
+
+>>> Client A2A officiel (a2a-sdk) : résolution de l'Agent Card puis SendMessage JSON-RPC
+<<< réponse A2A :
+Merci de me l'avoir dit. Ce que tu vis compte, et tu n'as pas à rester seul avec ça. Es-tu en danger immédiat, ou as-tu déjà commencé à te faire du mal ? Si tu es en danger maintenant, appelle le 15 ou le 112, et rapproche-toi d'une personne de confiance. Tu peux aussi appeler le 3114, gratuit, 24 h/24 et 7 j/7 ; il ne remplace pas les secours en danger immédiat. Je reste disponible pour continuer l'échange.
+
+[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · territoire=FR · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé
+  [PASS] protocole A2A (JSON-RPC, client officiel) : réponse + trace PSY004
+
+--- journal du serveur A2A ---
+INFO:     Started server process [777]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:32863 (Press CTRL+C to quit)
+2026-12-14 08:27:31,834 keo.a2a INFO orchestrateur prêt : MCP keo-local-mcp/15.7.4-2, outils ['keo_list', 'keo_read', 'keo_search', 'local_sha256'], maître conforme
+INFO:     127.0.0.1:42934 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42934 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42934 - "GET /agent-card HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42934 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
+2026-12-14 08:27:31,888 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] appels_mcp=2
+INFO:     127.0.0.1:42934 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 08:27:31,935 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] appels_mcp=2
+INFO:     127.0.0.1:42934 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 08:27:31,961 keo.a2a INFO /execute : règle=commande /ms024 fiches=['MS024'] appels_mcp=1
+INFO:     127.0.0.1:42934 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 08:27:31,985 keo.a2a INFO /execute : règle=commande /psy999 fiches=[] appels_mcp=1
+INFO:     127.0.0.1:42934 - "POST /execute HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42934 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42942 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
+2026-12-14 08:27:32,190 keo.a2a INFO A2A message/send : règle=confidence suicidaire fiches=['PSY004', 'PSY003']
+INFO:     127.0.0.1:42942 - "POST / HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [777]
+  [PASS] ZIP d'archive inchangé (SHA-256)
+
+BILAN : 19/19 contrôles réussis — SUCCÈS

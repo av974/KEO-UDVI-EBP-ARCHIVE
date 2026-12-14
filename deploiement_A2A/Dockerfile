@@ -1,25 +1,30 @@
-# Gabarit d'image pour le futur serveur A2A KEO-UDVI-EBP.
-# STATUT : GABARIT — aucun serveur A2A n'est implémenté. Le fichier server.py est à écrire
-# (voir livrables_finaux/A2A_ET_CLOUD_SETUP.md, partie 2) avant toute construction utile.
-# Aucune clé, jeton ni secret dans l'image : les fournir par variables d'environnement au déploiement.
+# Image du serveur A2A KEO-UDVI-EBP (prototype local).
+# À construire depuis la RACINE du dépôt (le serveur MCP et le ZIP d'archive sont nécessaires) :
+#   docker build -f deploiement_A2A/Dockerfile -t keo-a2a .
+#   docker run --rm -p 127.0.0.1:8080:8080 keo-a2a
+# Aucune authentification n'est implémentée : ne pas exposer ce conteneur sur Internet.
+# Aucune clé, jeton ni secret dans l'image.
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8080
+    PORT=8080 \
+    KEO_A2A_URL=http://127.0.0.1:8080/
 
 WORKDIR /app
 
 # Utilisateur non privilégié (moindre privilège).
 RUN useradd --create-home --uid 10001 keo
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY deploiement_A2A/requirements.txt deploiement_A2A/requirements.txt
+RUN pip install --no-cache-dir -r deploiement_A2A/requirements.txt
 
-# server.py doit exposer une application ASGI nommée « app » et servir l'Agent Card
-# à /.well-known/agent-card.json (convention A2A rapportée, à revérifier au déploiement).
-COPY server.py agent-card.json ./
+# Source unique : le ZIP d'archive (aucune extraction) et le serveur MCP qui le lit.
+COPY iZqojhNDhmHpdXZN.zip ./
+COPY .github/keo-mcp/keo_mcp_server.py .github/keo-mcp/keo_mcp_server.py
+COPY deploiement_A2A/orchestrator.py deploiement_A2A/server.py deploiement_A2A/
 
+WORKDIR /app/deploiement_A2A
 USER keo
 EXPOSE 8080
 
