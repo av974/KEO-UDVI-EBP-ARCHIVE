@@ -33,8 +33,10 @@
 ### État actuel du prototype
 - **Serveur A2A local codé** : `deploiement_A2A/server.py`, avec le SDK officiel `a2a-sdk 1.4.1` (Agent Card à `/.well-known/agent-card.json` et `/agent-card`, JSON-RPC A2A sur `/`, route `/execute`). L'étape 1 ci-dessous est donc faite.
 - **Couplage** : le serveur appelle l'orchestrateur `deploiement_A2A/orchestrator.py`, qui interroge le serveur MCP local `keo-local` (`.github/keo-mcp/keo_mcp_server.py`) pour lire les fiches PSY/MS dans le maître, sans extraction du ZIP.
-- **Tests** : en local (`deploiement_A2A/test_global_e2e.py`, journal `deploiement_A2A/RESULTATS_E2E_2026-12-14.log`) et dans la CI GitHub (workflow `verification-keo.yml`, job `e2e-a2a`, qui construit et essaie aussi l'image Docker).
-- **Limite importante** : aucun modèle d'IA n'est connecté (routage par mots-clés, réponses assemblées à partir des fiches), et le serveur n'est pas déployé sur Internet (pas d'URL publique, ni HTTPS, ni authentification). Ne pas l'exposer publiquement en l'état.
+- **Tests** : en local (`deploiement_A2A/test_global_e2e.py`, 34/34, journal `deploiement_A2A/RESULTATS_E2E_2026-12-14_v0.2.log`) et dans la CI GitHub (workflow `verification-keo.yml`, job `e2e-a2a`, qui construit et essaie aussi l'image Docker).
+- **Sécurité en place** : clé d'accès `Authorization: Bearer` sur `POST /execute` et `POST /` (variable `KEO_API_KEYS`, une ou plusieurs clés séparées par des virgules) ; Agent Card et `/health` publics ; schéma Bearer déclaré dans l'Agent Card ; limitation de débit par adresse IP (`KEO_RATE_LIMIT`, 30 requêtes par minute par défaut) ; l'image Docker refuse de démarrer sans clé (`KEO_REQUIRE_AUTH=1`) ; le texte des requêtes n'est pas journalisé.
+- **Modèle d'IA (facultatif)** : en régime STANDARD seulement, l'explication peut être rédigée par Claude via l'API Messages d'Anthropic (SDK `anthropic`, modèle `claude-opus-5-5` par défaut, repli serveur en cas de refus). Le régime URGENCE reste toujours déterministe. Activation : `KEO_LLM=anthropic`, `KEO_LLM_DONNEES_AUTORISEES=1` (à ne poser qu'une fois l'AIPD signée, car le texte des requêtes part chez Anthropic) et la clé `ANTHROPIC_API_KEY` fournie par le gestionnaire de secrets de l'hébergeur. En cas d'erreur, la réponse par gabarit est rendue et la trace l'indique (`llm=REPLI gabarit (…)`).
+- **Limite importante** : le serveur n'est pas déployé (pas d'hébergeur choisi, pas d'URL publique, pas de HTTPS) et le rédacteur IA n'a été essayé qu'avec un faux serveur local, sans clé réelle.
 
 **A2A n'est utile que** si plusieurs agents distincts doivent collaborer. Pour un usage individuel, il n'apporte rien : l'agent Copilot et les instructions suffisent.
 
@@ -42,14 +44,14 @@
 | Élément | Décision à prendre |
 |---|---|
 | Hébergeur | Service capable d'exposer une URL HTTPS publique et stable (serveur, conteneur, plateforme applicative). Coût et localisation des données à évaluer. |
-| Implémentation | SDK A2A officiel (voir <https://a2a-protocol.org/latest/specification/>, à revérifier à la date du déploiement). Aucun code n'est fourni dans l'archive. |
-| Modèle(s) IA appelés | Fournisseur, clés d'API, coût ; `MULTI_IA_RÉEL` exige plusieurs modèles distincts réellement appelés (§12.1). |
-| Authentification | Obligatoire pour toute action externe (gabarit : `authentication_required_for_external_actions: true`). |
+| Implémentation | Faite dans le dépôt : `deploiement_A2A/` (SDK A2A officiel 1.4.1, image Docker). |
+| Modèle(s) IA appelés | Branchement Claude prêt (désactivé). À décider : compte API Anthropic, budget, activation après AIPD. `MULTI_IA_RÉEL` exigerait plusieurs modèles distincts réellement appelés (§12.1). |
+| Authentification | En place (clé Bearer). Reste à décider : qui reçoit une clé, comment elle est transmise et renouvelée. |
 | Données | Si des données personnelles ou de santé transitent : conditions §13.2 (voir `VALIDATION_A_SIGNER.md`), AIPD si le RGPD l'exige. |
 
 ### Étapes
 1. Implémenter le serveur avec le SDK officiel, en reprenant uniquement les compétences utiles du gabarit (`keo-routing`, `keo-source-verification`, `keo-crisis-orientation`).
-2. Le déployer derrière HTTPS ; obtenir l'URL réelle.
+2. Le déployer derrière HTTPS ; obtenir l'URL réelle. Variables à fournir à l'hébergeur : `KEO_API_KEYS` (secret), `KEO_A2A_URL` (URL publique), éventuellement `FORWARDED_ALLOW_IPS` (adresse du proxy de l'hébergeur) et, pour le modèle d'IA, `KEO_LLM`, `KEO_LLM_DONNEES_AUTORISEES`, `ANTHROPIC_API_KEY` (secret).
 3. Compléter `agent-card-template.json` : `url` réelle, `provider`, retirer `status: TEMPLATE_ONLY_NOT_RUNNING` **seulement après** le test de l'étape 5.
 4. Servir l'Agent Card à `https://<domaine>/.well-known/agent-card.json` (convention rapportée par la documentation A2A consultée le 2026-12-09 — **RAPPORTÉ, à revérifier**).
 5. Tester : récupérer l'Agent Card, envoyer une tâche minimale non destructive, conserver la requête et la réponse brutes (§6.6).

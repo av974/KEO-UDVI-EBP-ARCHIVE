@@ -6,3 +6,6 @@
 a2a-sdk[http-server]==1.4.1
 uvicorn==0.56.0
 httpx==0.29.0
+# anthropic : SDK officiel de l'API Claude, utilisé seulement si KEO_LLM=anthropic (rédacteur IA facultatif).
+# Le test E2E le remplace par un faux serveur local : aucune clé réelle, aucun appel réseau.
+anthropic==2.20.0

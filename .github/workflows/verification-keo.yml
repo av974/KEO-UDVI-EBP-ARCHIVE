@@ -43,10 +43,15 @@ jobs:
       - name: Image Docker du serveur A2A
         run: |
           docker build -f deploiement_A2A/Dockerfile -t keo-a2a .
-          docker run -d --name keo-a2a -p 127.0.0.1:8080:8080 keo-a2a
+          # Sans clé, l'image doit refuser de démarrer (KEO_REQUIRE_AUTH=1).
+          if docker run --rm keo-a2a python -c "import server"; then echo "ERREUR : démarrage sans clé accepté"; exit 1; fi
+          docker run -d --name keo-a2a -p 127.0.0.1:8080:8080 -e KEO_API_KEYS=cle-ci-factice keo-a2a
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/health && break; sleep 1; done
           echo
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/execute -H 'Content-Type: application/json' -d '{"requete": "bonjour"}')
+          test "$code" = "401" && echo "sans clé : 401"
           curl -fsS -X POST http://127.0.0.1:8080/execute -H 'Content-Type: application/json' \
+            -H 'Authorization: Bearer cle-ci-factice' \
             -d '{"requete": "J'"'"'ai des idées noires, aide-moi", "territoire": "FR"}' > reponse.json
           python3 -c "import json; d=json.load(open('reponse.json')); print(d['reponse']); print(d['trace']); assert d['fiches'][0]['id']=='PSY004' and d['trace'].startswith('[KEO|LIVE]')"
           docker logs keo-a2a

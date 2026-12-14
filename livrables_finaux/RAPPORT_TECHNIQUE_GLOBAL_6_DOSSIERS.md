@@ -21,7 +21,7 @@
 | 2 | Skill (`keo-skill-competence-skills`) | **[TESTÉ]** | 14/14 tests de structure (CI) ; non chargé comme compétence sur une plateforme |
 | 3 | Instructions personnalisées (`keo-custom-instructions-…`) | **[TESTÉ]** | 6/6 contrôles de longueur (CI) ; l'adaptation Copilot du dépôt (`.github/copilot-instructions.md`) est active dans les sessions Copilot observées |
 | 4 | Mémoire / connaissances (`keo-memoire-knowledge-connaissances`) | **[TESTÉ]** | Le catalogue PSY/MS est lu par MCP au démarrage de l'orchestrateur ; contrôle de cohérence dans le test de bout en bout (8/8 fiches routées présentes) ; non chargé dans une mémoire de plateforme |
-| 5 | Orchestration (`keo-agent-orchestration-workflows-agents`) | **[OPÉRATIONNEL]** (prototype local) | `deploiement_A2A/orchestrator.py` applique `workflows/routing.md` ; tests du paquet 10/10 ; test de bout en bout 19/19 |
+| 5 | Orchestration (`keo-agent-orchestration-workflows-agents`) | **[OPÉRATIONNEL]** (prototype local) | `deploiement_A2A/orchestrator.py` applique `workflows/routing.md` ; tests du paquet 10/10 ; test de bout en bout 34/34 |
 | 6 | Plugins (`keo-plugins-briques-plugins`) | **Mixte** (détail ci-dessous) | Tests de structure du paquet 10/10 (CI) |
 
 ### Détail du dossier 6 (plugins)
@@ -29,7 +29,7 @@
 | Brique | Statut | Preuve |
 |---|---|---|
 | MCP (`integrations/mcp`) | **[OPÉRATIONNEL]** | Serveur `.github/keo-mcp/keo_mcp_server.py`, 4 outils, appelé par l'orchestrateur ; contrôles CI 4a–4d |
-| A2A (`integrations/a2a`) | **[OPÉRATIONNEL]** (local, non déployé) | `deploiement_A2A/server.py` (a2a-sdk 1.4.1) : Agent Card, JSON-RPC A2A, `/agent-card`, `/execute` ; testé avec le client A2A officiel ; image Docker construite et testée en CI |
+| A2A (`integrations/a2a`) | **[OPÉRATIONNEL]** (local, prêt à déployer, non déployé) | `deploiement_A2A/server.py` (a2a-sdk 1.4.1) : Agent Card, JSON-RPC A2A, `/agent-card`, `/execute` ; clé Bearer et limitation de débit ; testé avec le client A2A officiel ; image Docker construite et testée en CI |
 | Vérification d'empreinte (`integrations/hash-verification`) | **[TESTÉ]** | `sha256_check.sh` est exécuté par les tests du paquet (syntaxe puis calcul sur une copie du maître), dans la CI ; même fonction dans l'outil MCP `local_sha256` |
 | Recherche web (`integrations/web-research`) | **[GABARIT SEULEMENT]** | Aucun code. La vérification des sources passe par le workflow `sources-web-keo.yml`, qui est distinct de ce gabarit |
 | Traitement de fichiers (`integrations/file-processing`) | **[GABARIT SEULEMENT]** | Aucun code |
@@ -38,12 +38,13 @@
 
 ```
 client HTTP / client A2A officiel
-        │  POST /execute  ·  JSON-RPC SendMessage (A2A 1.0)
+        │  POST /execute  ·  JSON-RPC SendMessage (A2A 1.0)  ·  Authorization: Bearer <clé>
         ▼
 deploiement_A2A/server.py ──── Agent Card : /agent-card, /.well-known/agent-card.json
         │  appel Python (thread)
         ▼
 deploiement_A2A/orchestrator.py ── routage : risque → régime → fiche (routing.md)
+        │                         └─ option : rédaction STANDARD par Claude (API Messages, SDK anthropic)
         │  JSON-RPC 2.0 sur STDIO (sous-processus)
         ▼
 .github/keo-mcp/keo_mcp_server.py ── keo_search / keo_read / local_sha256
@@ -54,8 +55,8 @@ iZqojhNDhmHpdXZN.zip ── maître (fiches PSY/MS), SYSTEM_INSTRUCTIONS.md, rou
 
 ## Test de bout en bout (`deploiement_A2A/test_global_e2e.py`)
 
-- **Exécution locale :** 19/19, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14.log`.
-- **Exécution CI GitHub :** run 49244335019, jobs `verifier` et `e2e-a2a` réussis.
+- **Version 0.2 (authentification et rédacteur IA) :** 34/34 en local, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14_v0.2.log`. Le test vérifie aussi l'image Docker en CI (refus de démarrer sans clé, 401 sans clé, réponse PSY004 avec clé).
+- **Version 0.1 :** 19/19 en local (`deploiement_A2A/RESULTATS_E2E_2026-12-14.log`) et en CI (run 49244335019).
 
 | Contrôle | Résultat |
 |---|---|
@@ -68,7 +69,13 @@ iZqojhNDhmHpdXZN.zip ── maître (fiches PSY/MS), SYSTEM_INSTRUCTIONS.md, rou
 | Réponse : question sur le danger, 15/112, 3114, personne de confiance ; trace `[KEO\|LIVE]` avec `tool_mode=REAL` | PASS |
 | Territoire inconnu : aucun numéro transposé (§22) | PASS |
 | `/ms024` → MS024 ; `/psy999` → `ID INCONNU` ; requête vide → 400 | PASS |
-| Protocole A2A (client officiel, JSON-RPC) : réponse et trace PSY004 | PASS |
+| Protocole A2A (client officiel, JSON-RPC, avec clé) : réponse et trace PSY004 | PASS |
+| Authentification : sans clé ou mauvaise clé → 401 (`/execute` et JSON-RPC) ; `/health` et Agent Card publics ; schéma Bearer déclaré dans l'Agent Card | PASS |
+| Limitation de débit : au-delà de la limite par minute → 429 | PASS |
+| `KEO_REQUIRE_AUTH=1` sans clé → démarrage refusé | PASS |
+| Rédacteur IA (faux serveur Messages API local) : URGENCE jamais transmise au modèle ; STANDARD → un appel avec `claude-opus-5-5`, consignes KEO, fiche transmise, repli serveur `fallbacks=default` ; texte inséré entre les lignes 8.7 et 8.22 ; trace `llm=claude-opus-5-5` | PASS |
+| API Messages en panne (500) → réponse par gabarit, trace `llm=REPLI gabarit (erreur API 500)` | PASS |
+| Garde AIPD : `KEO_LLM=anthropic` sans `KEO_LLM_DONNEES_AUTORISEES=1` → modèle bloqué | PASS |
 | ZIP inchangé (SHA-256) | PASS |
 
 **Contre-épreuve :** si le serveur MCP est rendu indisponible (`KEO_MCP_SERVER` pointé vers un chemin absent), le test échoue (code 1, `[INDISPONIBLE ICI] serveur MCP absent`). Il détecte donc une chaîne cassée.
@@ -80,19 +87,21 @@ iZqojhNDhmHpdXZN.zip ── maître (fiches PSY/MS), SYSTEM_INSTRUCTIONS.md, rou
 - `a2a-sdk[http-server]==1.4.1`
 - `uvicorn==0.56.0`
 - `httpx==0.29.0`
+- `anthropic==2.20.0` (SDK officiel de l'API Claude ; utilisé seulement si le rédacteur IA est activé)
 
-Installées et testées sous Python 3.13 (local) et 3.12 (CI). FastAPI n'est pas nécessaire : le SDK A2A fournit Starlette. L'orchestrateur et le serveur MCP n'utilisent que la bibliothèque standard.
+Installées et testées sous Python 3.13 (local) et 3.12 (CI). FastAPI n'est pas nécessaire : le SDK A2A fournit Starlette. Le serveur MCP n'utilise que la bibliothèque standard ; l'orchestrateur aussi, sauf l'option rédacteur IA.
 
 ## Limites
 
-1. **Aucun modèle d'IA n'est appelé.**
+1. **Routage sans modèle d'IA ; rédaction par modèle facultative et non essayée avec un vrai modèle.**
    - L'orchestrateur est un routeur à mots-clés : il peut manquer une détresse formulée autrement.
    - Ce n'est pas un outil de détection clinique et il ne remplace jamais un humain.
-   - Les réponses sont assemblées à partir de modèles de texte conformes aux fiches.
+   - Par défaut, les réponses sont assemblées à partir de modèles de texte conformes aux fiches.
+   - Le rédacteur IA (Claude, régime STANDARD seulement) n'a été essayé qu'avec un faux serveur local : aucun appel au vrai service, faute de clé API. La qualité des textes produits par le vrai modèle n'est donc pas évaluée ; elle devra l'être et être relue par la référente clinique avant tout usage.
 2. **`MONO_IA` uniquement.** Les rôles d'orchestration multi-IA (§12.3) ne sont pas exécutés : `MULTI_IA_RÉEL` n'est pas atteint.
 3. **Non déployé.**
-   - Il n'y a ni URL publique, ni HTTPS, ni authentification.
-   - Ce serveur ne doit pas être exposé sur Internet en l'état.
+   - Il n'y a ni hébergement, ni URL publique, ni HTTPS : ces choix restent à faire (voir `A2A_ET_CLOUD_SETUP.md`).
+   - L'authentification par clé et la limitation de débit sont en place ; l'image Docker refuse de démarrer sans clé. Les compteurs de débit sont en mémoire, propres à un seul processus.
    - Le gabarit `agent-card-template.json` du ZIP garde `TEMPLATE_ONLY_NOT_RUNNING` ; c'est l'Agent Card du serveur du dépôt qui décrit le prototype.
 4. **Données.** Aucune donnée personnelle ne doit transiter par ce prototype avant les conditions §13.2 (AIPD, actes signés).
 5. **Validation.** Aucune validation clinique, aucune affiliation revendiquée.
