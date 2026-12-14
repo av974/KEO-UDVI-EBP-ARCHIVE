@@ -7,7 +7,7 @@ Contrôles, dans l'ordre :
   2. Empreintes du maître keo-udvi-ebp.md : brute et normalisée §7.2.1.
   3. Les 40 tests structurels des paquets (skill 14, agent 10, plugins 10,
      instructions 6), exécutés sur une extraction temporaire à plat.
-  4. Serveur MCP keo-local : 4 outils annoncés, MS024 trouvé, empreinte du
+  4. Serveur MCP keo-local : outils annoncés, MS024 trouvé, empreinte du
      maître « correspond », chemin hors dépôt refusé.
 
 Aucune écriture dans le dépôt : l'extraction se fait dans un dossier
@@ -117,7 +117,9 @@ def main():
         return replies.get(i, {}).get("content", [{}])[0].get("text", "")
 
     tools = sorted(t["name"] for t in replies.get(2, {}).get("tools", []))
-    check("4a. MCP — outils annoncés", tools == ["keo_list", "keo_read", "keo_search", "local_sha256"], ", ".join(tools))
+    check("4a. MCP — outils annoncés",
+          tools == ["keo_crisis_protocol", "keo_list", "keo_ms_fiche", "keo_psy_fiche",
+                    "keo_read", "keo_search", "keo_status", "local_sha256"], ", ".join(tools))
     check("4b. MCP — keo_search trouve MS024", "keo-udvi-ebp.md:950:" in text(3), text(3).splitlines()[0] if text(3) else "aucune réponse")
     check("4c. MCP — local_sha256 correspond", "[RÉEL NATIF] correspond" in text(4), "empreinte normalisée du maître")
     check("4d. MCP — chemin hors dépôt refusé", replies.get(5, {}).get("isError") is True and "[BLOQUÉ]" in text(5), text(5))
