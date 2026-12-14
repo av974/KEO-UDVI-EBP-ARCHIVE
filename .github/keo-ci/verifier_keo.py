@@ -11,7 +11,8 @@ Contrôles, dans l'ordre :
      maître « correspond », chemin hors dépôt refusé.
   5. Activation multi-agents : AGENTS.md identique aux instructions Copilot,
      CLAUDE.md importe AGENTS.md, .mcp.json déclare keo-local,
-     sous-agent et compétence Claude Code identiques à ceux de Copilot.
+     sous-agent et compétence Claude Code identiques à ceux de Copilot,
+     six rôles d'orchestration §12.3 et compétence keo-orchestration.
 
 Aucune écriture dans le dépôt : l'extraction se fait dans un dossier
 temporaire supprimé à la fin. Code de sortie 1 si un contrôle échoue.
@@ -85,6 +86,11 @@ def check_activation():
     gh_skill = read(".github/skills/keo-udvi-ebp/SKILL.md")
     check("5e. Compétence Claude Code = compétence Copilot",
           bool(gh_skill) and gh_skill == read(".claude/skills/keo-udvi-ebp/SKILL.md"), "SKILL.md identique")
+    roles = ["planificateur", "chercheur", "specialiste", "critique", "garde-fou", "integrateur"]
+    bad = [r for r in roles if not all(s in read(f".claude/agents/keo-{r}.md")
+                                       for s in (f"name: keo-{r}", "- keo-local", "disallowedTools:"))]
+    check("5f. Six rôles d'orchestration §12.3 (sous-agents)", not bad and bool(read(".claude/skills/keo-orchestration/SKILL.md")),
+          "manquants : " + ", ".join(bad) if bad else "6/6 + compétence keo-orchestration")
 
 
 def check_master_dimensions(master):

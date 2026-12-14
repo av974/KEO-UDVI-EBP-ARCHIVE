@@ -39,6 +39,14 @@ Activation dans les autres agents de code (ajoutée le 14/12/2026) :
   Observé le 14/12/2026 dans une nouvelle session Claude Code : sous-agent et
   compétence chargés ; le sous-agent appelle `keo_status` nativement (V15.9.0-FINALE,
   empreinte `250e3e10…`).
+- **Agents créés à partir du maître (orchestration §12.3)** : six sous-agents Claude
+  Code en lecture seule, `.claude/agents/keo-{planificateur,chercheur,specialiste,
+  critique,garde-fou,integrateur}.md`, chacun relié à `keo-local` et réglé sur un
+  modèle (sonnet, opus ou haiku). La compétence `.claude/skills/keo-orchestration/`
+  les enchaîne : cadrage, analyses séparées, contrôle, intégration. Étiquette :
+  `MULTI_IA_PARTIEL` tant que l'hôte ne montre pas le modèle de chaque appel ;
+  jamais pour une urgence. Contrôle 5f du vérificateur. `[NON TESTÉ]` en conversation :
+  chargés à l'ouverture d'une session.
 - **Codex, Cursor, Jules et autres agents lisant `AGENTS.md`** : `AGENTS.md`
   reprend le texte de `.github/copilot-instructions.md` ; le vérificateur
   (contrôle 5a) échoue s'ils divergent. L'enregistrement du serveur MCP reste à
