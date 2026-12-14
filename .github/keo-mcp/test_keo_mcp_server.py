@@ -92,6 +92,21 @@ class TargetedToolsTest(unittest.TestCase):
         self.assertFalse(replies[3]["result"]["isError"])
         self.assertFalse(replies[4]["result"]["isError"])
 
+    def test_vscode_configuration_starts_server(self):
+        root = SERVER.parents[2]
+        config = json.loads((root / ".vscode" / "mcp.json").read_text())
+        template = json.loads((root / "mcp.json").read_text())
+        self.assertEqual(config, template)
+        settings = config["servers"]["keo-local"]
+        args = [arg.replace("${workspaceFolder}", str(root)) for arg in settings["args"]]
+        proc = subprocess.run(
+            [settings["command"], *args],
+            input=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n",
+            capture_output=True, text=True, check=True,
+        )
+        tools = json.loads(proc.stdout)["result"]["tools"]
+        self.assertIn("keo_status", {tool["name"] for tool in tools})
+
     def test_master_dimensions_check_each_threshold(self):
         master = server._zip_bytes(server.MASTER_PATH)
         for data, expected in ((master, [True, True]),

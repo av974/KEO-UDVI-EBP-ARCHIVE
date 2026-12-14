@@ -9,9 +9,9 @@ le même dépôt.
 
 ## VS Code et GitHub Copilot
 
-Ouvrir ce dépôt comme dossier de travail dans VS Code, puis copier le fichier
-[`mcp.json`](mcp.json) dans `.vscode/mcp.json` du dossier de travail et
-autoriser le démarrage du serveur dans l'interface MCP. Sous Windows, remplacer
+Ouvrir ce dépôt comme dossier de travail dans VS Code et autoriser le démarrage
+du serveur déclaré dans [`.vscode/mcp.json`](.vscode/mcp.json) dans l'interface
+MCP. Le fichier racine [`mcp.json`](mcp.json) fournit le même modèle. Sous Windows, remplacer
 `python3` par une commande Python 3 disponible, par exemple `python`. La
 variable `${workspaceFolder}` est résolue par VS Code. Utiliser ensuite les
 outils MCP dans un client ou mode Copilot qui les prend en charge.
