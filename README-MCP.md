@@ -1,0 +1,77 @@
+# Serveur MCP local KEO
+
+Version du maître : V15.9.0-FINALE. Licence : CC BY-NC-SA 4.0, voir [LICENSE](LICENSE).
+
+Le serveur `.github/keo-mcp/keo_mcp_server.py` utilise Python 3 et le transport
+stdio, sans dépendance Python externe. Il lit `iZqojhNDhmHpdXZN.zip` dans ce
+dépôt et ses ZIP internes sans les extraire. Garder l'archive et le serveur dans
+le même dépôt.
+
+## VS Code et GitHub Copilot
+
+Ouvrir ce dépôt comme dossier de travail dans VS Code, puis copier le fichier
+[`mcp.json`](mcp.json) dans `.vscode/mcp.json` du dossier de travail et
+autoriser le démarrage du serveur dans l'interface MCP. Sous Windows, remplacer
+`python3` par une commande Python 3 disponible, par exemple `python`. La
+variable `${workspaceFolder}` est résolue par VS Code. Utiliser ensuite les
+outils MCP dans un client ou mode Copilot qui les prend en charge.
+
+Pour Copilot coding agent sur GitHub, le profil
+`.github/agents/keo-udvi-ebp.agent.md` déclare également le serveur local et
+ses outils. La disponibilité effective dépend de l'hôte et de sa configuration ;
+le fichier MCP VS Code ne configure pas automatiquement cet agent distant.
+
+## Claude Desktop
+
+Ajouter la configuration suivante à l'objet `mcpServers` du fichier de
+configuration de Claude Desktop (`claude_desktop_config.json`), sans supprimer
+les autres serveurs. Remplacer le chemin par le chemin absolu du dépôt :
+
+```json
+{
+  "mcpServers": {
+    "keo-local": {
+      "command": "python3",
+      "args": ["/chemin/absolu/KEO-UDVI-EBP-ARCHIVE/.github/keo-mcp/keo_mcp_server.py"]
+    }
+  }
+}
+```
+
+Redémarrer Claude Desktop. Sous Windows, utiliser une commande Python 3
+installée et un chemin absolu Windows correctement échappé en JSON.
+
+## Cursor
+
+Ajouter la même entrée `keo-local` dans l'objet `mcpServers` de `.cursor/mcp.json`
+du projet ou de la configuration MCP utilisateur de Cursor. Utiliser le chemin
+absolu du serveur et une commande Python 3 disponible. La prise en charge MCP et
+les écrans de configuration dépendent de la version du client.
+
+## Outils
+
+| Outil | Fonction |
+|---|---|
+| `keo_list` | Liste les chemins de l'archive. |
+| `keo_search` | Recherche du texte dans les fichiers de l'archive. |
+| `keo_read` | Lit un fichier de l'archive par tranches. |
+| `local_sha256` | Calcule les empreintes brute et normalisée d'un fichier du dépôt ou de l'archive. |
+| `keo_psy_fiche` | Lit une fiche PSY complète, `numero` entier de 1 à 30, et les règles communes. |
+| `keo_ms_fiche` | Lit une fiche MS complète, `numero` entier de 1 à 60, et les règles communes. |
+| `keo_crisis_protocol` | Lit la section `/505` du maître, sans ajouter de numéro de secours. |
+| `keo_status` | Calcule les empreintes et indique la version du maître et les limites du serveur. |
+
+Les fiches et le protocole citent leur chemin et leur ligne dans le maître.
+Les numéros hors plage ou les sections manquantes produisent une erreur
+explicite. `keo_status` compare l'empreinte normalisée calculée à celle de
+l'en-tête ; une divergence produit une erreur.
+
+## Limites
+
+Le serveur est **en lecture seule** : il ne modifie ni n'active les instructions
+de l'hôte et ne connaît pas l'état de sa conversation. Il ne contacte pas les
+secours, ne vérifie pas les numéros en temps réel et ne remplace pas un
+professionnel. Les fiches sont des guides d'orientation non substitutifs ; le
+serveur ne certifie ni leur sécurité ni leur validation clinique. Les
+instructions du dépôt ne sont pas automatiquement installées dans d'autres
+projets ou clients.
