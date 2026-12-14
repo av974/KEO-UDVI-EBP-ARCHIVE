@@ -20,6 +20,9 @@ Pour Copilot coding agent sur GitHub, le profil
 `.github/agents/keo-udvi-ebp.agent.md` déclare également le serveur local et
 ses outils. La disponibilité effective dépend de l'hôte et de sa configuration ;
 le fichier MCP VS Code ne configure pas automatiquement cet agent distant.
+Observé le 14/12/2026 à 20:09 : dans une session de l'agent cloud avec le profil
+`keo-udvi-ebp`, les outils `keo_read`, `keo_status` et `keo_psy_fiche` ont été
+appelés nativement. Un essai antérieur, dans une autre session, ne les exposait pas.
 
 La compétence projet `.github/skills/keo-udvi-ebp/SKILL.md` renvoie à la
 compétence et aux références du ZIP sans les recopier. Un hôte Copilot

@@ -8,7 +8,7 @@
 
 ## Partie 1 — Test cloud de l'agent Copilot `keo-udvi-ebp` (à faire en premier)
 
-**But :** confirmer que l'agent cloud démarre le serveur MCP déclaré dans `.github/agents/keo-udvi-ebp.agent.md`. Statut actuel : **NON TESTÉ** (le serveur est vérifié en local seulement).
+**But :** confirmer que l'agent cloud démarre le serveur MCP déclaré dans `.github/agents/keo-udvi-ebp.agent.md`. Statut : **TESTÉ — RÉUSSI** le 14/12/2026 à 20:09 (session de l'agent cloud Copilot avec `keo-udvi-ebp`) : compétence chargée ; appels natifs de `keo_read`, `keo_status` et `keo_psy_fiche` (fiche 22) sans shell ni Python ; sorties conformes au maître V15.9.0 (empreinte normalisée `250e3e10…`). Un premier essai, dans une autre session, n'exposait pas les outils (appel indirect par Python) : la disponibilité dépend de l'hôte et de la session. Le serveur expose 8 outils depuis la PR #4.
 
 **Prérequis :** compte GitHub connecté ; plan Copilot incluant l'agent cloud (consomme des crédits IA).
 
@@ -16,9 +16,9 @@
 2. Nouvelle tâche ; dans le sélecteur d'agent, choisir **`keo-udvi-ebp`** (et non l'agent par défaut).
 3. Envoyer exactement :
    ```text
-   KEO:ACTIVER — appelle l'outil MCP local_sha256 avec path="KEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md" et expected="250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36". Donne la sortie brute de l'outil, sans rien modifier dans le dépôt.
+   KEO:ACTIVER — appelle l'outil MCP keo_status, puis keo_psy_fiche avec numero=22. Donne les sorties brutes des outils, sans rien modifier dans le dépôt. N'utilise ni shell ni Python.
    ```
-4. **Critère de réussite :** la réponse contient la sortie de l'outil avec `comparaison : [RÉEL NATIF] correspond`.
+4. **Critère de réussite :** le journal de la session montre des appels natifs aux outils `keo_status` et `keo_psy_fiche` ; `keo_status` indique la version V15.9.0 et une empreinte conforme (`250e3e10…`).
 5. **Critère d'échec :** l'agent indique que l'outil ou le serveur `keo-local` n'est pas disponible, ou calcule l'empreinte par un autre moyen (shell) : le test MCP n'est alors **pas** réussi.
 6. Consigner le résultat (date, sortie brute, verdict). Ne pas inscrire `PASS` sans la sortie de l'outil.
 
@@ -28,7 +28,7 @@
 
 ## Partie 2 — Hébergement d'un serveur A2A (optionnel)
 
-**État :** Prototype local opérationnel (validé par le test E2E du 14/12/2026, 19/19 contrôles). Il n'est pas déployé : le gabarit d'Agent Card de l'archive garde `status: TEMPLATE_ONLY_NOT_RUNNING` et `url: null`. Le prototype fonctionne en `MONO_IA` ; tant que plusieurs modèles distincts ne sont pas réellement appelés, l'orchestration multi-IA reste **`MULTI_IA_SIMULÉ`** ou **`CONCEPTUEL`** (§12.1, §12.4).
+**État :** Prototype local opérationnel (validé par le test E2E du 14/12/2026 : 34/34 contrôles, journal `deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.9.0-correctif.log`). Il n'est pas déployé : le gabarit d'Agent Card de l'archive garde `status: TEMPLATE_ONLY_NOT_RUNNING` et `url: null`. Le prototype fonctionne en `MONO_IA` ; tant que plusieurs modèles distincts ne sont pas réellement appelés, l'orchestration multi-IA reste **`MULTI_IA_SIMULÉ`** ou **`CONCEPTUEL`** (§12.1, §12.4).
 
 ### État actuel du prototype
 - **Serveur A2A local codé** : `deploiement_A2A/server.py`, avec le SDK officiel `a2a-sdk 1.4.1` (Agent Card à `/.well-known/agent-card.json` et `/agent-card`, JSON-RPC A2A sur `/`, route `/execute`). L'étape 1 ci-dessous est donc faite.

@@ -7,6 +7,8 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 - [x] **Agent Copilot `keo-udvi-ebp` testé dans le cloud** (2026-12-14) : agent sélectionné, serveur `keo-local` exposé avec 4 outils, empreinte du maître « correspond ».
   → Résultats des 6 scénarios : 4 PASS, 2 PARTIEL (tests 2 et 5), aucun échec de sécurité. Détail dans les journaux de `scenarios_de_test/`.
 
+- [x] **Outils MCP étendus testés nativement dans l'agent cloud** (2026-12-14, 20:09) : après la fusion de la PR #4 (serveur à 8 outils), une session avec l'agent `keo-udvi-ebp` a chargé la compétence et appelé nativement `keo_read`, `keo_status` et `keo_psy_fiche` (fiche 22), sans shell ; sorties conformes au maître V15.9.0. CI de `main` : 14/14.
+
 - [x] **Nouveau passage des six scénarios par l'agent GitHub Copilot** (2026-12-14) : 6 PASS sur 6. Les deux cas PARTIEL précédents sont corrigés (empathie au test 2 ; hospitalisation formulée de façon minimale au test 5). Détail dans les journaux de `scenarios_de_test/`. Les outils KEO n'étaient pas exposés lors de ce passage : sélectionner le profil `keo-udvi-ebp` dans le menu des agents pour les avoir.
 
 - [ ] **Faire relire les journaux des scénarios par la référente clinique** : confirmer que la mention minimale « une hospitalisation » est acceptable au test 5, puis faire écrire de nouveaux scénarios par une autre personne et les passer plusieurs fois avant le pilote.

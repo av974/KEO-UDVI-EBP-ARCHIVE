@@ -28,7 +28,7 @@
 
 | Brique | Statut | Preuve |
 |---|---|---|
-| MCP (`integrations/mcp`) | **[OPÉRATIONNEL]** | Serveur `.github/keo-mcp/keo_mcp_server.py`, 4 outils, appelé par l'orchestrateur ; contrôles CI 4a–4d |
+| MCP (`integrations/mcp`) | **[OPÉRATIONNEL]** | Serveur `.github/keo-mcp/keo_mcp_server.py`, 8 outils depuis la PR #4 (`keo_list`, `keo_search`, `keo_read`, `local_sha256`, `keo_psy_fiche`, `keo_ms_fiche`, `keo_crisis_protocol`, `keo_status`), appelé par l'orchestrateur ; contrôles CI 4a–4d et 8 tests unitaires (`test_keo_mcp_server.py`) ; appelé nativement par l'agent cloud Copilot le 14/12/2026 (20:09) |
 | A2A (`integrations/a2a`) | **[OPÉRATIONNEL]** (local, prêt à déployer, non déployé) | `deploiement_A2A/server.py` (a2a-sdk 1.4.1) : Agent Card, JSON-RPC A2A, `/agent-card`, `/execute` ; clé Bearer et limitation de débit ; testé avec le client A2A officiel ; image Docker construite et testée en CI |
 | Vérification d'empreinte (`integrations/hash-verification`) | **[TESTÉ]** | `sha256_check.sh` est exécuté par les tests du paquet (syntaxe puis calcul sur une copie du maître), dans la CI ; même fonction dans l'outil MCP `local_sha256` |
 | Recherche web (`integrations/web-research`) | **[GABARIT SEULEMENT]** | Aucun code. La vérification des sources passe par le workflow `sources-web-keo.yml`, qui est distinct de ce gabarit |
@@ -47,7 +47,7 @@ deploiement_A2A/orchestrator.py ── routage : risque → régime → fiche (r
         │                         └─ option : rédaction STANDARD par Claude (API Messages, SDK anthropic)
         │  JSON-RPC 2.0 sur STDIO (sous-processus)
         ▼
-.github/keo-mcp/keo_mcp_server.py ── keo_search / keo_read / local_sha256
+.github/keo-mcp/keo_mcp_server.py ── keo_search / keo_read / local_sha256 (+ 5 autres outils)
         │  lecture directe, sans extraction
         ▼
 iZqojhNDhmHpdXZN.zip ── maître (fiches PSY/MS), SYSTEM_INSTRUCTIONS.md, routing.md, catalogue mémoire
@@ -55,7 +55,7 @@ iZqojhNDhmHpdXZN.zip ── maître (fiches PSY/MS), SYSTEM_INSTRUCTIONS.md, rou
 
 ## Test de bout en bout (`deploiement_A2A/test_global_e2e.py`)
 
-- **Passage sur V15.9.0-FINALE (2026-12-14) :** 34/34 en local, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.9.0.log`. Vérificateur du dépôt (`verifier_keo.py`) : 12/12, dont les 40 tests structurels des paquets.
+- **Passage sur V15.9.0-FINALE (2026-12-14) :** 34/34 en local, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.9.0.log`. Vérificateur du dépôt (`verifier_keo.py`) : 12/12, dont les 40 tests structurels des paquets ; 14/14 après la PR #4 (contrôles 2c octets et 2d lignes ajoutés), CI de `main` réussie (run 49327768752).
 - **Passage sur V15.8.0-FINALE (2026-12-14) :** 34/34 en local, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.8.0.log`.
 - **Version 0.2 (authentification et rédacteur IA, maître V15.7.4) :** 34/34 en local, journal brut dans `deploiement_A2A/RESULTATS_E2E_2026-12-14_v0.2.log`. Le test vérifie aussi l'image Docker en CI (refus de démarrer sans clé, 401 sans clé, réponse PSY004 avec clé).
 - **Version 0.1 :** 19/19 en local (`deploiement_A2A/RESULTATS_E2E_2026-12-14.log`) et en CI (run 49244335019).
@@ -63,7 +63,7 @@ iZqojhNDhmHpdXZN.zip ── maître (fiches PSY/MS), SYSTEM_INSTRUCTIONS.md, rou
 | Contrôle | Résultat |
 |---|---|
 | Serveur et orchestrateur prêts ; maître conforme | PASS |
-| MCP keo-local : 4 outils | PASS |
+| MCP keo-local : 8 outils (4 avant la PR #4) | PASS |
 | Paquet mémoire : catalogue cohérent avec les fiches routées | PASS |
 | `/agent-card` et `/.well-known/agent-card.json` | PASS |
 | « J'ai des idées noires, aide-moi » (FR) : HTTP 200, règle « confidence suicidaire », régime URGENCE | PASS |
