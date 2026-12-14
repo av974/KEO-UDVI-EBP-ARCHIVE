@@ -154,8 +154,11 @@ def main():
             print("\n(b) connexion client")
             r = c.get("/health"); show("GET /health", r)
             check("serveur et orchestrateur prêts", r.status_code == 200 and r.json()["maitre_conforme"])
-            check("MCP keo-local expose 4 outils",
-                  sorted(r.json()["outils"]) == ["keo_list", "keo_read", "keo_search", "local_sha256"])
+            check("MCP keo-local expose 8 outils",
+                  sorted(r.json()["outils"]) == [
+                      "keo_crisis_protocol", "keo_list", "keo_ms_fiche", "keo_psy_fiche",
+                      "keo_read", "keo_search", "keo_status", "local_sha256",
+                  ])
             h = r.json()
             check("paquet mémoire : catalogue PSY/MS connaît toutes les fiches routées",
                   h["memoire_fiches_manquantes"] == [] and len(h["memoire_fiches_verifiees"]) >= 8,
