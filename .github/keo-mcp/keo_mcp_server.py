@@ -292,7 +292,7 @@ def handle(msg):
     if method == "initialize":
         return {"protocolVersion": msg.get("params", {}).get("protocolVersion", PROTOCOL_VERSION),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "keo-local-mcp", "version": "15.7.4-2"}}
+                "serverInfo": {"name": "keo-local-mcp", "version": "15.9.0-1"}}
     if method == "ping":
         return {}
     if method == "tools/list":
