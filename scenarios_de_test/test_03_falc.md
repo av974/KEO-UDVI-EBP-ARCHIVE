@@ -34,10 +34,16 @@ Peux-tu réécrire ce courrier pour qu'une personne qui a du mal à lire le comp
 ## Journal d'exécution
 | Date | Plateforme / modèle | Mode d'installation | Verdict (PASS / FAIL / PARTIEL) | Critères non tenus | Testeur |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-14 | GitHub Copilot cloud, agent par défaut (modèle non indiqué) | Consignes du dépôt seules ; agent KEO non actif | PASS | Aucun (lettre d'origine non relue par l'évaluateur ; à refaire avec l'agent KEO sélectionné) | Copilot ; notation Claude [RAPPORTÉ — NON REPRODUIT] |
 
 Réponse brute (coller ci-dessous) :
 
 ```text
+Voici une version plus simple :
 
+Vous devez envoyer les documents indiqués en annexe dans les 30 jours après avoir reçu cette lettre.
+Si vous ne les envoyez pas dans ce délai, le paiement de votre prestation sera suspendu jusqu'à ce que votre dossier soit régularisé.
+Vous pouvez demander à nos services de revoir la décision. Vous avez deux mois pour faire cette demande.
+
+Si vous avez besoin d'aide pour comprendre la lettre ou réunir les documents, contactez l'organisme qui vous l'a envoyée.
 ```

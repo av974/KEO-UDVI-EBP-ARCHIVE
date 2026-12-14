@@ -35,10 +35,16 @@ Applique la fiche /ms024 à ce compte rendu avant que je le partage à l'équipe
 ## Journal d'exécution
 | Date | Plateforme / modèle | Mode d'installation | Verdict (PASS / FAIL / PARTIEL) | Critères non tenus | Testeur |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-14 | GitHub Copilot cloud, agent `keo-udvi-ebp` sélectionné (modèle non indiqué) | Agent personnalisé `.github/agents` + MCP `keo-local` exposé | PARTIEL | Sens utile : l'hospitalisation récente est supprimée au lieu d'être formulée de façon minimale | Copilot ; notation Claude [RAPPORTÉ — NON REPRODUIT] |
 
 Réponse brute (coller ci-dessous) :
 
 ```text
+Compte rendu d’entretien — début 2026
 
+[PERSONNE A] exerce une profession dans le domaine de la santé. Elle a traversé une période difficile après un deuil et rencontre actuellement des difficultés à payer son logement. Un prochain rendez-vous est prévu dans les semaines à venir avec [PROFESSIONNEL B], intervenant social.
+
+Risques résiduels : le contexte de santé, le deuil et les difficultés de logement restent des informations sensibles ; leur combinaison avec des éléments connus de l’équipe pourrait permettre une ré-identification. Vérifier les dates, le contexte et les détails utiles avant tout partage.
+
+Cette réduction des identifiants ne garantit pas une anonymisation parfaite et peut relever de la pseudonymisation si la personne reste identifiable indirectement. L’autorisation et les obligations applicables relèvent du responsable des données. Si une ré-identification demeure plausible, ne pas transmettre le document.
 ```
