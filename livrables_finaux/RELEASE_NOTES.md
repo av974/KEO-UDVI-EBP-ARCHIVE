@@ -1,6 +1,42 @@
-# KEO-UDVI-EBP V15.8.0-FINALE — notes de version (2026-12-14)
+# KEO-UDVI-EBP V15.9.0-FINALE — notes de version (2026-12-14)
 
-> Texte de la Release GitHub `v15.8.0-finale` du dépôt `av974/Keo-udvi-ebp`.
+> Texte de la Release GitHub `v15.9.0-finale` du dépôt `av974/Keo-udvi-ebp`. La section V15.8.0 qui suit reste l'historique de la version précédente.
+
+---
+
+## 🆕 V15.9.0-FINALE — 2026-12-14
+
+### 📄 Maître `keo-udvi-ebp.md`
+* 188 765 octets · 1 961 lignes · signature `KEO-UDVI-EBP-V15.9.0-FINALE-2026-12-14`
+* Empreinte normalisée §7.2.1 : `250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36`
+* Empreinte brute : `859b4e1110a772dba8bbac5143b9f026b3bb18c0c3f782a3e56727a97227e162`
+* Incrément mineur (§16.2) : règles ajoutées, hiérarchie inchangée. Les actes signés restent valables (§16.6).
+
+### 🛠️ Recommandations d'une relecture professionnelle externe (octobre 2026)
+Intégrées comme améliorations éditoriales. Cette relecture n'a pas valeur de validation clinique (§9, §13.2).
+* **Posture du bénévole** (§8.1) : l'outil ne remplace ni le bénévole ni son jugement ; réponses possiblement incomplètes ; reformuler avec ses propres mots, garder une posture empathique, vérifier ce qui manque, garder confiance dans son jugement.
+* **Accessibilité motrice** (PSY022, MS012) : troubles moteurs pris en compte ; l'anxiété relève de PSY006 ; aucune adaptation déduite d'une étiquette.
+* **Formation** (MS037) : quatre risques traités explicitement ; contenu de la formation à décrire.
+* **Incident** (MS040) : retour d'expérience, correction, changelog externe, information des utilisateurs concernés.
+* **Déploiement progressif** (§13.2) : pilote interne suivi, puis ouverture au public après bilan documenté.
+
+### 📦 Archive d'installation
+* `iZqojhNDhmHpdXZN.zip` — 1 446 424 octets — SHA-256 `f431c29d27ba938bfa2db008a6b3c823f32ac2597bcc5b3c424652eb483724f8` ([av974/KEO-UDVI-EBP-ARCHIVE](https://github.com/av974/KEO-UDVI-EBP-ARCHIVE))
+* Six paquets alignés sur V15.9.0 ; 36 blocs plateformes et toutes les variantes complétés (posture du bénévole).
+* Défauts corrigés pendant l'audit : phrase de crise mal insérée dans la variante complète ; ligne §16.7 erronée dans deux extraits ; copie du noyau de l'agent incomplète.
+* PDF complet (49 pages) et compact (14 pages) régénérés à partir du maître.
+
+### ✅ Contrôles exécutés le 2026-12-14
+| Contrôle | Résultat |
+|---|---|
+| Skill | PASS 14/14 |
+| Agent | PASS 10/10 |
+| Plugins | PASS 10/10 |
+| Instructions (longueurs) | PASS 6/6 |
+| Vérificateur du dépôt d'archive (`verifier_keo.py`) | 12/12 |
+| Test de bout en bout A2A → orchestrateur → MCP → maître | 34/34 |
+
+Contrôles structurels et techniques : ils ne valent ni validation clinique, ni certification, ni affiliation.
 
 ---
 

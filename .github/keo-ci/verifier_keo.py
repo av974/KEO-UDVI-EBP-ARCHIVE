@@ -28,11 +28,11 @@ ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ZIP = os.path.join(ROOT, "iZqojhNDhmHpdXZN.zip")
 SERVER = os.path.join(ROOT, ".github", "keo-mcp", "keo_mcp_server.py")
 
-ZIP_SHA = "4a6cc1aa30b933900d922f49bc66ddc78c667c7bc11ec4f4d7bbc357b861298c"
+ZIP_SHA = "f431c29d27ba938bfa2db008a6b3c823f32ac2597bcc5b3c424652eb483724f8"
 MASTER_ZIP = "KEO-UDVI-EBP_maitre-master.zip"
 MASTER_PATH = "KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md"
-MASTER_RAW = "7803b4996bacaf713c46fe24e8222e074ff81c358f20434bb02175336e28bfa6"
-MASTER_NORM = "a9b1caa4b892aa4463c9c1ae2f0007bcd15b98cd2a08af89e033e404169c54fa"
+MASTER_RAW = "859b4e1110a772dba8bbac5143b9f026b3bb18c0c3f782a3e56727a97227e162"
+MASTER_NORM = "250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36"
 PACKAGE_TESTS = [  # (dossier du paquet, script, nombre de tests attendus)
     ("keo-skill-competence-skills", "tests/run-structure-tests.py", 14),
     ("keo-agent-orchestration-workflows-agents", "tests/run-structure-tests.py", 10),

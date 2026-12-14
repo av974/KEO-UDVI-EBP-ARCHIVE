@@ -71,7 +71,7 @@ if not API_KEYS:
 
 AGENT_CARD = AgentCard(
     name="keo-udvi-ebp-coordinator",
-    description=("Agent KEO-UDVI-EBP V15.8.0-FINALE (prototype local) : routage méthodologique, "
+    description=("Agent KEO-UDVI-EBP V15.9.0-FINALE (prototype local) : routage méthodologique, "
                  "fiches PSY/MS lues dans le maître via MCP, orientation de crise non substitutive. "
                  "Aucun diagnostic, aucune prescription. Régime URGENCE toujours par règles ; "
                  "rédaction par modèle d'IA en option, désactivée par défaut."),
