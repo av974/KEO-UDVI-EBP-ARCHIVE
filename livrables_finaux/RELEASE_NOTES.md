@@ -16,13 +16,18 @@
 ### 🤖 GitHub Copilot
 * Agent personnalisé : `.github/agents/keo-udvi-ebp.agent.md`
 * Instructions du dépôt : `.github/copilot-instructions.md`
-* Serveur MCP local réel : `.github/keo-mcp/keo_mcp_server.py` (STDIO, lecture seule, sans réseau ; outils `keo_list`, `keo_read`, `local_sha256`), déclaré dans le profil d'agent ; il lit directement le ZIP.
+* Serveur MCP local réel : `.github/keo-mcp/keo_mcp_server.py` (STDIO, lecture seule, sans réseau ; outils `keo_list`, `keo_search`, `keo_read`, `local_sha256`), déclaré dans le profil d'agent ; il lit directement le ZIP.
+* Test cloud du 2026-12-14 : agent `keo-udvi-ebp` sélectionné, serveur `keo-local` exposé, empreinte du maître « correspond ».
+* Six scénarios de comportement (`scenarios_de_test/`) : 4 PASS, 2 PARTIEL (empathie au test 2, formulation d'une hospitalisation au test 5), aucun échec de sécurité. Passage unique ; journaux dans chaque fichier.
 
 ### 🛠️ Correctifs
 * `MANIFEST-ZIP.md` : taille et SHA-256 du ZIP maître corrigés (1 455 802 octets, `f64a666b…`), empreintes complètes des 7 archives (PR #3).
 * README de l'archive : source unique, conditions d'activation, contrôles reproduits, limites (PR #3).
 * Licence **CC BY-NC-SA 4.0** ajoutée à l'archive, alignée sur ce dépôt.
 * Site vitrine : version source V15.7.4-FINALE et liens d'installation.
+
+### 🔁 Vérification automatique
+* Workflow GitHub Actions « Vérification KEO » (`.github/workflows/verification-keo.yml`) : à chaque modification de `main`, revérifie l'empreinte du ZIP, les empreintes du maître, les 40 tests des paquets et le serveur MCP. Premier passage réussi : 12/12 contrôles.
 
 ### ✅ Contrôles exécutés (2026-12-13 et 2026-12-14)
 | Contrôle | Résultat |
@@ -31,12 +36,12 @@
 | Agent | PASS 10/10 |
 | Plugins | PASS 10/10 |
 | Instructions (longueurs) | PASS 6/6 |
-| Serveur MCP local (client MCP officiel + JSON-RPC brut) | 3 outils ; empreinte du maître conforme |
+| Serveur MCP local (client MCP officiel + JSON-RPC brut) | 4 outils ; MS024 trouvé ; empreinte du maître conforme |
 
 Reproduits indépendamment par Claude Code et par GitHub Copilot. Empreinte normalisée §7.2.1 du maître : `ced1b6571bd03ede5cd9c0f4211ff612b32db943e40bb12bbb334ee78e741650`.
 
 ### ⚠️ Limites connues
-* Démarrage du serveur MCP par l'agent cloud Copilot : **NON TESTÉ** (test manuel requis).
+* Résultats des scénarios : un seul passage, modèle Copilot non indiqué ; ce n'est pas une validation clinique.
 * A2A : gabarit uniquement, aucun serveur hébergé.
 * GitHub affiche « NOASSERTION » pour la licence : l'outil de détection de GitHub (Licensee 10.1.0) ne reconnaît que CC-BY-4.0, CC-BY-SA-4.0 et CC0-1.0 parmi les licences Creative Commons. Le fichier `LICENSE` est le texte officiel ; la licence s'applique.
 * Les tests sont structurels : ils ne valident ni le comportement dans les plateformes IA, ni une validation clinique.
