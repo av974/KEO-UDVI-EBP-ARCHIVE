@@ -1,0 +1,24 @@
+name: Vérification KEO
+
+# Revérifie l'archive, le maître, les 40 tests des paquets et le serveur MCP
+# à chaque modification de main, à chaque pull request, et à la demande.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contrôles KEO-UDVI-EBP
+        run: python3 .github/keo-ci/verifier_keo.py

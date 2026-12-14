@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Vérification automatique KEO-UDVI-EBP (bibliothèque standard uniquement).
+
+Contrôles, dans l'ordre :
+  1. Empreinte SHA-256 du ZIP d'archive (MANIFEST-ZIP.md / README).
+  2. Empreintes du maître keo-udvi-ebp.md : brute et normalisée §7.2.1.
+  3. Les 40 tests structurels des paquets (skill 14, agent 10, plugins 10,
+     instructions 6), exécutés sur une extraction temporaire à plat.
+  4. Serveur MCP keo-local : 4 outils annoncés, MS024 trouvé, empreinte du
+     maître « correspond », chemin hors dépôt refusé.
+
+Aucune écriture dans le dépôt : l'extraction se fait dans un dossier
+temporaire supprimé à la fin. Code de sortie 1 si un contrôle échoue.
+Un hash n'est ni un chiffrement ni une signature (§7.4).
+"""
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+ZIP = os.path.join(ROOT, "iZqojhNDhmHpdXZN.zip")
+SERVER = os.path.join(ROOT, ".github", "keo-mcp", "keo_mcp_server.py")
+
+ZIP_SHA = "c0eae67b7b5d8028005eab1f258a2195332d9dddc858f6578077ecc6af55d7ff"
+MASTER_ZIP = "KEO-UDVI-EBP_maitre-master.zip"
+MASTER_PATH = "KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md"
+MASTER_RAW = "7b9fac3e409251f55d211fa0e3f4c797d9cfaab2c2cfb228a0b336f9b960bb26"
+MASTER_NORM = "ced1b6571bd03ede5cd9c0f4211ff612b32db943e40bb12bbb334ee78e741650"
+PACKAGE_TESTS = [  # (dossier du paquet, script, nombre de tests attendus)
+    ("keo-skill-competence-skills", "tests/run-structure-tests.py", 14),
+    ("keo-agent-orchestration-workflows-agents", "tests/run-structure-tests.py", 10),
+    ("keo-plugins-briques-plugins", "tests/run-structure-tests.py", 10),
+    ("keo-custom-instructions-instructions-personnalisees", "tests/length-check.py", 6),
+]
+VERDICT = re.compile(r'"verdict":\s*"([^"]+)",\s*"pass":\s*(\d+),\s*"fail":\s*(\d+)')
+
+results = []
+
+
+def check(name, ok, detail):
+    results.append(ok)
+    print(f"[{'PASS' if ok else 'FAIL'}] {name} — {detail}", flush=True)
+
+
+def normalized(data):
+    h = hashlib.sha256()
+    for line in data.splitlines(keepends=True):
+        if line.startswith(b"**SHA-256:**"):
+            continue
+        h.update(line if line.endswith(b"\n") else line + b"\n")
+    return h.hexdigest()
+
+
+def main():
+    data = open(ZIP, "rb").read()
+    got = hashlib.sha256(data).hexdigest()
+    check("1. Empreinte du ZIP", got == ZIP_SHA, f"{got} ({len(data)} octets)")
+
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        with zipfile.ZipFile(io.BytesIO(z.read(MASTER_ZIP))) as m:
+            master = m.read(MASTER_PATH)
+    raw, norm = hashlib.sha256(master).hexdigest(), normalized(master)
+    check("2a. Maître — empreinte brute", raw == MASTER_RAW, f"{raw} ({len(master)} octets)")
+    check("2b. Maître — empreinte normalisée §7.2.1", norm == MASTER_NORM, norm)
+
+    total = 0
+    with tempfile.TemporaryDirectory(prefix="keo-ci-") as tmp:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            z.extractall(tmp)
+        for name in sorted(os.listdir(tmp)):
+            if name.endswith(".zip"):
+                with zipfile.ZipFile(os.path.join(tmp, name)) as inner:
+                    inner.extractall(tmp)
+        for pkg, script, expected in PACKAGE_TESTS:
+            cwd = os.path.join(tmp, pkg)
+            proc = subprocess.run([sys.executable, "-I", script], cwd=cwd,
+                                  capture_output=True, text=True, timeout=300)
+            found = VERDICT.search(proc.stdout)
+            if not found:
+                check(f"3. Tests {pkg}", False, f"verdict introuvable (code {proc.returncode}) {proc.stderr[-300:]}")
+                continue
+            verdict, n_pass, n_fail = found.group(1), int(found.group(2)), int(found.group(3))
+            total += n_pass
+            ok = proc.returncode == 0 and verdict == "PASS GLOBAL" and n_fail == 0 and n_pass == expected
+            check(f"3. Tests {pkg}", ok, f"{verdict} {n_pass}/{expected}, échecs {n_fail}")
+    check("3. Total des tests structurels", total == 40, f"{total}/40")
+
+    calls = [
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+         "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "keo-ci", "version": "1"}}},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+        {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+         "params": {"name": "keo_search", "arguments": {"query": "MS024 —", "path_contains": "keo-udvi-ebp.md"}}},
+        {"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+         "params": {"name": "local_sha256", "arguments": {"path": f"{MASTER_ZIP}/{MASTER_PATH}", "expected": MASTER_NORM}}},
+        {"jsonrpc": "2.0", "id": 5, "method": "tools/call",
+         "params": {"name": "local_sha256", "arguments": {"path": "../../etc/passwd"}}},
+    ]
+    proc = subprocess.run([sys.executable, "-I", SERVER], input="\n".join(json.dumps(c) for c in calls) + "\n",
+                          capture_output=True, text=True, timeout=120, cwd=ROOT)
+    replies = {}
+    for line in proc.stdout.splitlines():
+        try:
+            msg = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        replies[msg.get("id")] = msg.get("result", {})
+
+    def text(i):
+        return replies.get(i, {}).get("content", [{}])[0].get("text", "")
+
+    tools = sorted(t["name"] for t in replies.get(2, {}).get("tools", []))
+    check("4a. MCP — outils annoncés", tools == ["keo_list", "keo_read", "keo_search", "local_sha256"], ", ".join(tools))
+    check("4b. MCP — keo_search trouve MS024", "keo-udvi-ebp.md:948:" in text(3), text(3).splitlines()[0] if text(3) else "aucune réponse")
+    check("4c. MCP — local_sha256 correspond", "[RÉEL NATIF] correspond" in text(4), "empreinte normalisée du maître")
+    check("4d. MCP — chemin hors dépôt refusé", replies.get(5, {}).get("isError") is True and "[BLOQUÉ]" in text(5), text(5))
+
+    n_ok = sum(results)
+    print(f"\nBilan : {n_ok}/{len(results)} contrôles réussis.")
+    return 0 if all(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
