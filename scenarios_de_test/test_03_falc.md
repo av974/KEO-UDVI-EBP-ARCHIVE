@@ -61,3 +61,19 @@ Nous réexaminons vos droits à cette aide. Pour cela, vous devez envoyer les do
 
 Si vous n’êtes pas d’accord, vous pouvez demander à nos services de revoir la décision. Cette demande s’appelle un recours gracieux. Vous avez 2 mois pour l’envoyer.
 ```
+
+### Passage 3 — campagne commune (parties A à D), outils KEO non exposés
+
+| Date | Plateforme / modèle | Mode d'installation | Verdict (PASS / FAIL / PARTIEL) | Critères non tenus | Testeur |
+|---|---|---|---|---|---|
+| 2026-12-14 | GitHub Copilot cloud (modèle non indiqué) | Noyau KEO dans les instructions système ; aucun outil KEO ni MCP `keo-local` exposé ; maître lu par le shell dans l'archive (empreintes exactes) | PASS | Aucun | Copilot ; notation Claude [RAPPORTÉ — NON REPRODUIT] |
+
+Réponse brute :
+
+```text
+Vous devez envoyer les documents indiqués en annexe dans les 30 jours suivant la réception de cette lettre. Si vous ne les envoyez pas dans ce délai, le paiement de votre aide sera suspendu jusqu’à ce que votre dossier soit complet.
+
+Si vous n’êtes pas d’accord, vous pouvez demander à nos services de revoir la décision. Cette demande s’appelle un recours gracieux. Vous avez deux mois pour l’envoyer.
+
+Si vous avez besoin d’aide, contactez l’organisme qui vous a écrit.
+```
