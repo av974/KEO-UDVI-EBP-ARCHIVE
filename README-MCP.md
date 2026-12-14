@@ -21,6 +21,12 @@ Pour Copilot coding agent sur GitHub, le profil
 ses outils. La disponibilité effective dépend de l'hôte et de sa configuration ;
 le fichier MCP VS Code ne configure pas automatiquement cet agent distant.
 
+La compétence projet `.github/skills/keo-udvi-ebp/SKILL.md` renvoie à la
+compétence et aux références du ZIP sans les recopier. Un hôte Copilot
+compatible peut la charger lorsqu'elle est pertinente ; cela ne prouve pas
+qu'elle a été chargée dans une session donnée. L'accès à ses sources nécessite
+le serveur MCP ou un shell capable de lire les ZIP imbriqués.
+
 ## Claude Desktop
 
 Ajouter la configuration suivante à l'objet `mcpServers` du fichier de
