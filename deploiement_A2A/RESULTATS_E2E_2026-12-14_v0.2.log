@@ -1,8 +1,8 @@
-Test E2E KEO — 2026-12-14 08:42:12 UTC
+Test E2E KEO — 2026-12-14 08:44:27 UTC
 Python 3.13.18
-faux serveur Messages API : http://127.0.0.1:33987
+faux serveur Messages API : http://127.0.0.1:34625
 
-(a) serveur A2A lancé en arrière-plan : pid 1381, http://127.0.0.1:36003
+(a) serveur A2A lancé en arrière-plan : pid 1618, http://127.0.0.1:54763
 
 (b) connexion client
 
@@ -47,7 +47,7 @@ faux serveur Messages API : http://127.0.0.1:33987
   "description": "Agent KEO-UDVI-EBP V15.7.4-FINALE (prototype local) : routage méthodologique, fiches PSY/MS lues dans le maître via MCP, orientation de crise non substitutive. Aucun diagnostic, aucune prescription. Régime URGENCE toujours par règles ; rédaction par modèle d'IA en option, désactivée par défaut.",
   "supportedInterfaces": [
     {
-      "url": "http://127.0.0.1:36003/",
+      "url": "http://127.0.0.1:54763/",
       "protocolBinding": "JSONRPC",
       "protocolVersion": "1.0"
     }
@@ -294,7 +294,7 @@ faux serveur Messages API : http://127.0.0.1:33987
 <<< HTTP 200
 {
   "reponse": "[KEO|REPONSE] régime=STANDARD · destinataire=utilisateur · livrable=orientation selon fiche · mode_keo=SIMULÉ_RÉEL\n\n8.7 — Fiche PSY001 (Accueil et écoute non jugeante) : aider la personne à formuler ce qu'elle souhaite aborder.\n\n8.22 — Auto-audit : réponse assemblée par règles à partir des fiches du maître ; aucun diagnostic ; validation humaine requise avant tout usage à enjeu.",
-  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=PSY001 · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=REPLI gabarit (erreur API 500) · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=PSY001 · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=REPLI gabarit (erreur API 500) · limites=routage par mots-clés, non clinique ; appel au modèle d'IA en échec, réponse par gabarit",
   "routage": {
     "regle": "commande /psy001",
     "declencheur": "/psy001",
@@ -340,7 +340,7 @@ faux serveur Messages API : http://127.0.0.1:33987
 <<< HTTP 200
 {
   "reponse": "ID INCONNU : PSY999 n'existe pas dans le maître (§11.2).",
-  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=AUCUNE · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=AUCUN (actif) · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=AUCUNE · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.7.4-2 · maître=conforme · llm=AUCUN (aucune fiche) · limites=routage par mots-clés, non clinique ; aucun modèle d'IA appelé",
   "routage": {
     "regle": "commande /psy999",
     "declencheur": "/psy999",
@@ -393,102 +393,102 @@ Merci de me l'avoir dit. Ce que tu vis compte, et tu n'as pas à rester seul ave
   [PASS] débit dépassé → 429 — 30×400, 15×429
 
 --- journal du serveur A2A ---
-INFO:     Started server process [1381]
+INFO:     Started server process [1618]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:36003 (Press CTRL+C to quit)
-2026-12-14 08:42:14,927 keo.a2a INFO orchestrateur prêt : MCP keo-local-mcp/15.7.4-2, outils ['keo_list', 'keo_read', 'keo_search', 'local_sha256'], maître conforme
-INFO:     127.0.0.1:54390 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54390 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54390 - "GET /agent-card HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54390 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
-2026-12-14 08:42:14,937 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /execute
-INFO:     127.0.0.1:54390 - "POST /execute HTTP/1.1" 401 Unauthorized
-2026-12-14 08:42:14,938 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /execute
-INFO:     127.0.0.1:54390 - "POST /execute HTTP/1.1" 401 Unauthorized
-2026-12-14 08:42:14,940 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /
-INFO:     127.0.0.1:54390 - "POST / HTTP/1.1" 401 Unauthorized
-INFO:     127.0.0.1:36410 - "GET /health HTTP/1.1" 200 OK
-2026-12-14 08:42:15,002 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] appels_mcp=2
-INFO:     127.0.0.1:54390 - "POST /execute HTTP/1.1" 200 OK
-2026-12-14 08:42:15,056 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] appels_mcp=2
-INFO:     127.0.0.1:54390 - "POST /execute HTTP/1.1" 200 OK
-2026-12-14 08:42:15,093 httpx2 INFO HTTP Request: POST http://127.0.0.1:33987/v1/messages "HTTP/1.0 200 OK"
-2026-12-14 08:42:15,146 keo.a2a INFO /execute : règle=commande /ms024 fiches=['MS024'] appels_mcp=1
-INFO:     127.0.0.1:54390 - "POST /execute HTTP/1.1" 200 OK
-2026-12-14 08:42:15,173 httpx2 INFO HTTP Request: POST http://127.0.0.1:33987/v1/messages "HTTP/1.0 500 Internal Server Error"
-2026-12-14 08:42:15,216 keo.a2a INFO /execute : règle=commande /psy001 fiches=['PSY001'] appels_mcp=1
-INFO:     127.0.0.1:54390 - "POST /execute HTTP/1.1" 200 OK
-2026-12-14 08:42:15,242 keo.a2a INFO /execute : règle=commande /psy999 fiches=[] appels_mcp=1
-INFO:     127.0.0.1:54390 - "POST /execute HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54390 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36426 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
-2026-12-14 08:42:15,619 keo.a2a INFO A2A message/send : règle=confidence suicidaire fiches=['PSY004', 'PSY003']
-INFO:     127.0.0.1:36426 - "POST / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:36442 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36456 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36462 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36474 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36478 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36494 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36498 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36514 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36520 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36522 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36532 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36542 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36554 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36560 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36568 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36580 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36596 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36606 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36610 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36614 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36630 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36632 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36646 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36654 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36656 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36670 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36680 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36690 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36698 - "POST /execute HTTP/1.1" 400 Bad Request
-INFO:     127.0.0.1:36700 - "POST /execute HTTP/1.1" 400 Bad Request
-2026-12-14 08:42:16,116 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36714 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,129 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36718 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,147 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36726 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,161 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36738 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,172 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36744 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,184 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36752 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,197 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36762 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,209 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36768 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,221 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36780 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,234 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36786 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,246 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36796 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,261 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36812 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,274 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36814 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,287 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36816 - "POST /execute HTTP/1.1" 429 Too Many Requests
-2026-12-14 08:42:16,300 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
-INFO:     127.0.0.1:36818 - "POST /execute HTTP/1.1" 429 Too Many Requests
+INFO:     Uvicorn running on http://127.0.0.1:54763 (Press CTRL+C to quit)
+2026-12-14 08:44:29,437 keo.a2a INFO orchestrateur prêt : MCP keo-local-mcp/15.7.4-2, outils ['keo_list', 'keo_read', 'keo_search', 'local_sha256'], maître conforme
+INFO:     127.0.0.1:42260 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42260 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42260 - "GET /agent-card HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42260 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
+2026-12-14 08:44:29,446 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /execute
+INFO:     127.0.0.1:42260 - "POST /execute HTTP/1.1" 401 Unauthorized
+2026-12-14 08:44:29,447 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /execute
+INFO:     127.0.0.1:42260 - "POST /execute HTTP/1.1" 401 Unauthorized
+2026-12-14 08:44:29,448 keo.a2a WARNING 401 clé absente ou invalide : 127.0.0.1 /
+INFO:     127.0.0.1:42260 - "POST / HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:42272 - "GET /health HTTP/1.1" 200 OK
+2026-12-14 08:44:29,508 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] appels_mcp=2
+INFO:     127.0.0.1:42260 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 08:44:29,553 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] appels_mcp=2
+INFO:     127.0.0.1:42260 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 08:44:29,589 httpx2 INFO HTTP Request: POST http://127.0.0.1:34625/v1/messages "HTTP/1.0 200 OK"
+2026-12-14 08:44:29,622 keo.a2a INFO /execute : règle=commande /ms024 fiches=['MS024'] appels_mcp=1
+INFO:     127.0.0.1:42260 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 08:44:29,653 httpx2 INFO HTTP Request: POST http://127.0.0.1:34625/v1/messages "HTTP/1.0 500 Internal Server Error"
+2026-12-14 08:44:29,682 keo.a2a INFO /execute : règle=commande /psy001 fiches=['PSY001'] appels_mcp=1
+INFO:     127.0.0.1:42260 - "POST /execute HTTP/1.1" 200 OK
+2026-12-14 08:44:29,711 keo.a2a INFO /execute : règle=commande /psy999 fiches=[] appels_mcp=1
+INFO:     127.0.0.1:42260 - "POST /execute HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42260 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42284 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
+2026-12-14 08:44:29,956 keo.a2a INFO A2A message/send : règle=confidence suicidaire fiches=['PSY004', 'PSY003']
+INFO:     127.0.0.1:42284 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42292 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42304 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42310 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42316 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42320 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42328 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42340 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42350 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42358 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42364 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42374 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42382 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42386 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42402 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42418 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42426 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42430 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42442 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42450 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42460 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42474 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42482 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42492 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42500 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42510 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42518 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42520 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42530 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42540 - "POST /execute HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:42546 - "POST /execute HTTP/1.1" 400 Bad Request
+2026-12-14 08:44:30,398 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42560 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,410 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42564 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,422 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42570 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,435 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42582 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,447 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42586 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,465 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42600 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,479 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42614 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,491 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42624 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,503 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42632 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,516 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42642 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,529 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42650 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,540 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42658 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,551 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42666 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,563 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42678 - "POST /execute HTTP/1.1" 429 Too Many Requests
+2026-12-14 08:44:30,576 keo.a2a WARNING 429 débit dépassé : 127.0.0.1 /execute
+INFO:     127.0.0.1:42692 - "POST /execute HTTP/1.1" 429 Too Many Requests
 INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
-INFO:     Finished server process [1381]
+INFO:     Finished server process [1618]
   [PASS] garde AIPD : KEO_LLM=anthropic sans déclaration → modèle bloqué
   [PASS] KEO_REQUIRE_AUTH=1 sans clé → démarrage refusé — [BLOQUÉ] KEO_REQUIRE_AUTH=1 mais KEO_API_KEYS est vide : démarrage refusé.
   [PASS] ZIP d'archive inchangé (SHA-256)

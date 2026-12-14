@@ -334,6 +334,7 @@ class Orchestrator:
             regle = self.route(requete)
             fiches = [f for f in (self.fiche(fid) for fid in regle["fiches"]) if f]
             if not fiches:
+                llm_trace = "AUCUN (aucune fiche)"
                 reponse = f"ID INCONNU : {', '.join(regle['fiches'])} n'existe pas dans le maître (§11.2)."
             elif regle["regime"] == "URGENCE":
                 reponse = self._urgence(regle, territoire)
@@ -347,9 +348,13 @@ class Orchestrator:
                 reponse = self._standard(regle, fiches, territoire, redaction,
                                          self.llm.modele if self.llm else None)
         appels = self.mcp.calls[n0:]
-        limites = ("routage par mots-clés, non clinique ; "
-                   + ("explication rédigée par un modèle d'IA, à relire" if llm_trace == getattr(
-                       self.llm, "modele", None) else "aucun modèle d'IA appelé"))
+        if llm_trace == getattr(self.llm, "modele", None):
+            note_llm = "explication rédigée par un modèle d'IA, à relire"
+        elif llm_trace.startswith("REPLI"):
+            note_llm = "appel au modèle d'IA en échec, réponse par gabarit"
+        else:
+            note_llm = "aucun modèle d'IA appelé"
+        limites = "routage par mots-clés, non clinique ; " + note_llm
         outils = sorted({c["outil"] for c in appels})
         trace = ("[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · "
                  f"régime={regle['regime']} · risque={regle['risque']} · "
