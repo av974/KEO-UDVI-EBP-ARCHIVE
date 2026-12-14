@@ -10,7 +10,8 @@ Contrôles, dans l'ordre :
   4. Serveur MCP keo-local : outils annoncés, MS024 trouvé, empreinte du
      maître « correspond », chemin hors dépôt refusé.
   5. Activation multi-agents : AGENTS.md identique aux instructions Copilot,
-     CLAUDE.md importe AGENTS.md, .mcp.json déclare keo-local.
+     CLAUDE.md importe AGENTS.md, .mcp.json déclare keo-local,
+     sous-agent et compétence Claude Code identiques à ceux de Copilot.
 
 Aucune écriture dans le dépôt : l'extraction se fait dans un dossier
 temporaire supprimé à la fin. Code de sortie 1 si un contrôle échoue.
@@ -77,6 +78,13 @@ def check_activation():
     except (ValueError, KeyError, TypeError):
         ok = False
     check("5c. .mcp.json déclare keo-local", ok, ".github/keo-mcp/keo_mcp_server.py")
+    gh_agent = read(".github/agents/keo-udvi-ebp.agent.md").split("---\n", 2)
+    cc_agent = read(".claude/agents/keo-udvi-ebp.md").split("---\n", 2)
+    check("5d. Sous-agent Claude Code = profil Copilot",
+          len(gh_agent) == 3 and len(cc_agent) == 3 and gh_agent[2] == cc_agent[2], "corps identique")
+    gh_skill = read(".github/skills/keo-udvi-ebp/SKILL.md")
+    check("5e. Compétence Claude Code = compétence Copilot",
+          bool(gh_skill) and gh_skill == read(".claude/skills/keo-udvi-ebp/SKILL.md"), "SKILL.md identique")
 
 
 def check_master_dimensions(master):

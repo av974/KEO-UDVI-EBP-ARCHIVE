@@ -32,6 +32,10 @@ Activation dans les autres agents de code (ajoutée le 14/12/2026) :
   `CLAUDE.md` importe `AGENTS.md`. Observé le 14/12/2026 dans une session
   Claude Code sur ce dépôt : les 8 outils `keo-local` sont exposés et
   `keo_status` appelé nativement renvoie V15.9.0-FINALE, empreinte `250e3e10…`.
+  Sous-agent `.claude/agents/keo-udvi-ebp.md` (même corps que le profil Copilot,
+  serveur `keo-local`) et compétence `.claude/skills/keo-udvi-ebp/SKILL.md`
+  (même pointeur que `.github/skills/`) ; le vérificateur contrôle qu'ils restent
+  identiques (5d, 5e). Ils sont chargés à l'ouverture d'une session.
 - **Codex, Cursor, Jules et autres agents lisant `AGENTS.md`** : `AGENTS.md`
   reprend le texte de `.github/copilot-instructions.md` ; le vérificateur
   (contrôle 5a) échoue s'ils divergent. L'enregistrement du serveur MCP reste à

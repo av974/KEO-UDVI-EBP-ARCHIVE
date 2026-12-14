@@ -27,7 +27,7 @@ l'activation du cadre dans l'hôte ni une validation clinique.
 
 Le profil agent, `.github/copilot-instructions.md` et l'entrée de compétence `.github/skills/keo-udvi-ebp/SKILL.md` sont présents hors des ZIP. Un hôte Copilot compatible peut les utiliser ; la compétence renvoie à sa source dans le ZIP, qui n'est pas chargée automatiquement. Leur disponibilité effective dépend de l'hôte et de la session. La [documentation GitHub sur les instructions du dépôt](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) a été consultée le 2026-12-13. Les intégrations A2A/MCP/OpenAPI du paquet Plugins restent des gabarits non déployés.
 
-Pour les autres agents de code : `AGENTS.md` (Codex, Cursor, Jules…) reprend les mêmes instructions, `CLAUDE.md` les importe pour Claude Code, et `.mcp.json` déclare `keo-local` pour Claude Code (approbation demandée au premier lancement). Le vérificateur contrôle leur cohérence (5a–5c). Détails : `README-MCP.md`.
+Pour les autres agents de code : `AGENTS.md` (Codex, Cursor, Jules…) reprend les mêmes instructions, `CLAUDE.md` les importe pour Claude Code, et `.mcp.json` déclare `keo-local` pour Claude Code (approbation demandée au premier lancement). Pour Claude Code s'ajoutent le sous-agent `.claude/agents/keo-udvi-ebp.md` et la compétence `.claude/skills/keo-udvi-ebp/SKILL.md`. Le vérificateur contrôle leur cohérence (5a–5e). Détails : `README-MCP.md`.
 
 ## Contrôles reproduits
 
