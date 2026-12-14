@@ -23,7 +23,7 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 
 - [ ] **Activer KEO dans les outils restants** (fichiers d'activation ajoutés au dépôt le 14/12/2026) :
   → Claude Code : ouvrir le dépôt, lancer `claude`, approuver le serveur `keo-local` (`.mcp.json`). Fait et vérifié le 14/12/2026 dans la session cloud : appel natif de `keo_status` conforme.
-  → claude.ai : Réglages → Instructions : remplacer l'ancien bloc V15.7.4 par `platforms/claude/instructions-for-claude.txt` V15.9.0 (paquet instructions de l'archive).
+  → claude.ai : Réglages → Instructions : remplacer l'ancien bloc V15.7.4 par `platforms/claude/instructions-for-claude.txt` V15.9.0 (paquet instructions de l'archive). Bloc collé le 14/12/2026 (rapporté, non vérifié depuis le dépôt) ; à confirmer dans une nouvelle conversation.
   → Agent cloud Copilot (optionnel) : Settings du dépôt → Copilot → Coding agent → MCP configuration, pour exposer `keo-local` aussi hors du profil `keo-udvi-ebp`.
   → Codex, Cursor, Jules : `AGENTS.md` est lu automatiquement ; enregistrer le serveur MCP dans chaque client si besoin.
 
