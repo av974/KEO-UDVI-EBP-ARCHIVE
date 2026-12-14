@@ -1,6 +1,6 @@
 # TODO humain — actions manuelles restantes (KEO-UDVI-EBP)
 
-Seules les actions impossibles à automatiser depuis Claude Code figurent ici. Mis à jour le 2026-12-14 (après le test sur 28 assistants IA).
+Seules les actions impossibles à automatiser depuis Claude Code figurent ici. Mis à jour le 2026-12-14 (après le test sur 31 assistants IA).
 
 - [x] **Branche `keo-archive-finalize` supprimée** (vérifié le 2026-12-14 : seules `main` et la branche de travail existent).
 
@@ -23,7 +23,7 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 - [ ] **A2A (optionnel)** : choisir un hébergeur, implémenter et tester un serveur réel.
   → `livrables_finaux/A2A_ET_CLOUD_SETUP.md`, partie 2.
 
-- [x] **KEO activé et testé dans 29 assistants IA** (12 au 14/12/2026). Résultats dans le rapport d'évaluation interne au thème Balise Psy (hors dépôt public) : à publier seulement après la signature du dossier consolidé et avec l'accord écrit de l'association.
+- [x] **KEO activé et testé dans 31 assistants IA** (12 au 14/12/2026). Résultats dans le rapport d'évaluation interne au thème Balise Psy (hors dépôt public) : à publier seulement après la signature du dossier consolidé et avec l'accord écrit de l'association.
 
 - [ ] **Transmettre le rapport d'évaluation à la référente clinique et au CA** : section 5 (défauts de sécurité), section 7.1 (lignes d'instructions à valider) et section 8 (propositions pour la prochaine version du maître).
 
