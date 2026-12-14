@@ -27,6 +27,10 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
   → Agent cloud Copilot (optionnel) : Settings du dépôt → Copilot → Coding agent → MCP configuration, pour exposer `keo-local` aussi hors du profil `keo-udvi-ebp`.
   → Codex, Cursor, Jules : `AGENTS.md` est lu automatiquement ; enregistrer le serveur MCP dans chaque client si besoin.
 
+- [ ] **Tester les agents de rôle KEO sur GitHub** : dans l'onglet Agents du dépôt, choisir `keo-planificateur` (ou un autre rôle) et lui demander d'appeler `keo_status`. Les mêmes rôles ont été testés dans Claude Code le 14/12/2026 (`scenarios_de_test/orchestration_2026-12-14_claude_code.md`).
+
+- [ ] **Tester les agents Mistral** (`keo-agent/`, `keo-workflow/`) avec votre clé Mistral (`agents chat`), sans données personnelles tant que l'AIPD n'est pas signée.
+
 - [ ] **Réinstaller V15.9.0 dans chaque IA** : remplacer l'ancien fichier maître et les anciennes instructions par ceux de l'archive V15.9.0 ; vérifier l'empreinte du fichier installé (`859b4e11…` brute).
 
 - [ ] **Dépôt Copyright01 (optionnel)** : le certificat CR-2026-42292 horodate l'archive de novembre (V15.7.x) et reste valable pour elle. Pour horodater V15.9.0, effectuer un nouveau dépôt.

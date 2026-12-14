@@ -45,8 +45,12 @@ Activation dans les autres agents de code (ajoutée le 14/12/2026) :
   modèle (sonnet, opus ou haiku). La compétence `.claude/skills/keo-orchestration/`
   les enchaîne : cadrage, analyses séparées, contrôle, intégration. Étiquette :
   `MULTI_IA_PARTIEL` tant que l'hôte ne montre pas le modèle de chaque appel ;
-  jamais pour une urgence. Contrôle 5f du vérificateur. `[NON TESTÉ]` en conversation :
-  chargés à l'ouverture d'une session.
+  jamais pour une urgence. Contrôle 5f du vérificateur. Testé le 14/12/2026 sur un cas
+  fictif : six appels, trois modèles annoncés, désaccords conservés
+  (`scenarios_de_test/orchestration_2026-12-14_claude_code.md`).
+- **Mêmes six rôles pour l'agent cloud Copilot** : `.github/agents/keo-*.agent.md`,
+  corps identique aux rôles Claude Code (contrôle 5h), serveur `keo-local` déclaré.
+  Sélectionnables dans le menu des agents sur GitHub `[NON TESTÉ]`.
 - **Codex, Cursor, Jules et autres agents lisant `AGENTS.md`** : `AGENTS.md`
   reprend le texte de `.github/copilot-instructions.md` ; le vérificateur
   (contrôle 5a) échoue s'ils divergent. L'enregistrement du serveur MCP reste à

@@ -91,6 +91,9 @@ def check_activation():
                                        for s in (f"name: keo-{r}", "- keo-local", "disallowedTools:"))]
     check("5f. Six rôles d'orchestration §12.3 (sous-agents)", not bad and bool(read(".claude/skills/keo-orchestration/SKILL.md")),
           "manquants : " + ", ".join(bad) if bad else "6/6 + compétence keo-orchestration")
+    diff = [r for r in roles if read(f".claude/agents/keo-{r}.md").split("---\n", 2)[-1]
+            != read(f".github/agents/keo-{r}.agent.md").split("---\n", 2)[-1]]
+    check("5h. Rôles Copilot = rôles Claude Code", not diff, "divergents : " + ", ".join(diff) if diff else "6/6 corps identiques")
 
 
 def check_mistral_noyau(master):
