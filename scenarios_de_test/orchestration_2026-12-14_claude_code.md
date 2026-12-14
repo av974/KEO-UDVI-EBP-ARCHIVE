@@ -33,3 +33,12 @@ Les étapes 2 et 3 ont été lancées en parallèle, chaque rôle sans la sortie
 Désaccords conservés : PCH et CDAPH retirés de la réponse (sécurité) mais source gardée ; utilité même du questionnaire non tranchée ; questions du planificateur (thème, effectif, lieu) sans réponse.
 
 Limites : sources web non ouvertes `[RAPPORTÉ — NON REPRODUIT]` ; plan non testé avec des personnes concernées ; ne remplace ni un ergothérapeute ni une association de personnes concernées ; aucune validation clinique.
+
+## Vérification après ouverture du réseau (14/12/2026, environnement KEO-UDVI-EBP)
+
+Après autorisation de `www.service-public.fr` et `www.service-public.gouv.fr`, le coordinateur a ouvert la fiche <https://www.service-public.fr/particuliers/vosdroits/F14202> (redirigée vers service-public.gouv.fr), consultée le 2026-12-14 `[RÉEL NATIF]` :
+- titre « Prestation de compensation du handicap (PCH) », mention « Vérifié le 01 juillet 2026 » ;
+- la CDAPH de la MDPH instruit la demande ; réponse dans un délai de 4 mois ; l'absence de réponse au-delà vaut rejet ;
+- la PCH est attribuée à vie si l'état de santé ne peut pas s'améliorer, sinon pour une durée limitée.
+
+Les éléments correspondants rapportés par le chercheur passent de `[RAPPORTÉ — NON REPRODUIT]` à vérifiés pour cette page seulement. Les autres sources (CNSA, ecologie.gouv.fr) restent non relues. L'arbitrage de l'intégrateur (PCH hors du sujet de l'atelier) est inchangé.
