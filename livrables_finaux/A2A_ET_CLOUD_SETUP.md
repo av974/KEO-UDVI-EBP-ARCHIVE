@@ -28,7 +28,13 @@
 
 ## Partie 2 — Hébergement d'un serveur A2A (optionnel)
 
-**État :** aucun serveur A2A n'existe. L'archive fournit un gabarit d'Agent Card (`status: TEMPLATE_ONLY_NOT_RUNNING`, `url: null`). Tant qu'un serveur réel n'est pas déployé et testé, le statut reste **`MULTI_IA_SIMULÉ`** ou **`CONCEPTUEL`** (§12.1, §12.4).
+**État :** Prototype local opérationnel (validé par le test E2E du 14/12/2026, 19/19 contrôles). Il n'est pas déployé : le gabarit d'Agent Card de l'archive garde `status: TEMPLATE_ONLY_NOT_RUNNING` et `url: null`. Le prototype fonctionne en `MONO_IA` ; tant que plusieurs modèles distincts ne sont pas réellement appelés, l'orchestration multi-IA reste **`MULTI_IA_SIMULÉ`** ou **`CONCEPTUEL`** (§12.1, §12.4).
+
+### État actuel du prototype
+- **Serveur A2A local codé** : `deploiement_A2A/server.py`, avec le SDK officiel `a2a-sdk 1.4.1` (Agent Card à `/.well-known/agent-card.json` et `/agent-card`, JSON-RPC A2A sur `/`, route `/execute`). L'étape 1 ci-dessous est donc faite.
+- **Couplage** : le serveur appelle l'orchestrateur `deploiement_A2A/orchestrator.py`, qui interroge le serveur MCP local `keo-local` (`.github/keo-mcp/keo_mcp_server.py`) pour lire les fiches PSY/MS dans le maître, sans extraction du ZIP.
+- **Tests** : en local (`deploiement_A2A/test_global_e2e.py`, journal `deploiement_A2A/RESULTATS_E2E_2026-12-14.log`) et dans la CI GitHub (workflow `verification-keo.yml`, job `e2e-a2a`, qui construit et essaie aussi l'image Docker).
+- **Limite importante** : aucun modèle d'IA n'est connecté (routage par mots-clés, réponses assemblées à partir des fiches), et le serveur n'est pas déployé sur Internet (pas d'URL publique, ni HTTPS, ni authentification). Ne pas l'exposer publiquement en l'état.
 
 **A2A n'est utile que** si plusieurs agents distincts doivent collaborer. Pour un usage individuel, il n'apporte rien : l'agent Copilot et les instructions suffisent.
 
