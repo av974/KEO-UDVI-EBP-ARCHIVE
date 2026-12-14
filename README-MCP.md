@@ -29,7 +29,9 @@ Activation dans les autres agents de code (ajoutée le 14/12/2026) :
 - **Claude Code** : `.mcp.json` (portée projet) déclare `keo-local` ; Claude Code
   demande l'approbation du serveur au premier lancement dans ce dépôt
   (`claude mcp list` l'affiche « Pending approval » tant qu'elle n'est pas donnée).
-  `CLAUDE.md` importe `AGENTS.md`.
+  `CLAUDE.md` importe `AGENTS.md`. Observé le 14/12/2026 dans une session
+  Claude Code sur ce dépôt : les 8 outils `keo-local` sont exposés et
+  `keo_status` appelé nativement renvoie V15.9.0-FINALE, empreinte `250e3e10…`.
 - **Codex, Cursor, Jules et autres agents lisant `AGENTS.md`** : `AGENTS.md`
   reprend le texte de `.github/copilot-instructions.md` ; le vérificateur
   (contrôle 5a) échoue s'ils divergent. L'enregistrement du serveur MCP reste à

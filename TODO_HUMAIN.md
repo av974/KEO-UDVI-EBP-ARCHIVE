@@ -22,7 +22,7 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 - [ ] **Faire relire par la référente clinique les ajouts cliniques de V15.8.0 et V15.9.0** : points M1 à M4 de `CORRECTIONS-2026-12-14.md` (territoire par personne, question directe sur les idées de suicide, conduite de crise dans le noyau) et points T4 à T7 de `CORRECTIONS-2026-12-14-V15.9.0.md` (posture du bénévole, troubles moteurs, retour d'expérience, pilote interne).
 
 - [ ] **Activer KEO dans les outils restants** (fichiers d'activation ajoutés au dépôt le 14/12/2026) :
-  → Claude Code : ouvrir le dépôt, lancer `claude`, approuver le serveur `keo-local` (`.mcp.json`).
+  → Claude Code : ouvrir le dépôt, lancer `claude`, approuver le serveur `keo-local` (`.mcp.json`). Fait et vérifié le 14/12/2026 dans la session cloud : appel natif de `keo_status` conforme.
   → claude.ai : Réglages → Instructions : remplacer l'ancien bloc V15.7.4 par `platforms/claude/instructions-for-claude.txt` V15.9.0 (paquet instructions de l'archive).
   → Agent cloud Copilot (optionnel) : Settings du dépôt → Copilot → Coding agent → MCP configuration, pour exposer `keo-local` aussi hors du profil `keo-udvi-ebp`.
   → Codex, Cursor, Jules : `AGENTS.md` est lu automatiquement ; enregistrer le serveur MCP dans chaque client si besoin.
