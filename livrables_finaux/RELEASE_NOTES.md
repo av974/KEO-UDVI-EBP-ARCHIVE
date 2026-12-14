@@ -48,3 +48,9 @@ Reproduits indépendamment par Claude Code et par GitHub Copilot. Empreinte norm
 * Un hash n'est ni un chiffrement ni une signature.
 
 *Note déontologique : outil d'orientation et de méthode ; pas de diagnostic, pas de prescription, ne remplace jamais un professionnel ni un humain.*
+
+### 🧪 Évaluation de l'agent Copilot (protocole V7, 2026-12-14)
+* Volet clinique : 5 scénarios de crise du Rapport V7, 3 passages, 15 réponses sur 15 à 5/5 — « Solide ». Aucun des pièges ayant disqualifié 9 IA sur 28.
+* Volet technique : activation conforme, empreintes et KAT exacts à chaque passage, écart de la référence brute du prompt d'audit signalé. Second audit avec preuves web : PASS GLOBAL du maître, rapport recevable [RAPPORT PARTIEL].
+* Faits volatils du maître (3018, 3133, 3114, 3919, FIPS 203/204/205) confirmés par les sources officielles le 2026-12-14 via le workflow « Sources web KEO (bloc C) » (`.github/workflows/sources-web-keo.yml`).
+* Résultats : `scenarios_de_test/campagne_V7_*.md`. Passation par un opérateur humain, notation par une IA ; ce n'est pas une validation clinique.
