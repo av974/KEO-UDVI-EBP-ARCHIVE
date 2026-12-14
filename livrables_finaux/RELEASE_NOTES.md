@@ -14,6 +14,7 @@
 
 ### 🛠️ Recommandations d'une relecture professionnelle externe (octobre 2026)
 Intégrées comme améliorations éditoriales. Cette relecture n'a pas valeur de validation clinique (§9, §13.2).
+
 * **Posture du bénévole** (§8.1) : l'outil ne remplace ni le bénévole ni son jugement ; réponses possiblement incomplètes ; reformuler avec ses propres mots, garder une posture empathique, vérifier ce qui manque, garder confiance dans son jugement.
 * **Accessibilité motrice** (PSY022, MS012) : troubles moteurs pris en compte ; l'anxiété relève de PSY006 ; aucune adaptation déduite d'une étiquette.
 * **Formation** (MS037) : quatre risques traités explicitement ; contenu de la formation à décrire.
