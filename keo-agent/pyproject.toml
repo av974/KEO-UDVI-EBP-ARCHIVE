@@ -1,0 +1,11 @@
+[project]
+name = "keo-agent"
+version = "15.9.0"
+description = "Assistant KEO-UDVI-EBP V15.9.0-FINALE : agent Mistral Agents SDK avec recherche web, non-substitutif"
+requires-python = ">=3.12"
+dependencies = [
+    "mistralai-agents>=1.1",
+]
+
+[tool.mistralai.agents]
+entrypoint = "main:agent"
