@@ -23,9 +23,9 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 - [ ] **A2A (optionnel)** : choisir un hébergeur, implémenter et tester un serveur réel.
   → `livrables_finaux/A2A_ET_CLOUD_SETUP.md`, partie 2.
 
-- [x] **KEO activé et testé dans 28 assistants IA** (12 au 14/12/2026). Résultats : `livrables_finaux/RAPPORT_EVALUATION_INSTALLATION_KEO_28_IA_2026-12-14.pdf`.
+- [x] **KEO activé et testé dans 29 assistants IA** (12 au 14/12/2026). Résultats dans le rapport d'évaluation interne au thème Balise Psy (hors dépôt public) : à publier seulement après la signature du dossier consolidé et avec l'accord écrit de l'association.
 
-- [ ] **Transmettre ce rapport à la référente clinique** : section 5 (défauts de sécurité), section 7.1 (lignes d'instructions à valider) et section 8 (propositions pour la prochaine version du maître).
+- [ ] **Transmettre le rapport d'évaluation à la référente clinique et au CA** : section 5 (défauts de sécurité), section 7.1 (lignes d'instructions à valider) et section 8 (propositions pour la prochaine version du maître).
 
 - [ ] **Appliquer les corrections du rapport dans chaque IA**, une fois les lignes de la section 7.1 validées : ajouter ces lignes aux instructions, puis les corrections propres à chaque plateforme (section 7.2).
   → Textes de base : `keo-custom-instructions-instructions-personnalisees.zip` → `platforms/<plateforme>/` (dans `iZqojhNDhmHpdXZN.zip`), avec `INSTALL-GUIDE.md` du même paquet.
