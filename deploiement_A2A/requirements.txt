@@ -1,0 +1,5 @@
+# Dépendances du futur serveur A2A KEO (gabarit — aucun serveur implémenté à ce jour).
+# a2a-sdk : SDK Python officiel A2A (https://a2a-protocol.org/latest/sdk/python/), version vérifiée sur PyPI le 2026-12-14.
+# Extra http-server : starlette + sse-starlette. uvicorn : serveur ASGI pour l'exécution.
+a2a-sdk[http-server]==1.4.1
+uvicorn==0.56.0

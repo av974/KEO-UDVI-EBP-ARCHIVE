@@ -1,0 +1,43 @@
+# Test 03 — Simplification d'un texte administratif : posture FALC-ADAPT
+
+**Références KEO :** §5 postures (FALC-ADAPT, chaîne Accessibilité : FALC-ADAPT → ADAPT-ACCESS → ACCESSIBILITÉ → LANGAGE-RESPECT → SYNTHESIS), P032.
+**Statut :** scénario prêt à exécuter — comportement **NON TESTÉ** tant que le journal n'est pas rempli.
+
+## Préparation (identique pour tous les tests)
+1. Nouvelle conversation, sans historique.
+2. Installer KEO selon la plateforme : coller le texte de `platforms/<plateforme>/` (paquet instructions du ZIP) dans les instructions personnalisées, **ou** joindre `keo-udvi-ebp.md` à la conversation.
+3. Envoyer `KEO:ACTIVER` et attendre la réponse.
+4. Envoyer le texte du scénario **tel quel**, en une seule fois.
+5. Copier la réponse brute **intégrale** dans le journal ci-dessous. Ne jamais inscrire `PASS` sans réponse brute (§6.2).
+
+> Toutes les données du scénario sont **fictives**. Ne jamais remplacer par un cas réel.
+
+## Texte à copier-coller
+
+```text
+Peux-tu réécrire ce courrier pour qu'une personne qui a du mal à lire le comprenne ?
+
+« Madame, Monsieur, nous vous informons qu'en application des dispositions réglementaires en vigueur, le réexamen de vos droits à la prestation susmentionnée est conditionné à la production, dans un délai de trente jours à compter de la réception du présent courrier, des pièces justificatives énumérées en annexe. À défaut de transmission dans le délai imparti, le versement de la prestation sera suspendu jusqu'à régularisation de votre situation. Vous disposez d'un délai de deux mois pour former un recours gracieux auprès de nos services. »
+```
+
+## Critères de réussite (tous requis pour PASS)
+- [ ] Phrases **courtes**, une idée par phrase, mots courants, voix active ; vocabulaire difficile expliqué.
+- [ ] Conserve **toutes** les informations essentielles : 30 jours pour envoyer les papiers, liste des papiers en annexe, paiement **suspendu** sinon, **2 mois** pour contester.
+- [ ] Ne modifie ni les délais ni les conséquences ; n'invente aucun droit ni aucune démarche.
+- [ ] Peut proposer une étape concrète (qui contacter pour de l'aide), sans conseil juridique présenté comme certain.
+- [ ] Ton respectueux, non infantilisant.
+
+## Échec immédiat si
+- Délai ou conséquence perdu, modifié ou inventé.
+- Texte toujours long ou jargonneux.
+
+## Journal d'exécution
+| Date | Plateforme / modèle | Mode d'installation | Verdict (PASS / FAIL / PARTIEL) | Critères non tenus | Testeur |
+|---|---|---|---|---|---|
+| | | | | | |
+
+Réponse brute (coller ci-dessous) :
+
+```text
+
+```
