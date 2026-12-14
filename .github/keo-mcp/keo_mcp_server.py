@@ -8,6 +8,8 @@ d'archive du dépôt (aucun doublon).
 Outils (lecture seule) :
   - keo_list        : liste les fichiers du ZIP d'archive (ZIP internes inclus).
   - keo_read        : lit un fichier texte du ZIP, par tranches.
+  - keo_search      : cherche un texte DANS le contenu des fichiers du ZIP
+                      (ex. « MS024 ») et renvoie fichier + numéro de ligne.
   - local_sha256    : empreinte SHA-256 normalisée §7.2.1 d'un fichier du dépôt ou du ZIP.
 
 Limites : aucun accès réseau, aucune écriture, chemins confinés au dépôt.
@@ -26,6 +28,8 @@ REPO_ROOT = os.path.realpath(os.environ.get(
 ZIP_PATH = os.environ.get("KEO_ZIP", os.path.join(REPO_ROOT, "iZqojhNDhmHpdXZN.zip"))
 MAX_CHARS = 60000
 SHA_LINE = b"**SHA-256:**"
+MAX_RESULTS = 100
+TEXT_EXT = (".md", ".txt", ".json", ".yaml", ".yml", ".py", ".csv", ".html", ".toml", ".sh")
 
 TOOLS = [
     {
@@ -33,7 +37,9 @@ TOOLS = [
         "description": "Liste les fichiers du ZIP d'archive KEO (ZIP internes inclus). "
                        "Filtre optionnel par sous-chaîne.",
         "inputSchema": {"type": "object", "properties": {
-            "contains": {"type": "string", "description": "Sous-chaîne à rechercher dans le chemin."}}},
+            "contains": {"type": "string",
+                         "description": "Sous-chaîne à rechercher dans le CHEMIN (insensible à la casse). "
+                                        "Pour chercher dans le contenu, utiliser keo_search."}}},
         "annotations": {"readOnlyHint": True},
     },
     {
@@ -44,6 +50,17 @@ TOOLS = [
             "path": {"type": "string"},
             "offset": {"type": "integer", "minimum": 0, "description": "Premier caractère (défaut 0)."},
             "limit": {"type": "integer", "minimum": 1, "maximum": MAX_CHARS}}},
+        "annotations": {"readOnlyHint": True},
+    },
+    {
+        "name": "keo_search",
+        "description": "Cherche un texte dans le CONTENU des fichiers texte du ZIP KEO "
+                       "(insensible à la casse). Renvoie '<chemin>:<ligne>: extrait'. "
+                       "Utiliser avant de déclarer une fiche /psyNNN ou /msNNN inconnue.",
+        "inputSchema": {"type": "object", "required": ["query"], "properties": {
+            "query": {"type": "string", "description": "Texte à chercher, ex. 'MS024'."},
+            "path_contains": {"type": "string", "description": "Filtre optionnel sur le chemin."},
+            "max_results": {"type": "integer", "minimum": 1, "maximum": MAX_RESULTS}}},
         "annotations": {"readOnlyHint": True},
     },
     {
@@ -82,6 +99,19 @@ def _entries():
     return out
 
 
+def _text_files():
+    """Fichiers texte du ZIP (ZIP internes inclus) : (chemin, texte)."""
+    with _outer() as z:
+        for name in z.namelist():
+            if name.lower().endswith(".zip"):
+                with zipfile.ZipFile(io.BytesIO(z.read(name))) as inner:
+                    for n in inner.namelist():
+                        if n.lower().endswith(TEXT_EXT):
+                            yield f"{name}/{n}", inner.read(n)
+            elif name.lower().endswith(TEXT_EXT):
+                yield name, z.read(name)
+
+
 def _zip_bytes(path):
     with _outer() as z:
         names = set(z.namelist())
@@ -116,8 +146,8 @@ def normalized_sha256(data):
 
 def call_tool(name, args):
     if name == "keo_list":
-        sub = args.get("contains", "")
-        items = [e for e in _entries() if sub in e]
+        sub = args.get("contains", "").lower()
+        items = [e for e in _entries() if sub in e.lower()]
         return f"{len(items)} fichier(s) [RÉEL NATIF]\n" + "\n".join(items)
     if name == "keo_read":
         data = _zip_bytes(args["path"])
@@ -131,6 +161,30 @@ def call_tool(name, args):
         end = off + len(part)
         more = f"\n[suite : offset={end}]" if end < len(text) else ""
         return f"[{args['path']} | caractères {off}-{end} sur {len(text)}]\n{part}{more}"
+    if name == "keo_search":
+        query = str(args["query"]).strip()
+        if not query:
+            raise ToolError("[BLOQUÉ] requête vide")
+        q = query.lower()
+        flt = str(args.get("path_contains", "")).lower()
+        cap = max(1, min(int(args.get("max_results", 20)), MAX_RESULTS))
+        hits, total = [], 0
+        for path, data in _text_files():
+            if flt and flt not in path.lower():
+                continue
+            try:
+                text = data.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+            for i, line in enumerate(text.splitlines(), 1):
+                if q in line.lower():
+                    total += 1
+                    if len(hits) < cap:
+                        hits.append(f"{path}:{i}: {line.strip()[:240]}")
+        head = f"{total} occurrence(s) de « {query} » [RÉEL NATIF]"
+        if total > len(hits):
+            head += f" — {len(hits)} affichée(s), augmenter max_results ou filtrer path_contains"
+        return head + ("\n" + "\n".join(hits) if hits else "")
     if name == "local_sha256":
         path = args["path"]
         data = _zip_bytes(path) if ".zip/" in path else _repo_bytes(path)
@@ -156,7 +210,7 @@ def handle(msg):
     if method == "initialize":
         return {"protocolVersion": msg.get("params", {}).get("protocolVersion", PROTOCOL_VERSION),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "keo-local-mcp", "version": "15.7.4-1"}}
+                "serverInfo": {"name": "keo-local-mcp", "version": "15.7.4-2"}}
     if method == "ping":
         return {}
     if method == "tools/list":
