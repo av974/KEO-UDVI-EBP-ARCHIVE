@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "keo-local": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["${workspaceFolder}/.github/keo-mcp/keo_mcp_server.py"]
+    }
+  }
+}

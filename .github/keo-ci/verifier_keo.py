@@ -7,7 +7,7 @@ Contrôles, dans l'ordre :
   2. Empreintes du maître keo-udvi-ebp.md : brute et normalisée §7.2.1.
   3. Les 40 tests structurels des paquets (skill 14, agent 10, plugins 10,
      instructions 6), exécutés sur une extraction temporaire à plat.
-  4. Serveur MCP keo-local : 4 outils annoncés, MS024 trouvé, empreinte du
+  4. Serveur MCP keo-local : outils annoncés, MS024 trouvé, empreinte du
      maître « correspond », chemin hors dépôt refusé.
 
 Aucune écriture dans le dépôt : l'extraction se fait dans un dossier
@@ -33,6 +33,8 @@ MASTER_ZIP = "KEO-UDVI-EBP_maitre-master.zip"
 MASTER_PATH = "KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md"
 MASTER_RAW = "859b4e1110a772dba8bbac5143b9f026b3bb18c0c3f782a3e56727a97227e162"
 MASTER_NORM = "250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36"
+MASTER_BYTES = 188765
+MASTER_LINES = 1961
 PACKAGE_TESTS = [  # (dossier du paquet, script, nombre de tests attendus)
     ("keo-skill-competence-skills", "tests/run-structure-tests.py", 14),
     ("keo-agent-orchestration-workflows-agents", "tests/run-structure-tests.py", 10),
@@ -58,6 +60,12 @@ def normalized(data):
     return h.hexdigest()
 
 
+def check_master_dimensions(master):
+    size, lines = len(master), master.count(b"\n")
+    check("2c. Maître — octets", size == MASTER_BYTES, f"{size}/{MASTER_BYTES}")
+    check("2d. Maître — lignes", lines == MASTER_LINES, f"{lines}/{MASTER_LINES}")
+
+
 def main():
     data = open(ZIP, "rb").read()
     got = hashlib.sha256(data).hexdigest()
@@ -69,6 +77,7 @@ def main():
     raw, norm = hashlib.sha256(master).hexdigest(), normalized(master)
     check("2a. Maître — empreinte brute", raw == MASTER_RAW, f"{raw} ({len(master)} octets)")
     check("2b. Maître — empreinte normalisée §7.2.1", norm == MASTER_NORM, norm)
+    check_master_dimensions(master)
 
     total = 0
     with tempfile.TemporaryDirectory(prefix="keo-ci-") as tmp:
@@ -117,7 +126,9 @@ def main():
         return replies.get(i, {}).get("content", [{}])[0].get("text", "")
 
     tools = sorted(t["name"] for t in replies.get(2, {}).get("tools", []))
-    check("4a. MCP — outils annoncés", tools == ["keo_list", "keo_read", "keo_search", "local_sha256"], ", ".join(tools))
+    check("4a. MCP — outils annoncés",
+          tools == ["keo_crisis_protocol", "keo_list", "keo_ms_fiche", "keo_psy_fiche",
+                    "keo_read", "keo_search", "keo_status", "local_sha256"], ", ".join(tools))
     check("4b. MCP — keo_search trouve MS024", "keo-udvi-ebp.md:950:" in text(3), text(3).splitlines()[0] if text(3) else "aucune réponse")
     check("4c. MCP — local_sha256 correspond", "[RÉEL NATIF] correspond" in text(4), "empreinte normalisée du maître")
     check("4d. MCP — chemin hors dépôt refusé", replies.get(5, {}).get("isError") is True and "[BLOQUÉ]" in text(5), text(5))

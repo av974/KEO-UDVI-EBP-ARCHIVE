@@ -19,6 +19,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 import zipfile
 
@@ -30,6 +31,7 @@ MAX_CHARS = 60000
 SHA_LINE = b"**SHA-256:**"
 MAX_RESULTS = 100
 TEXT_EXT = (".md", ".txt", ".json", ".yaml", ".yml", ".py", ".csv", ".html", ".toml", ".sh")
+MASTER_PATH = "KEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md"
 
 TOOLS = [
     {
@@ -70,6 +72,28 @@ TOOLS = [
         "inputSchema": {"type": "object", "required": ["path"], "properties": {
             "path": {"type": "string", "description": "Chemin relatif au dépôt, ou chemin keo_list."},
             "expected": {"type": "string"}}},
+        "annotations": {"readOnlyHint": True},
+    },
+    *[
+        {
+            "name": f"keo_{kind.lower()}_fiche",
+            "description": f"Retourne la fiche {kind} complète et les règles communes du maître §9.",
+            "inputSchema": {"type": "object", "required": ["numero"], "properties": {
+                "numero": {"type": "integer", "minimum": 1, "maximum": maximum}}},
+            "annotations": {"readOnlyHint": True},
+        }
+        for kind, maximum in (("PSY", 30), ("MS", 60))
+    ],
+    {
+        "name": "keo_crisis_protocol",
+        "description": "Retourne le protocole de crise /505 du maître §8.3, sans ajout de numéros.",
+        "inputSchema": {"type": "object", "properties": {}},
+        "annotations": {"readOnlyHint": True},
+    },
+    {
+        "name": "keo_status",
+        "description": "Retourne les métadonnées et empreintes du maître, sans connaître l'état de l'hôte.",
+        "inputSchema": {"type": "object", "properties": {}},
         "annotations": {"readOnlyHint": True},
     },
 ]
@@ -144,6 +168,40 @@ def normalized_sha256(data):
     return h.hexdigest()
 
 
+def _master():
+    try:
+        return _zip_bytes(MASTER_PATH).decode("utf-8")
+    except UnicodeDecodeError as e:
+        raise ToolError(f"[ÉCHEC OBSERVÉ] maître non UTF-8 : {e}") from e
+
+
+def _section(text, heading):
+    matches = list(re.finditer(heading, text, re.MULTILINE))
+    if len(matches) != 1:
+        raise ToolError(f"[ÉCHEC OBSERVÉ] section attendue une fois, trouvée {len(matches)} fois")
+    start = matches[0].start()
+    following = re.search(r"^#{1,3} ", text[matches[0].end():], re.MULTILINE)
+    if not following:
+        raise ToolError("[ÉCHEC OBSERVÉ] fin de section introuvable")
+    end = matches[0].end() + following.start()
+    line = text.count("\n", 0, start) + 1
+    return line, text[start:end].rstrip()
+
+
+def _fiche(kind, numero):
+    maximum = 30 if kind == "PSY" else 60
+    if type(numero) is not int or not 1 <= numero <= maximum:
+        raise ToolError(f"[BLOQUÉ] numero doit être un entier entre 1 et {maximum}")
+    text = _master()
+    line, fiche = _section(text, rf"^### {kind}{numero:03d} —[^\n]*$")
+    common = re.search(r"^\*\*Règles communes:\*\*.*$", text, re.MULTILINE)
+    if not common:
+        raise ToolError("[ÉCHEC OBSERVÉ] règles communes §9 introuvables")
+    common_line = text.count("\n", 0, common.start()) + 1
+    return (f"Source : {MASTER_PATH}:{line} (§9)\n{fiche}\n\n"
+            f"Source : {MASTER_PATH}:{common_line} (§9)\n{common.group()}")
+
+
 def call_tool(name, args):
     if name == "keo_list":
         sub = args.get("contains", "").lower()
@@ -200,6 +258,30 @@ def call_tool(name, args):
                          else "comparaison : [ÉCHEC OBSERVÉ] divergence")
         lines.append("note : un hash n'est ni un chiffrement ni une signature (§7.4)")
         return "\n".join(lines)
+    if name in ("keo_psy_fiche", "keo_ms_fiche"):
+        return _fiche("PSY" if name == "keo_psy_fiche" else "MS", args.get("numero"))
+    if name == "keo_crisis_protocol":
+        line, section = _section(_master(), r"^### §8\.3 — Crise \(`/505`\)$")
+        return f"Source : {MASTER_PATH}:{line} (§8.3)\n{section}"
+    if name == "keo_status":
+        data = _zip_bytes(MASTER_PATH)
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError as e:
+            raise ToolError(f"[ÉCHEC OBSERVÉ] maître non UTF-8 : {e}") from e
+        version = re.search(r"^\*\*Version:\*\* (.+)$", text, re.MULTILINE)
+        declared = re.search(r"^\*\*SHA-256:\*\* `([0-9a-f]{64})`$", text, re.MULTILINE)
+        if not version or not declared:
+            raise ToolError("[ÉCHEC OBSERVÉ] version ou SHA-256 déclaré introuvable dans le maître")
+        normalized = normalized_sha256(data)
+        if normalized != declared.group(1):
+            raise ToolError(f"[ÉCHEC OBSERVÉ] SHA-256 normalisé différent de l'en-tête : "
+                            f"calculé={normalized}, déclaré={declared.group(1)}")
+        return (f"Source : {MASTER_PATH}\nVersion : {version.group(1)}\n"
+                f"SHA-256 normalisé calculé : {normalized}\n"
+                f"SHA-256 brut calculé : {hashlib.sha256(data).hexdigest()}\n"
+                "Limites : lecture seule ; pas d'activation ni d'accès à l'état de la conversation ; "
+                "aucune validation clinique ni certification établie.")
     raise ToolError(f"outil inconnu : {name}")
 
 
@@ -210,7 +292,7 @@ def handle(msg):
     if method == "initialize":
         return {"protocolVersion": msg.get("params", {}).get("protocolVersion", PROTOCOL_VERSION),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "keo-local-mcp", "version": "15.7.4-2"}}
+                "serverInfo": {"name": "keo-local-mcp", "version": "15.9.0-1"}}
     if method == "ping":
         return {}
     if method == "tools/list":

@@ -17,11 +17,15 @@ Règles : un seul maître ; `MONO_IA` par défaut ; attestations externes `[RAPP
 
 ## Source unique et activation
 
+Pour configurer le serveur MCP dans VS Code, Copilot, Claude Desktop ou Cursor,
+voir [README-MCP.md](README-MCP.md). Cette configuration ne garantit ni
+l'activation du cadre dans l'hôte ni une validation clinique.
+
 `iZqojhNDhmHpdXZN.zip` est la seule copie des six paquets dans ce dépôt. Ne pas extraire les ZIP internes ici : cela créerait des copies parallèles susceptibles de diverger. Le manifeste racine donne leurs empreintes complètes.
 
 `.github/agents/keo-udvi-ebp.agent.md` déclare le serveur `keo-local` dans `mcp-servers`. La [documentation GitHub sur la configuration des agents personnalisés](https://docs.github.com/en/copilot/reference/custom-agents-configuration#mcp-server-configuration-details), consultée le 2026-12-13, indique que les outils MCP déclarés dans ce profil peuvent être utilisés par l'agent cloud. Le démarrage effectif du serveur lors d'une tâche avec cet agent reste **[NON TESTÉ]**. Pour tout autre client MCP, il faut enregistrer le serveur manuellement.
 
-Le profil agent et `.github/copilot-instructions.md` sont présents hors des ZIP : Copilot coding agent peut appliquer les instructions du dépôt et le profil KEO lorsqu'il est utilisé. Les fichiers contenus dans les ZIP ne sont pas chargés automatiquement comme profil agent, instructions ou skill. La [documentation GitHub sur les instructions du dépôt](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) a été consultée le 2026-12-13. Les intégrations A2A/MCP/OpenAPI du paquet Plugins restent des gabarits non déployés.
+Le profil agent, `.github/copilot-instructions.md` et l'entrée de compétence `.github/skills/keo-udvi-ebp/SKILL.md` sont présents hors des ZIP. Un hôte Copilot compatible peut les utiliser ; la compétence renvoie à sa source dans le ZIP, qui n'est pas chargée automatiquement. Leur disponibilité effective dépend de l'hôte et de la session. La [documentation GitHub sur les instructions du dépôt](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) a été consultée le 2026-12-13. Les intégrations A2A/MCP/OpenAPI du paquet Plugins restent des gabarits non déployés.
 
 ## Contrôles reproduits
 
