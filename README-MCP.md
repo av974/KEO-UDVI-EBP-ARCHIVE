@@ -36,6 +36,9 @@ Activation dans les autres agents de code (ajoutée le 14/12/2026) :
   serveur `keo-local`) et compétence `.claude/skills/keo-udvi-ebp/SKILL.md`
   (même pointeur que `.github/skills/`) ; le vérificateur contrôle qu'ils restent
   identiques (5d, 5e). Ils sont chargés à l'ouverture d'une session.
+  Observé le 14/12/2026 dans une nouvelle session Claude Code : sous-agent et
+  compétence chargés ; le sous-agent appelle `keo_status` nativement (V15.9.0-FINALE,
+  empreinte `250e3e10…`).
 - **Codex, Cursor, Jules et autres agents lisant `AGENTS.md`** : `AGENTS.md`
   reprend le texte de `.github/copilot-instructions.md` ; le vérificateur
   (contrôle 5a) échoue s'ils divergent. L'enregistrement du serveur MCP reste à
