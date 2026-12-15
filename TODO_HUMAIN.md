@@ -40,6 +40,9 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
     - `av974/Keo-udvi-ebp` : **CR-2026-05908**, 05:46 UTC, code `B6AF5D00FBFFF273FA4017572E4A1A6E`, SHA-256 du contenu déposé `4019ca39bf5bd361df14b17413670ec38e44360a3e64761ef03b30a590dbbc57` (267 fichiers).
     - `av974/Keo-udvi-ebp-site` : **CR-2026-49538**, 05:47 UTC, code `E38254BD5EF5FFD60D9A6E51C0B5D4C0`, SHA-256 `f4811a3fc80dc554b4dfc4a3ab82fe14ffe6335df84c9bababa9e26b1534b8d9` (10 fichiers). Déposé avant l'ajout de la page « Assistant KEO » : **refaire un dépôt du site après la fusion de cette page**.
     - Un dépôt privé complémentaire a aussi été certifié ; sa référence est conservée hors du dépôt public.
+- [x] **Site : page « Assistant d'orientation »** (PR av974/Keo-udvi-ebp-site#1, fusionnée le 15/12/2026) en ligne sur https://av974.github.io/Keo-udvi-ebp-site/assistant.html (bandeau d'urgence 15/112/3114, parties A, B et C visibles ; constaté sur captures d'écran du propriétaire, non reproduit ici). README de av974/Keo-udvi-ebp : ligne d'antériorité ajoutée (PR #3, fusionnée).
+- [ ] **Redéposer le site sur Copyright01** (le dépôt CR-2026-49538 précède la page Assistant).
+- [ ] **Tester sur téléphone** : copie du bloc KEO, parcours « urgence », recherche d'une fiche ; l'IA locale (Qwen2.5-0.5B, WebLLM) n'a encore été testée par personne.
 
 - [ ] **Faire approuver et signer le dossier institutionnel consolidé (12/12/2026) et les pièces du pilote de décembre 2026** (AIPD, actes de désignation, mandat de la référente clinique, procédure d'incident, registres, fiche fournisseur). Conditions restantes (dossier, III.9) : présidence validée statutairement puis bloc du Président signé ; originaux des cinq verrous ; revue juridique signée ; ressources territoriales revalidées ; pilote interne supervisé. D'ici là, ne pas annoncer d'affiliation ni de validation clinique.
 
