@@ -1,0 +1,24 @@
+# Mises à jour de sécurité et de version des dépendances (lecture : README-MCP.md, deploiement_A2A/).
+# Rythme mensuel et peu de demandes ouvertes, pour ne pas noyer le dépôt.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: pip
+    directories:
+      - /deploiement_A2A
+      - /keo-agent
+      - /keo-workflow/apps/worker
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: docker
+    directories:
+      - /deploiement_A2A
+      - /keo-workflow/deploy/docker
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
