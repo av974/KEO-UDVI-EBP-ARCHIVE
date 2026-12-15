@@ -35,7 +35,7 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 
 - [ ] **Réinstaller V15.9.0 dans chaque IA** : remplacer l'ancien fichier maître et les anciennes instructions par ceux de l'archive V15.9.0 ; vérifier l'empreinte du fichier installé (`859b4e11…` brute).
 
-- [ ] **Dépôt Copyright01 (optionnel)** : le certificat CR-2026-42292 horodate l'archive de novembre (V15.7.x) et reste valable pour elle. Pour horodater V15.9.0, effectuer un nouveau dépôt.
+- [x] **Dépôt Copyright01 V15.9.0** : fait le 15/12/2026 à 05:34 UTC, certificat **CR-2026-99437** (code de vérification `904BF2834AFBDAE39F625832C2F64603`). Fichier déposé `Depot_Copyright_KEO_V15.9.0_2026-12-15.zip` (SHA-256 `6a79f39b96e4c8bcc69234297c9adcd9a830bb9c4d8670fad7f4d45209b5380e`, identique au pack préparé) ; il contient l'archive `iZqojhNDhmHpdXZN.zip` (`85f9ce81…`), l'instantané du dépôt au commit `a44c45e`, le kit 36 IA et une fiche de dépôt. Le certificat CR-2026-42292 reste valable pour V15.7.x. Toute version suivante (V15.9.1…) demandera un nouveau dépôt. Le certificat PDF contient des données personnelles du déposant : il est conservé hors du dépôt public.
 
 - [ ] **Faire approuver et signer le dossier institutionnel consolidé (12/12/2026) et les pièces du pilote de décembre 2026** (AIPD, actes de désignation, mandat de la référente clinique, procédure d'incident, registres, fiche fournisseur). Conditions restantes (dossier, III.9) : présidence validée statutairement puis bloc du Président signé ; originaux des cinq verrous ; revue juridique signée ; ressources territoriales revalidées ; pilote interne supervisé. D'ici là, ne pas annoncer d'affiliation ni de validation clinique.
 

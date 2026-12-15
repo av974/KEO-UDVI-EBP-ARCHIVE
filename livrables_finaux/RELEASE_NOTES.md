@@ -42,6 +42,9 @@ Intégrées comme améliorations éditoriales. Cette relecture n'a pas valeur de
 
 Contrôles structurels et techniques : ils ne valent ni validation clinique, ni certification, ni affiliation.
 
+### 📜 Dépôt d'antériorité (2026-12-15)
+V15.9.0 déposée chez Copyright01 : certificat **CR-2026-99437**, 15/12/2026 05:34 UTC, SHA-256 du fichier déposé `6a79f39b96e4c8bcc69234297c9adcd9a830bb9c4d8670fad7f4d45209b5380e`. Preuve d'antériorité horodatée : ce n'est ni un enregistrement auprès d'un office public, ni une validation, ni une affiliation.
+
 ---
 
 ## 🆕 V15.8.0-FINALE — 2026-12-14
