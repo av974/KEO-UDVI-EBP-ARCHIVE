@@ -5,7 +5,7 @@
 # L'image exige une clé d'accès (KEO_REQUIRE_AUTH=1) : sans KEO_API_KEYS, elle refuse de démarrer.
 # Clés et jetons passés à l'exécution (-e ou gestionnaire de secrets de l'hébergeur), jamais dans l'image.
 # HTTPS : à assurer par l'hébergeur ou un proxy inverse placé devant le conteneur.
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
