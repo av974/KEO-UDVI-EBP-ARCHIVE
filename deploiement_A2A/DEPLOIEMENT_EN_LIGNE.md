@@ -67,9 +67,9 @@ Voir `RESULTATS_IMAGE_DOCKER_2026-12-16.log`.
 
 | Contrôle | Résultat |
 |---|---|
-| Test de bout en bout `test_global_e2e.py` | 44/44 (`RESULTATS_E2E_2026-12-16_C3.log`) |
-| Équivalence avec C3 `test_crise_c3.py` | 16 jeux enregistrés, 862 tours : drapeaux 862/862, réponses de crise 740/740 et suivis 740/740 identiques ; jeu F noté comme C3. Avec Node 22 et Node 20.19.2 (`RESULTATS_CRISE_C3_2026-12-16.log`). |
-| Image Docker | Construite et essayée en local dans une variante : Node copié de l'hôte, car le miroir Debian est bloqué ici. Résultats : refus sans clé ; démarrage comme sur Render (port 10000, adresse publique tirée de `RENDER_EXTERNAL_URL`) ; `/health` ; 401 sans clé ; crise sur deux tours ; texte des requêtes absent du journal ; utilisateur 1000 ; limites Free. L'étape `apt-get install nodejs` n'est pas testée ici : elle le sera par la CI (job `e2e-a2a`) ou par Render. |
+| Test de bout en bout `test_global_e2e.py` | 44/44 (`RESULTATS_E2E_2026-12-16_C3.log`) ; 44/44 aussi dans la CI GitHub (Node 24.22.3) |
+| Équivalence avec C3 `test_crise_c3.py` | 16 jeux enregistrés, 862 tours : drapeaux 862/862, réponses de crise 740/740 et suivis 740/740 identiques ; jeu F noté comme C3. Avec Node 22 et Node 20.19.2 (`RESULTATS_CRISE_C3_2026-12-16.log`), et Node 24.22.3 dans la CI GitHub. |
+| Image Docker | Construite et essayée en local dans une variante : Node copié de l'hôte, car le miroir Debian est bloqué ici. Résultats : refus sans clé ; démarrage comme sur Render (port 10000, adresse publique tirée de `RENDER_EXTERNAL_URL`) ; `/health` ; 401 sans clé ; crise sur deux tours ; texte des requêtes absent du journal ; utilisateur 1000 ; limites Free. L'image réelle, avec `apt-get install nodejs` (Node 20.19.2 de Debian 13), a été construite et essayée par la CI GitHub le 2026-12-16 : module C3 conforme, refus sans clé, 401, réponse de crise (exécution 49827762993 sur cette branche, job `e2e-a2a` : <https://github.com/av974/KEO-UDVI-EBP-ARCHIVE/actions/runs/49827762993>). |
 | Déploiement Render | **Non fait** : il demande un compte Render, créé par l'utilisatrice ou l'utilisateur. |
 | Lien de déploiement avec une branche dont le nom contient « / » | **Non testé** |
 
