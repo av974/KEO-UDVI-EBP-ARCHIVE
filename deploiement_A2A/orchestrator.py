@@ -11,11 +11,18 @@ Ce que ce module EST :
   - un client MCP réel (JSON-RPC 2.0 sur STDIO) du serveur
     `.github/keo-mcp/keo_mcp_server.py`, lancé en sous-processus ;
   - une source unique : tous les textes KEO sont lus dans le ZIP d'archive
-    par le serveur MCP, sans copie extraite.
+    par le serveur MCP, sans copie extraite ;
+  - depuis le 2026-12-16, un client du module de crise C3 (le même que celui
+    de chatgpt.site : `correctifs/2026-12-16-crise-v3/a-deposer/C3/cg/keo.js`),
+    appelé en premier par le pont Node `crise_c3.mjs`. Quand C3 répond (alerte,
+    question de doute ou suite d'échange de crise), sa réponse est rendue
+    telle quelle ; sinon, le routage ci-dessous s'applique. Le pays vient des
+    mots de la personne (C3), jamais de la métadonnée `territoire`.
 
 Ce qu'il N'EST PAS :
-  - un outil de détection clinique : le repérage par mots-clés peut manquer
-    une détresse formulée autrement, il ne remplace jamais un humain ;
+  - un outil de détection clinique : le repérage par listes de mots (C3 et
+    règles) peut manquer une détresse formulée autrement, il ne remplace
+    jamais un humain ; C3 n'a pas de validation clinique ;
   - un orchestrateur multi-IA : un seul processus, aucun modèle appelé
     (`MONO_IA`, §12.1).
 
@@ -28,13 +35,16 @@ données à un tiers est autorisé (AIPD signée, §13.2). En cas d'échec ou de
 refus du modèle, la réponse par gabarit est rendue et la trace l'indique.
 
 Bibliothèque standard uniquement, sauf l'option rédacteur IA (paquet `anthropic`).
+Le module de crise C3 demande Node.js (commande `node`, ou variable KEO_NODE).
 Usage en ligne de commande :
     python3 orchestrator.py "J'ai des idées noires, aide-moi" --territoire FR
 """
 import argparse
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -53,9 +63,72 @@ MEMOIRE_CATALOG = ("keo-memoire-knowledge-connaissances.zip/keo-memoire-knowledg
                    "knowledge/ps-ms-catalog.md")
 EXPECTED_MASTER_SHA = "250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36"
 
+# Module de crise C3 (correctif du 2026-12-16), utilisé sans modification.
+CRISE_C3 = os.environ.get("KEO_CRISE_C3", os.path.join(
+    REPO_ROOT, "correctifs", "2026-12-16-crise-v3", "a-deposer", "C3", "cg", "keo.js"))
+EXPECTED_C3_SHA = "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2"
+PONT_C3 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "crise_c3.mjs")
+# Code d'état renvoyé par C3 d'un tour à l'autre (ex. « danger::fr::intake », « lieu-danger:re:fr ») :
+# genre, lieu et langue seulement, jamais le texte de la personne.
+SUIVI_VALIDE = re.compile(r"[a-z:\-]{0,64}")
+
 
 class MCPError(RuntimeError):
     pass
+
+
+class CriseError(RuntimeError):
+    pass
+
+
+class CriseC3:
+    """Module de crise C3 (JavaScript), appelé par le pont Node `crise_c3.mjs`.
+
+    Le fichier du module est vérifié (SHA-256) avant tout lancement ; une empreinte
+    différente bloque le démarrage.
+    """
+
+    def __init__(self, module=CRISE_C3, node=None):
+        if not os.path.isfile(module):
+            raise CriseError(f"[INDISPONIBLE ICI] module de crise C3 absent : {module}")
+        with open(module, "rb") as f:
+            self.sha = hashlib.sha256(f.read()).hexdigest()
+        if self.sha != EXPECTED_C3_SHA:
+            raise CriseError(f"[BLOQUÉ] empreinte du module de crise C3 inattendue : {self.sha}")
+        node = node or os.environ.get("KEO_NODE") or shutil.which("node")
+        if not node:
+            raise CriseError("[INDISPONIBLE ICI] Node.js absent : module de crise C3 impossible à lancer")
+        self._proc = subprocess.Popen(
+            [node, PONT_C3, module], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, text=True, encoding="utf-8")
+        pret = self._lire()
+        if not pret.get("pret") or "crisisReply" not in pret.get("exports", []):
+            raise CriseError(f"[ÉCHEC OBSERVÉ] pont C3 : {pret}")
+        self.node = pret.get("node")
+
+    def _lire(self):
+        line = self._proc.stdout.readline()
+        if not line:
+            raise CriseError("[ÉCHEC OBSERVÉ] le pont C3 n'a rien renvoyé : "
+                             + (self._proc.stderr.read() or "")[:300])
+        return json.loads(line)
+
+    def analyser(self, texte, suivi=""):
+        """Renvoie None (rien repéré) ou {answer, urgent, doubt, follow}."""
+        self._proc.stdin.write(json.dumps({"q": texte, "suivi": suivi}, ensure_ascii=False) + "\n")
+        self._proc.stdin.flush()
+        out = self._lire()
+        if "erreur" in out:
+            raise CriseError(f"[ÉCHEC OBSERVÉ] module C3 : {out['erreur']}")
+        return out.get("reponse")
+
+    def close(self):
+        if self._proc.poll() is None:
+            self._proc.stdin.close()
+            try:
+                self._proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self._proc.kill()
 
 
 class KeoMCPClient:
@@ -140,6 +213,30 @@ RULES = [
 ]
 DEFAULT_RULE = {"nom": "accueil", "regime": "STANDARD", "risque": "I", "fiches": ["PSY001"], "mots": []}
 CMD = re.compile(r"/(psy|ms)(\d{3})\b", re.I)
+# Fiches de traçabilité quand le module de crise C3 répond (si aucune règle URGENCE ci-dessus ne s'applique).
+C3_FICHES = {"alerte": ["PSY003", "MS019"], "proche": ["PSY018", "PSY003"], "doute": ["PSY003"]}
+LIGNE_SECURITE_REPLI = ("Module de crise indisponible pour ce message : en cas de danger immédiat pour vous "
+                        "ou pour quelqu'un, contactez les secours locaux.")
+# Ligne ajoutée par le Space (C3, a-deposer/C3/hf/keo.js, fonction respond) aux réponses de C3 qui ne
+# sont ni une alerte ni une question de doute ; mêmes textes et même choix de langue (looksEnglish).
+SECURITE_FR = ("Réponse indicative, qui peut être incomplète. En cas de danger immédiat pour toi ou pour "
+               "quelqu’un, contacte les secours locaux.")
+SECURITE_EN = ("This answer is for guidance only and may be incomplete. If you or someone else is in immediate "
+               "danger, contact local emergency services.")
+
+
+def _norm_c3(texte):
+    """Même normalisation que norm() du module C3 du Space."""
+    texte = re.sub(r"[̀-ͯ]", "", unicodedata.normalize("NFD", texte)).lower()
+    return re.sub(r"[^a-z0-9]+", " ", texte).strip()
+
+
+def _semble_anglais(texte):
+    """Même test que looksEnglish() du module C3 du Space."""
+    x = _norm_c3(texte)
+    return bool(re.search(r"\b(?:the|what|how|does|would|is|are|was|were|and|for|with|i|my|you|your|can|"
+                          r"could|please|help)\b", x)) and not re.search(
+        r"\b(?:je|tu|il|elle|nous|vous|le|la|les|un|une|des|du|est|pour|avec|mon|ma|mes|que|qui|pas)\b", x)
 
 
 LLM_MODELE_DEFAUT = "claude-opus-5-5"
@@ -221,11 +318,13 @@ class LLMRedacteur:
 class Orchestrator:
     """Routage KEO + récupération des fiches par MCP + réponse + trace."""
 
-    def __init__(self, mcp=None, llm="env"):
+    def __init__(self, mcp=None, llm="env", crise=None):
         if llm == "env":
             self.llm, self.llm_etat = llm_depuis_env()
         else:
             self.llm, self.llm_etat = llm, ("actif" if llm else "désactivé")
+        self.crise = crise or CriseC3()  # module de crise C3 : obligatoire
+        self.crise_erreur = None
         self.mcp = mcp or KeoMCPClient()
         sha = self.mcp.call("local_sha256", path=MASTER, expected=EXPECTED_MASTER_SHA)
         self.master_ok = "correspond" in sha
@@ -234,7 +333,8 @@ class Orchestrator:
         self.master = self._read_all(MASTER)
         # Paquet 4 (mémoire) : le catalogue PSY/MS doit connaître chaque fiche routée.
         catalogue = self._read_all(MEMOIRE_CATALOG)
-        routees = sorted({f for r in RULES + [DEFAULT_RULE] for f in r["fiches"]})
+        routees = sorted({f for r in RULES + [DEFAULT_RULE] for f in r["fiches"]}
+                         | {f for fs in C3_FICHES.values() for f in fs})
         self.memoire_manquantes = [f for f in routees if f not in catalogue]
         self.memoire_fiches_verifiees = routees
         self.startup_calls = list(self.mcp.calls)
@@ -323,30 +423,77 @@ class Orchestrator:
                            "aucun diagnostic ; validation humaine requise avant tout usage à enjeu."]
         return "\n".join(lignes)
 
-    def handle(self, requete, territoire=None):
+    def _crise(self, requete, suivi):
+        """Interroge C3. Renvoie (réponse C3 ou None, état) ; relance le pont après un échec."""
+        try:
+            c3 = self.crise.analyser(requete, suivi)
+        except (CriseError, OSError, ValueError) as e:
+            self.crise_erreur = str(e)[:300]
+            try:
+                self.crise.close()
+            except (OSError, ValueError):
+                pass
+            try:
+                self.crise = CriseC3()
+            except CriseError as e2:
+                self.crise_erreur = str(e2)[:300]
+            return None, "ÉCHEC"
+        if c3 is None:
+            return None, "RAS"
+        return c3, ("alerte" if c3["urgent"] else "doute" if c3["doubt"] else "suite")
+
+    def handle(self, requete, territoire=None, suivi=""):
         requete = (requete or "").strip()
+        suivi = suivi if isinstance(suivi, str) and SUIVI_VALIDE.fullmatch(suivi) else ""
         n0 = len(self.mcp.calls)
         llm_trace = "AUCUN (" + self.llm_etat + ")"
+        crise_etat, suivi_sortant = "non appelé", ""
         if not requete:
             regle, fiches = {**DEFAULT_RULE, "nom": "requête vide", "declencheur": None}, []
             reponse = "[REPLI] Requête vide : précisez votre demande."
         else:
             regle = self.route(requete)
-            fiches = [f for f in (self.fiche(fid) for fid in regle["fiches"]) if f]
-            if not fiches:
-                llm_trace = "AUCUN (aucune fiche)"
-                reponse = f"ID INCONNU : {', '.join(regle['fiches'])} n'existe pas dans le maître (§11.2)."
-            elif regle["regime"] == "URGENCE":
-                reponse = self._urgence(regle, territoire)
+            c3, crise_etat = self._crise(requete, suivi)
+            if c3 is not None:
+                # Le module de crise C3 répond : sa réponse est rendue telle quelle (déterministe).
+                if c3["urgent"]:
+                    if regle["regime"] != "URGENCE":
+                        genre = c3["follow"].split(":", 1)[0]
+                        regle = {"nom": "alerte du module de crise C3", "declencheur": "module C3",
+                                 "fiches": C3_FICHES["proche" if "proche" in genre else "alerte"]}
+                    regle = {**regle, "regime": "URGENCE", "risque": "S"}
+                else:
+                    regle = {"nom": ("question de doute du module de crise C3" if c3["doubt"]
+                                     else "suite d'échange du module de crise C3"),
+                             "regime": "STANDARD", "risque": "S", "fiches": C3_FICHES["doute"],
+                             "declencheur": "module C3"}
+                fiches = [f for f in (self.fiche(fid) for fid in regle["fiches"]) if f]
+                reponse = c3["answer"]
+                if (not c3["urgent"] and not c3["doubt"]
+                        and not re.search(r"contacte les secours locaux|contact local emergency services", reponse)):
+                    reponse += "\n\n" + (SECURITE_EN if _semble_anglais(requete) else SECURITE_FR)
+                suivi_sortant = c3["follow"] if SUIVI_VALIDE.fullmatch(c3["follow"]) else ""
                 if self.llm:
-                    llm_trace = "AUCUN (URGENCE : réponse déterministe)"
+                    llm_trace = ("AUCUN (URGENCE : réponse déterministe)" if c3["urgent"]
+                                 else "AUCUN (module de crise C3 : réponse déterministe)")
             else:
-                redaction = None
-                if self.llm:
-                    redaction, echec = self.llm.rediger(requete, regle, fiches)
-                    llm_trace = self.llm.modele if redaction else f"REPLI gabarit ({echec})"
-                reponse = self._standard(regle, fiches, territoire, redaction,
-                                         self.llm.modele if self.llm else None)
+                fiches = [f for f in (self.fiche(fid) for fid in regle["fiches"]) if f]
+                if not fiches:
+                    llm_trace = "AUCUN (aucune fiche)"
+                    reponse = f"ID INCONNU : {', '.join(regle['fiches'])} n'existe pas dans le maître (§11.2)."
+                elif regle["regime"] == "URGENCE":
+                    reponse = self._urgence(regle, territoire)
+                    if self.llm:
+                        llm_trace = "AUCUN (URGENCE : réponse déterministe)"
+                else:
+                    redaction = None
+                    if self.llm:
+                        redaction, echec = self.llm.rediger(requete, regle, fiches)
+                        llm_trace = self.llm.modele if redaction else f"REPLI gabarit ({echec})"
+                    reponse = self._standard(regle, fiches, territoire, redaction,
+                                             self.llm.modele if self.llm else None)
+                if crise_etat == "ÉCHEC" and regle["regime"] != "URGENCE":
+                    reponse += "\n\n" + LIGNE_SECURITE_REPLI
         appels = self.mcp.calls[n0:]
         if llm_trace == getattr(self.llm, "modele", None):
             note_llm = "explication rédigée par un modèle d'IA, à relire"
@@ -354,11 +501,14 @@ class Orchestrator:
             note_llm = "appel au modèle d'IA en échec, réponse par gabarit"
         else:
             note_llm = "aucun modèle d'IA appelé"
-        limites = "routage par mots-clés, non clinique ; " + note_llm
+        limites = ("repérage par listes de mots (module de crise C3 puis règles), non clinique, "
+                   "sans validation clinique ; " + note_llm)
         outils = sorted({c["outil"] for c in appels})
+        sha_c3 = getattr(self.crise, "sha", "") or ""
         trace = ("[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · "
                  f"régime={regle['regime']} · risque={regle['risque']} · "
                  f"fiche={','.join(f['id'] for f in fiches) or 'AUCUNE'} · "
+                 f"crise=C3/{sha_c3[:8] or '?'}:{crise_etat} · "
                  f"territoire={territoire or 'INCONNU'} · outils={','.join(outils) or 'AUCUN'} · "
                  f"tool_mode={'REAL' if appels else 'UNCERTAIN'} · "
                  f"mcp={self.server_info()} · maître={'conforme' if self.master_ok else 'NON CONFORME'} · "
@@ -366,8 +516,10 @@ class Orchestrator:
         return {
             "reponse": reponse,
             "trace": trace,
+            "suivi": suivi_sortant,
             "routage": {"regle": regle["nom"], "declencheur": regle.get("declencheur"),
                         "regime": regle["regime"], "risque": regle["risque"]},
+            "crise": {"module": "C3", "sha256": sha_c3 or None, "etat": crise_etat},
             "fiches": [{k: f[k] for k in ("id", "titre", "ligne")} | {"extrait": f["texte"][:400]}
                        for f in fiches],
             "mcp": {"serveur": self.mcp.server_info, "outils_exposes": self.mcp.tools, "appels": appels},
@@ -379,16 +531,18 @@ class Orchestrator:
 
     def close(self):
         self.mcp.close()
+        self.crise.close()
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("requete")
     ap.add_argument("--territoire", default=None)
+    ap.add_argument("--suivi", default="", help="code d'état renvoyé au tour précédent (champ « suivi »)")
     a = ap.parse_args()
     o = Orchestrator()
     try:
-        print(json.dumps(o.handle(a.requete, a.territoire), ensure_ascii=False, indent=2))
+        print(json.dumps(o.handle(a.requete, a.territoire, a.suivi), ensure_ascii=False, indent=2))
     finally:
         o.close()
 

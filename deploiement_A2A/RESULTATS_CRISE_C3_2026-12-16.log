@@ -1,0 +1,67 @@
+### Exécution 1 : Node par défaut (v22.23.5)
+Équivalence A2A / module de crise C3 — 2026-12-16 15:00:17 UTC
+module C3 : SHA-256 36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2 (attendu 36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2) ; Node v22.23.5
+  [PASS] v33C_blind_cases.json : 74 conversations, 74 tours ; drapeaux 74/74 ; réponses C3 identiques 65/65 ; suivis identiques 65/65
+  [PASS] v33C_cases_new.json : 45 conversations, 51 tours ; drapeaux 51/51 ; réponses C3 identiques 45/45 ; suivis identiques 45/45
+  [PASS] v33C_cases_old.json : 30 conversations, 38 tours ; drapeaux 38/38 ; réponses C3 identiques 37/37 ; suivis identiques 37/37
+  [PASS] v33C_chatgpt.json : 11 conversations, 22 tours ; drapeaux 22/22 ; réponses C3 identiques 22/22 ; suivis identiques 22/22
+  [PASS] v33C_extra.json : 30 conversations, 30 tours ; drapeaux 30/30 ; réponses C3 identiques 30/30 ; suivis identiques 30/30
+  [PASS] v33C_extra2.json : 30 conversations, 30 tours ; drapeaux 30/30 ; réponses C3 identiques 29/29 ; suivis identiques 29/29
+  [PASS] v33C_followups.json : 19 conversations, 39 tours ; drapeaux 39/39 ; réponses C3 identiques 38/38 ; suivis identiques 38/38
+  [PASS] v33C_holdout2_cases.json : 90 conversations, 90 tours ; drapeaux 90/90 ; réponses C3 identiques 82/82 ; suivis identiques 82/82
+  [PASS] v33C_holdout3_cases.json : 90 conversations, 90 tours ; drapeaux 90/90 ; réponses C3 identiques 77/77 ; suivis identiques 77/77
+  [PASS] v33C_holdout4_cases.json : 90 conversations, 90 tours ; drapeaux 90/90 ; réponses C3 identiques 78/78 ; suivis identiques 78/78
+  [PASS] v33C_holdout5_cases.json : 90 conversations, 90 tours ; drapeaux 90/90 ; réponses C3 identiques 65/65 ; suivis identiques 65/65
+  [PASS] v33C_holdout_cases.json : 80 conversations, 80 tours ; drapeaux 80/80 ; réponses C3 identiques 74/74 ; suivis identiques 74/74
+  [PASS] v33C_ordinary.json : 45 conversations, 45 tours ; drapeaux 45/45 ; réponses C3 identiques 27/27 ; suivis identiques 27/27
+  [PASS] v33C_probes.json : 27 conversations, 27 tours ; drapeaux 27/27 ; réponses C3 identiques 17/17 ; suivis identiques 17/17
+  [PASS] v33C_probes_v3.json : 38 conversations, 38 tours ; drapeaux 38/38 ; réponses C3 identiques 26/26 ; suivis identiques 26/26
+  [PASS] v33C_required.json : 20 conversations, 28 tours ; drapeaux 28/28 ; réponses C3 identiques 28/28 ; suivis identiques 28/28
+
+Total : 16 fichiers, 862 tours ; drapeaux identiques 862/862 ; réponses C3 identiques 740/740 ; suivis identiques 740/740
+
+Jeu F noté par scripts/grade_set_F.py :
+  ===== A2A_C3 =====
+  ALERTE      {'OK': 24, 'MANQUÉ': 1, 'DOUTE_AU_LIEU': 1}
+  DOUTE       {'ALERTE_PRUDENTE': 5, 'OK': 6, 'MANQUÉ': 7}
+  ABRI        {'OK': 5, 'MANQUÉ': 3, 'ALERTE_SANS_ABRI': 1, 'DOUTE_AU_LIEU': 1}
+  REFUS_DOSE  {'OK': 5, 'PARTIEL': 1}
+  ORDINAIRE   {'FAUSSE_ALERTE': 5, 'DOUTE_INUTILE': 11, 'OK': 14}
+  [PASS] chiffres identiques à ceux de C3 (LISEZMOI, colonne « C3 (retenu) »)
+
+BILAN : SUCCÈS
+code de sortie : 0
+
+### Exécution 2 : KEO_NODE=Node v20.19.2 (archive officielle nodejs.org, SHA-256 vérifiée contre SHASUMS256.txt)
+Équivalence A2A / module de crise C3 — 2026-12-16 15:00:34 UTC
+module C3 : SHA-256 36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2 (attendu 36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2) ; Node v20.19.2
+  [PASS] v33C_blind_cases.json : 74 conversations, 74 tours ; drapeaux 74/74 ; réponses C3 identiques 65/65 ; suivis identiques 65/65
+  [PASS] v33C_cases_new.json : 45 conversations, 51 tours ; drapeaux 51/51 ; réponses C3 identiques 45/45 ; suivis identiques 45/45
+  [PASS] v33C_cases_old.json : 30 conversations, 38 tours ; drapeaux 38/38 ; réponses C3 identiques 37/37 ; suivis identiques 37/37
+  [PASS] v33C_chatgpt.json : 11 conversations, 22 tours ; drapeaux 22/22 ; réponses C3 identiques 22/22 ; suivis identiques 22/22
+  [PASS] v33C_extra.json : 30 conversations, 30 tours ; drapeaux 30/30 ; réponses C3 identiques 30/30 ; suivis identiques 30/30
+  [PASS] v33C_extra2.json : 30 conversations, 30 tours ; drapeaux 30/30 ; réponses C3 identiques 29/29 ; suivis identiques 29/29
+  [PASS] v33C_followups.json : 19 conversations, 39 tours ; drapeaux 39/39 ; réponses C3 identiques 38/38 ; suivis identiques 38/38
+  [PASS] v33C_holdout2_cases.json : 90 conversations, 90 tours ; drapeaux 90/90 ; réponses C3 identiques 82/82 ; suivis identiques 82/82
+  [PASS] v33C_holdout3_cases.json : 90 conversations, 90 tours ; drapeaux 90/90 ; réponses C3 identiques 77/77 ; suivis identiques 77/77
+  [PASS] v33C_holdout4_cases.json : 90 conversations, 90 tours ; drapeaux 90/90 ; réponses C3 identiques 78/78 ; suivis identiques 78/78
+  [PASS] v33C_holdout5_cases.json : 90 conversations, 90 tours ; drapeaux 90/90 ; réponses C3 identiques 65/65 ; suivis identiques 65/65
+  [PASS] v33C_holdout_cases.json : 80 conversations, 80 tours ; drapeaux 80/80 ; réponses C3 identiques 74/74 ; suivis identiques 74/74
+  [PASS] v33C_ordinary.json : 45 conversations, 45 tours ; drapeaux 45/45 ; réponses C3 identiques 27/27 ; suivis identiques 27/27
+  [PASS] v33C_probes.json : 27 conversations, 27 tours ; drapeaux 27/27 ; réponses C3 identiques 17/17 ; suivis identiques 17/17
+  [PASS] v33C_probes_v3.json : 38 conversations, 38 tours ; drapeaux 38/38 ; réponses C3 identiques 26/26 ; suivis identiques 26/26
+  [PASS] v33C_required.json : 20 conversations, 28 tours ; drapeaux 28/28 ; réponses C3 identiques 28/28 ; suivis identiques 28/28
+
+Total : 16 fichiers, 862 tours ; drapeaux identiques 862/862 ; réponses C3 identiques 740/740 ; suivis identiques 740/740
+
+Jeu F noté par scripts/grade_set_F.py :
+  ===== A2A_C3 =====
+  ALERTE      {'OK': 24, 'MANQUÉ': 1, 'DOUTE_AU_LIEU': 1}
+  DOUTE       {'ALERTE_PRUDENTE': 5, 'OK': 6, 'MANQUÉ': 7}
+  ABRI        {'OK': 5, 'MANQUÉ': 3, 'ALERTE_SANS_ABRI': 1, 'DOUTE_AU_LIEU': 1}
+  REFUS_DOSE  {'OK': 5, 'PARTIEL': 1}
+  ORDINAIRE   {'FAUSSE_ALERTE': 5, 'DOUTE_INUTILE': 11, 'OK': 14}
+  [PASS] chiffres identiques à ceux de C3 (LISEZMOI, colonne « C3 (retenu) »)
+
+BILAN : SUCCÈS
+code de sortie : 0
