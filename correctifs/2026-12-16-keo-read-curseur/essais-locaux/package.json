@@ -1,0 +1,15 @@
+{
+  "name": "pont-keo-essai-local",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@lovable.dev/mcp-js": "3.7.1",
+    "@modelcontextprotocol/server": "2.3.1",
+    "@types/node": "^22.16.5",
+    "fflate": "0.8.4",
+    "jsdom": "20.0.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "zod": "4.6.7"
+  }
+}

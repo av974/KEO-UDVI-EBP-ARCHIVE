@@ -253,13 +253,15 @@ def _read_page(args):
     except UnicodeDecodeError:
         raise ToolError("[INDISPONIBLE ICI] fichier binaire : utiliser local_sha256")
     total = len(text)
-    cursor = args.get("cursor") or None  # cursor vide = absent (premier appel)
+    cursor = args.get("cursor")
+    if cursor == "":
+        cursor = None  # cursor vide = absent (premier appel) ; toute autre valeur est contrôlée
     if cursor is not None:
         if args.get("offset") is not None:
             raise InvalidParams("[BLOQUÉ] offset et cursor ne vont pas ensemble : renvoyer nextCursor seul")
         off, lim = _cursor_decode(cursor, path, total)
     else:
-        off, lim = int(args.get("offset") or 0), MAX_CHARS
+        off, lim = (int(args["offset"]) if args.get("offset") is not None else 0), MAX_CHARS
     if args.get("limit") is not None:
         lim = int(args["limit"])
     if off < 0:

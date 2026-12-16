@@ -1,0 +1,37 @@
+# Serveur MCP local keo-local (.github/keo-mcp/keo_mcp_server.py) — 2026-12-16 16:51:22 UTC
+
+## 1. Tests unitaires : python3 -B .github/keo-mcp/test_keo_mcp_server.py
+test_cursor_vide_vaut_premier_appel (__main__.KeoReadCursorTest.test_cursor_vide_vaut_premier_appel) ... ok
+test_erreur_32602_par_le_protocole_stdio (__main__.KeoReadCursorTest.test_erreur_32602_par_le_protocole_stdio) ... ok
+test_lecture_par_offset_toujours_valide (__main__.KeoReadCursorTest.test_lecture_par_offset_toujours_valide) ... ok
+test_parametres_invalides_donnent_32602 (__main__.KeoReadCursorTest.test_parametres_invalides_donnent_32602) ... ok
+test_sans_cursor_premier_segment_et_suffixe_inchanges (__main__.KeoReadCursorTest.test_sans_cursor_premier_segment_et_suffixe_inchanges) ... ok
+test_schema_declare_cursor_et_nextCursor (__main__.KeoReadCursorTest.test_schema_declare_cursor_et_nextCursor) ... ok
+test_suivre_nextCursor_reconstitue_le_maitre_octet_pour_octet (__main__.KeoReadCursorTest.test_suivre_nextCursor_reconstitue_le_maitre_octet_pour_octet) ... ok
+test_all_fiches_are_complete_and_sourced (__main__.TargetedToolsTest.test_all_fiches_are_complete_and_sourced) ... ok
+test_crisis_protocol_is_verbatim_and_has_no_emergency_number (__main__.TargetedToolsTest.test_crisis_protocol_is_verbatim_and_has_no_emergency_number) ... ok
+test_invalid_fiche_numbers_are_errors (__main__.TargetedToolsTest.test_invalid_fiche_numbers_are_errors) ... ok
+test_master_dimensions_check_each_threshold (__main__.TargetedToolsTest.test_master_dimensions_check_each_threshold) ... ok
+test_missing_and_duplicate_sections_are_errors (__main__.TargetedToolsTest.test_missing_and_duplicate_sections_are_errors) ... ok
+test_status_rejects_mismatched_hash (__main__.TargetedToolsTest.test_status_rejects_mismatched_hash) ... ok
+test_stdio_protocol_and_error_result (__main__.TargetedToolsTest.test_stdio_protocol_and_error_result) ... ok
+test_vscode_configuration_starts_server (__main__.TargetedToolsTest.test_vscode_configuration_starts_server) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.462s
+
+OK
+
+## 2. Vérificateur du dépôt : python3 -B .github/keo-ci/verifier_keo.py (dernière ligne)
+Bilan : 22/22 contrôles réussis.
+
+## 3. Comparaison avant/après des 7 autres outils
+avant : 5e8efd3053a00fd66fcabd42ba926cb5c4b6151669f8d79a9020d62c86b91b2b  (keo_mcp_server.py au commit e37f56e)
+après : 95bd90c89f853d074e90d9b1d2afa1f8c748a40a0ef9c9fc24f6b63feab15773  (keo_mcp_server.py du correctif)
+99 appels des 7 autres outils comparés : 0 différence(s)
+schémas des 7 autres outils identiques : True
+keo_read par offset : tranche et suffixe identiques à 6/6 positions (0, 60000, 120000, 180000, 180648, 200000) ; seule la première ligne change
+
+## 4. Test de bout en bout A2A (deploiement_A2A/test_global_e2e.py) avec ce serveur MCP
+journal complet : RESULTATS_E2E_A2A_2026-12-16.log
+BILAN : 44/44 contrôles réussis — SUCCÈS

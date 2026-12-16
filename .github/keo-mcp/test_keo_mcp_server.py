@@ -207,6 +207,8 @@ class KeoReadCursorTest(unittest.TestCase):
             "offset et cursor": {"cursor": server._cursor_encode(server.MASTER_PATH, 10, 100), "offset": 5},
             "offset négatif": {"offset": -1},
             "limit nulle": {"limit": 0},
+            "cursor nombre": {"cursor": 0},
+            "cursor liste": {"cursor": []},
         }
         for nom, args in cas.items():
             with self.subTest(cas=nom):

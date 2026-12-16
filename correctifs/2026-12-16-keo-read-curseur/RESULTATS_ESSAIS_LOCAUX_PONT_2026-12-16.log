@@ -1,0 +1,141 @@
+# Pont KEO Knowledge Bridge — essais locaux du correctif keo_read (curseur) — 2026-12-16 16:52:49 UTC
+Base : fichiers du projet Lovable au commit 4a3f88f2fbe8c5a93a41d61c557e528832d9c18c, lus avec le connecteur Lovable (lecture seule).
+Archive embarquée pour l'essai : iZqojhNDhmHpdXZN.zip du dépôt, SHA-256 85f9ce812388e1007f6c6178e2c864e4fe2646d4a786fba64eda0aa9920e5e4b
+Node v22.23.5 ; versions installées (mêmes que bun.lock du pont) :
+  vitest 4.1.12
+  zod 4.6.7
+  fflate 0.8.4
+  jsdom 20.0.3
+  typescript 5.9.3
+  @lovable.dev/mcp-js 3.7.1
+  @modelcontextprotocol/server 2.3.1
+
+## Fichiers essayés = fichiers corrigés du dossier pont-lovable (empreintes)
+src/lib/keo/core.ts: OK
+src/lib/keo/guard.server.ts: OK
+src/lib/mcp/tools/keo_read.ts: OK
+src/server.ts: OK
+src/test/keo-read-curseur.test.ts: OK
+
+## 1. Nouveau test du pont (src/test/keo-read-curseur.test.ts), environnement jsdom (celui du projet)
+
+ RUN  v4.1.12 <essai-local>
+
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : pagination par curseur > sans cursor : première tranche, en-tête avec nextCursor, suffixe « [suite : offset=N] » gardé 65ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : pagination par curseur > suivre nextCursor jusqu'à null reconstitue le maître octet pour octet (SHA-256) 103ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : pagination par curseur > dernière tranche : nextCursor=null, sans suffixe 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : pagination par curseur > curseur du serveur Python accepté ; lecture par offset toujours valide 14ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : pagination par curseur > lecture à l'ancienne par le suffixe (comme l'orchestrateur) : maître identique 17ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : pagination par curseur > cursor vide = premier appel 12ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > format → InvalidParams [BLOQUÉ], isError par runTool 4ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > base64 illisible → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > contenu inconnu → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > autre fichier → InvalidParams [BLOQUÉ], isError par runTool 4ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > hors limites → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > taille nulle dans le curseur → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > offset et cursor → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > offset négatif → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > limit nulle → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > cursor nombre → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > cursor liste → InvalidParams [BLOQUÉ], isError par runTool 3ms
+ ✓ src/test/keo-read-curseur.test.ts > keo_read : paramètres invalides > appel valide ou autre refus : verifierLecture renvoie null 3ms
+ ✓ src/test/keo-read-curseur.test.ts > /mcp : refusParametresMcp (devant la bibliothèque) > keo_read avec un curseur invalide → JSON-RPC -32602, même id, en-têtes de sécurité 6ms
+ ✓ src/test/keo-read-curseur.test.ts > /mcp : refusParametresMcp (devant la bibliothèque) > le corps reste lisible pour la bibliothèque après le contrôle 2ms
+ ✓ src/test/keo-read-curseur.test.ts > /mcp : refusParametresMcp (devant la bibliothèque) > autres cas : null (la bibliothèque répond comme avant) 6ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  16:52:50
+   Duration  807ms (transform 164ms, setup 0ms, import 223ms, tests 266ms, environment 214ms)
+
+
+## 2. Même test, environnement node
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  16:52:51
+   Duration  620ms (transform 170ms, setup 0ms, import 235ms, tests 293ms, environment 0ms)
+
+
+## 3. Comparaisons : 7 autres outils avant/après ; keo_read pont patché = serveur Python (cas de generer-cas-python.py)
+
+ RUN  v4.1.12 <essai-local>
+
+ ✓ src/test-local/comparaison.test.ts > 7 autres outils : sorties identiques avant/après > 99 appels 241ms
+ ✓ src/test-local/comparaison.test.ts > 7 autres outils : sorties identiques avant/après > keo_read par offset : même tranche et même suffixe qu'avant (seule la 1re ligne change) 53ms
+stdout | src/test-local/comparaison.test.ts > keo_read : pont patché = serveur Python > 78 cas, sorties et messages identiques
+refus de l'outil (hors curseur) : Python « [INDISPONIBLE ICI] chemin absent du ZIP : absent.md » ; pont « [INDISPONIBLE ICI] chemin absent du ZIP : absent.md »
+
+stdout | src/test-local/comparaison.test.ts > keo_read : pont patché = serveur Python > 78 cas, sorties et messages identiques
+refus de l'outil (hors curseur) : Python « [INDISPONIBLE ICI] chemin absent du ZIP : absent.md » ; pont « [INDISPONIBLE ICI] chemin absent du ZIP : absent.md »
+76 sorties comparées à l'identique
+
+ ✓ src/test-local/comparaison.test.ts > keo_read : pont patché = serveur Python > 78 cas, sorties et messages identiques 218ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:52:52
+   Duration  1.24s (transform 302ms, setup 0ms, import 400ms, tests 514ms, environment 227ms)
+
+
+## 4. Appels JSON-RPC à travers la bibliothèque du pont (@lovable.dev/mcp-js + SDK 2.3.1), en-tête mcp-protocol-version: 2025-06-18
+
+ RUN  v4.1.12 <essai-local>
+
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-06-18) > tools/list : cursor déclaré (avec son motif) ; keo_list et keo_search inchangés 47ms
+
+stderr | src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-06-18) > suivre nextCursor par JSON-RPC jusqu'à null : maître reconstitué (SHA-256)
+  envVar: 'LOVABLE_API_KEY',
+  endpoint: 'https://api.lovable.dev/internal/v1/app-mcp-usage'
+
+
+
+
+bibliothèque seule, format : Input validation error: Invalid arguments for tool keo_read: cursor: Invalid string: must match pattern /^(k1[A-Za-z0-9_-]{4,80})?$/
+
+
+
+
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-06-18) > suivre nextCursor par JSON-RPC jusqu'à null : maître reconstitué (SHA-256) 109ms
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-06-18) > sans le contrôle préalable, la bibliothèque renvoie isError (pas -32602) : constat sur le SDK 2.3.1 10ms
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-06-18) > avec le contrôle de src/server.ts : erreur JSON-RPC -32602 9ms
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-06-18) > keo_list et keo_search répondent comme avant à travers le serveur 16ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:52:54
+   Duration  675ms (transform 202ms, setup 0ms, import 381ms, tests 191ms, environment 0ms)
+
+
+## 4. Appels JSON-RPC à travers la bibliothèque du pont (@lovable.dev/mcp-js + SDK 2.3.1), en-tête mcp-protocol-version: 2025-11-25
+
+ RUN  v4.1.12 <essai-local>
+
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-11-25) > tools/list : cursor déclaré (avec son motif) ; keo_list et keo_search inchangés 48ms
+
+stderr | src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-11-25) > suivre nextCursor par JSON-RPC jusqu'à null : maître reconstitué (SHA-256)
+  envVar: 'LOVABLE_API_KEY',
+  endpoint: 'https://api.lovable.dev/internal/v1/app-mcp-usage'
+
+
+
+
+bibliothèque seule, format : Input validation error: Invalid arguments for tool keo_read: cursor: Invalid string: must match pattern /^(k1[A-Za-z0-9_-]{4,80})?$/
+
+
+
+
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-11-25) > suivre nextCursor par JSON-RPC jusqu'à null : maître reconstitué (SHA-256) 102ms
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-11-25) > sans le contrôle préalable, la bibliothèque renvoie isError (pas -32602) : constat sur le SDK 2.3.1 8ms
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-11-25) > avec le contrôle de src/server.ts : erreur JSON-RPC -32602 7ms
+ ✓ src/test-local/integration-mcp.test.ts > à travers la bibliothèque MCP du pont (protocole 2025-11-25) > keo_list et keo_search répondent comme avant à travers le serveur 13ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:52:55
+   Duration  620ms (transform 176ms, setup 0ms, import 343ms, tests 179ms, environment 0ms)
+
+
+## 5. Vérification de types (tsc, options strictes du tsconfig du pont + types node)
+tsc fichiers corrigés : 0 erreur
+tsc fichiers d'origine : 0 erreur
