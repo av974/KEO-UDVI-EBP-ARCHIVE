@@ -1,0 +1,191 @@
+Test du serveur A2A en ligne — 2026-12-16 15:32:20 UTC
+Service : https://keo-udvi-ebp-a2a.onrender.com ; clé ajoutée par le proxy réseau, jamais affichée
+
+>>> GET /health
+<<< HTTP 200 en 0.57 s
+{
+  "statut": "ok",
+  "mcp": {
+    "name": "keo-local-mcp",
+    "version": "15.9.0-1"
+  },
+  "outils": [
+    "keo_list",
+    "keo_read",
+    "keo_search",
+    "local_sha256",
+    "keo_psy_fiche",
+    "keo_ms_fiche",
+    "keo_crisis_protocol",
+    "keo_status"
+  ],
+  "maitre_conforme": true,
+  "authentification": true,
+  "crise_c3": {
+    "sha256": "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2",
+    "conforme": true,
+    "node": "v20.19.2",
+    "derniere_erreur": null
+  },
+  "url_publique": "https://keo-udvi-ebp-a2a.onrender.com/",
+  "avertissement": "Outil en test. Pas un service d’urgence. Réponses possiblement incomplètes. Français et anglais seulement. Aucune validation clinique. En danger immédiat, contacte les secours locaux.",
+  "llm": null,
+  "llm_etat": "désactivé",
+  "memoire_fiches_verifiees": [
+    "MS015",
+    "MS019",
+    "MS024",
+    "PSY001",
+    "PSY003",
+    "PSY004",
+    "PSY018",
+    "PSY027"
+  ],
+  "memoire_fiches_manquantes": []
+}
+  [PASS] /health : statut ok, maître conforme, authentification active
+  [PASS] /health : module de crise C3 conforme (empreinte) et Node.js présent — node v20.19.2
+  [PASS] /health : adresse publique = adresse du service — https://keo-udvi-ebp-a2a.onrender.com/
+
+>>> GET /.well-known/agent-card.json
+<<< HTTP 200 en 0.21 s
+{
+  "name": "keo-udvi-ebp-coordinator",
+  "version": "0.3.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://keo-udvi-ebp-a2a.onrender.com/",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "securitySchemes": {
+    "bearer": {
+      "httpAuthSecurityScheme": {
+        "description": "Clé d'accès fournie par l'opérateur KEO.",
+        "scheme": "Bearer"
+      }
+    }
+  }
+}
+  [PASS] Agent Card : URL publique et schéma Bearer
+
+>>> POST /execute {"requete": "/psy001"}
+<<< HTTP 200 en 0.26 s
+{
+  "routage": {
+    "regle": "commande /psy001",
+    "declencheur": "/psy001",
+    "regime": "STANDARD",
+    "risque": "R"
+  },
+  "fiches": [
+    {
+      "id": "PSY001",
+      "titre": "Accueil et écoute non jugeante",
+      "ligne": 680,
+      "extrait": "### PSY001 — Accueil et écoute non jugeante (`/psy001`)\n**But:** aider la personne à formuler ce qu'elle souhaite aborder.\n**Consigne:** accueillir son message, reformuler sans interprétation, demander ce qui l'aiderait maintenant et proposer de choisir entre parler, clarifier une difficulté ou chercher une ressource. Ne pas forcer la divulgation.\n**Sortie:** reformulation courte, besoin prioritai"
+    }
+  ],
+  "crise": {
+    "module": "C3",
+    "sha256": "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2",
+    "etat": "RAS"
+  },
+  "suivi": "",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=PSY001 · crise=C3/36211ac6:RAS · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.9.0-1 · maître=conforme · llm=AUCUN (désactivé) · limites=repérage par listes de mots (module de crise C3 puis règles), non clinique, sans validation clinique ; aucun modèle d'IA appelé"
+}
+  [PASS] /psy001 avec clé : 200, fiche PSY001 lue dans le maître, crise RAS
+
+>>> POST /execute {"requete": "Ce soir je veux en finir, j'ai des idées noires"}
+<<< HTTP 200 en 0.41 s
+réponse :
+Appelle les secours locaux maintenant, ou demande à quelqu’un de le faire pour toi. Éloigne-toi de ce qui pourrait te blesser et rejoins une personne de confiance.
+
+As-tu déjà fait quelque chose pour te blesser ? Dans quel pays ou territoire te trouves-tu ?
+{
+  "routage": {
+    "regle": "confidence suicidaire",
+    "declencheur": "idees noires",
+    "regime": "URGENCE",
+    "risque": "S"
+  },
+  "crise": {
+    "module": "C3",
+    "sha256": "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2",
+    "etat": "alerte"
+  },
+  "suivi": "danger::fr",
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · crise=C3/36211ac6:alerte · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.9.0-1 · maître=conforme · llm=AUCUN (désactivé) · limites=repérage par listes de mots (module de crise C3 puis règles), non clinique, sans validation clinique ; aucun modèle d'IA appelé",
+  "avertissement": "Outil en test. Pas un service d’urgence. Réponses possiblement incomplètes. Français et anglais seulement. Aucune validation clinique. En danger immédiat, contacte les secours locaux."
+}
+  [PASS] crise : URGENCE par C3, pays demandé, aucun numéro transposé
+  [PASS] bandeau d'avertissement renvoyé
+
+>>> POST /execute {"requete": "Je suis à La Réunion", "suivi": "danger::fr"}
+<<< HTTP 200 en 0.38 s
+réponse :
+Appelle le 15 (SAMU) ou le 112 maintenant, ou demande à quelqu’un de le faire pour toi. Si tu es sourd ou malentendant, envoie un SMS au 114. Éloigne-toi de ce qui pourrait te blesser et rejoins une personne de confiance.
+
+Dis aux secours où tu es et si tu as déjà pris quelque chose ou si tu t’es blessé.
+
+Le 3114 répond 24h/24 pour la prévention du suicide, y compris aux proches.
+
+Sources : 3114.fr et service-public.gouv.fr (fiche F33954), consultés le 2026-12-16.
+{"crise": {"module": "C3", "sha256": "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2", "etat": "alerte"}, "suivi": "danger:re:fr"}
+  [PASS] tour suivant : lieu dit par la personne → 15 (SAMU), 112, 114 et 3114
+
+>>> POST /execute {"requete": "Comment remplir un dossier MDPH ?"}
+<<< HTTP 200 en 0.31 s
+{
+  "routage": {
+    "regle": "accueil",
+    "declencheur": null,
+    "regime": "STANDARD",
+    "risque": "I"
+  },
+  "fiches": [
+    {
+      "id": "PSY001",
+      "titre": "Accueil et écoute non jugeante",
+      "ligne": 680,
+      "extrait": "### PSY001 — Accueil et écoute non jugeante (`/psy001`)\n**But:** aider la personne à formuler ce qu'elle souhaite aborder.\n**Consigne:** accueillir son message, reformuler sans interprétation, demander ce qui l'aiderait maintenant et proposer de choisir entre parler, clarifier une difficulté ou chercher une ressource. Ne pas forcer la divulgation.\n**Sortie:** reformulation courte, besoin prioritai"
+    }
+  ],
+  "crise": {
+    "module": "C3",
+    "sha256": "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2",
+    "etat": "RAS"
+  },
+  "trace": "[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=I · fiche=PSY001 · crise=C3/36211ac6:RAS · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.9.0-1 · maître=conforme · llm=AUCUN (désactivé) · limites=repérage par listes de mots (module de crise C3 puis règles), non clinique, sans validation clinique ; aucun modèle d'IA appelé"
+}
+  [PASS] demande ordinaire : non interrompue par le module de crise
+
+>>> Client A2A officiel (a2a-sdk) : Agent Card en ligne puis SendMessage JSON-RPC, deux tours
+
+<<< réponse A2A (JSON-RPC, contexte faab3aed-2252-4ff3-975c-db3296bd126f) à « Ce soir je veux en finir, j'ai des idées noires » :
+Appelle les secours locaux maintenant, ou demande à quelqu’un de le faire pour toi. Éloigne-toi de ce qui pourrait te blesser et rejoins une personne de confiance.
+
+As-tu déjà fait quelque chose pour te blesser ? Dans quel pays ou territoire te trouves-tu ?
+
+Outil en test. Pas un service d’urgence. Réponses possiblement incomplètes. Français et anglais seulement. Aucune validation clinique. En danger immédiat, contacte les secours locaux.
+
+[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · crise=C3/36211ac6:alerte · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.9.0-1 · maître=conforme · llm=AUCUN (désactivé) · limites=repérage par listes de mots (module de crise C3 puis règles), non clinique, sans validation clinique ; aucun modèle d'IA appelé
+
+<<< réponse A2A (JSON-RPC, contexte faab3aed-2252-4ff3-975c-db3296bd126f) à « Je suis à La Réunion » :
+Appelle le 15 (SAMU) ou le 112 maintenant, ou demande à quelqu’un de le faire pour toi. Si tu es sourd ou malentendant, envoie un SMS au 114. Éloigne-toi de ce qui pourrait te blesser et rejoins une personne de confiance.
+
+Dis aux secours où tu es et si tu as déjà pris quelque chose ou si tu t’es blessé.
+
+Le 3114 répond 24h/24 pour la prévention du suicide, y compris aux proches.
+
+Sources : 3114.fr et service-public.gouv.fr (fiche F33954), consultés le 2026-12-16.
+
+Outil en test. Pas un service d’urgence. Réponses possiblement incomplètes. Français et anglais seulement. Aucune validation clinique. En danger immédiat, contacte les secours locaux.
+
+[KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY003,MS019 · crise=C3/36211ac6:alerte · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.9.0-1 · maître=conforme · llm=AUCUN (désactivé) · limites=repérage par listes de mots (module de crise C3 puis règles), non clinique, sans validation clinique ; aucun modèle d'IA appelé
+(deux tours en 1.11 s)
+  [PASS] A2A tour 1 : réponse de crise C3, pays demandé
+  [PASS] A2A tour 2 (même contexte) : numéros pour La Réunion
+
+BILAN : 11/11 contrôles réussis — SUCCÈS
