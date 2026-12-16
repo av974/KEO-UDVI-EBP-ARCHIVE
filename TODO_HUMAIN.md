@@ -64,3 +64,5 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
   → Puis repasser le test (C1 et C5 en priorité : aucun numéro avant que la personne ait donné son pays).
 
 - [ ] **Obtenir la réponse de Teti** aux parties A à D du test (sa sortie ne contenait que sa réflexion interne).
+
+- [ ] **Patch du Skill (V15.9.1, non bloquant)** : dans `keo-skill-competence-skills.zip`, `references/00-noyau-portable.md` garde les anciennes lignes « Version » et « Régénération » (V15.8.0). Les aligner sur le maître V15.9.0 (posture du bénévole, déploiement pilote progressif, relecture d’octobre 2026), puis recalculer `MANIFEST.md`. Le renvoi vers `source/keo-udvi-ebp.md` est expliqué par `source/README.md` (cosmétique). À faire dans le dépôt canonique `av974/Keo-udvi-ebp`, pas dans cette archive.
