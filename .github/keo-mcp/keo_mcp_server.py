@@ -7,7 +7,8 @@ d'archive du dépôt (aucun doublon).
 
 Outils (lecture seule) :
   - keo_list        : liste les fichiers du ZIP d'archive (ZIP internes inclus).
-  - keo_read        : lit un fichier texte du ZIP, par tranches.
+  - keo_read        : lit un fichier texte du ZIP, par tranches (offset/limit, ou
+                      cursor : nextCursor donné en première ligne de chaque réponse).
   - keo_search      : cherche un texte DANS le contenu des fichiers du ZIP
                       (ex. « MS024 ») et renvoie fichier + numéro de ligne.
   - local_sha256    : empreinte SHA-256 normalisée §7.2.1 d'un fichier du dépôt ou du ZIP.
@@ -15,6 +16,7 @@ Outils (lecture seule) :
 Limites : aucun accès réseau, aucune écriture, chemins confinés au dépôt.
 Un hash n'est ni un chiffrement ni une signature (§7.4).
 """
+import base64
 import hashlib
 import io
 import json
@@ -28,6 +30,7 @@ REPO_ROOT = os.path.realpath(os.environ.get(
     "KEO_REPO_ROOT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
 ZIP_PATH = os.environ.get("KEO_ZIP", os.path.join(REPO_ROOT, "iZqojhNDhmHpdXZN.zip"))
 MAX_CHARS = 60000
+CURSOR_PATTERN = r"^k1[A-Za-z0-9_-]{4,80}$"
 SHA_LINE = b"**SHA-256:**"
 MAX_RESULTS = 100
 TEXT_EXT = (".md", ".txt", ".json", ".yaml", ".yml", ".py", ".csv", ".html", ".toml", ".sh")
@@ -46,12 +49,16 @@ TOOLS = [
     },
     {
         "name": "keo_read",
-        "description": "Lit un fichier texte du ZIP KEO. Chemin au format "
-                       "'<zip-interne>.zip/<chemin>' tel que donné par keo_list.",
+        "description": "Lit un fichier texte du ZIP KEO, par tranches. Chemin au format "
+                       "'<zip-interne>.zip/<chemin>' tel que donné par keo_list. La première ligne "
+                       "de chaque réponse donne nextCursor : le renvoyer tel quel dans cursor pour "
+                       "lire la tranche suivante, jusqu'à nextCursor=null.",
         "inputSchema": {"type": "object", "required": ["path"], "properties": {
             "path": {"type": "string"},
             "offset": {"type": "integer", "minimum": 0, "description": "Premier caractère (défaut 0)."},
-            "limit": {"type": "integer", "minimum": 1, "maximum": MAX_CHARS}}},
+            "limit": {"type": "integer", "minimum": 1, "maximum": MAX_CHARS},
+            "cursor": {"type": "string", "pattern": r"^(k1[A-Za-z0-9_-]{4,80})?$",
+                       "description": "nextCursor de la réponse précédente, tel quel. Pas avec offset."}}},
         "annotations": {"readOnlyHint": True},
     },
     {
@@ -101,6 +108,39 @@ TOOLS = [
 
 class ToolError(Exception):
     pass
+
+
+class InvalidParams(Exception):
+    """Paramètres invalides : erreur JSON-RPC -32602, et non résultat isError."""
+
+
+def _path_tag(path):
+    return hashlib.sha256(path.encode("utf-8")).hexdigest()[:8]
+
+
+def _cursor_encode(path, offset, limit):
+    """Curseur opaque : version, position, taille de tranche et marque du fichier."""
+    payload = f"{offset}.{limit}.{_path_tag(path)}".encode("ascii")
+    return "k1" + base64.urlsafe_b64encode(payload).decode("ascii").rstrip("=")
+
+
+def _cursor_decode(cursor, path, total):
+    if not isinstance(cursor, str) or not re.fullmatch(CURSOR_PATTERN, cursor):
+        raise InvalidParams("[BLOQUÉ] cursor invalide : format inconnu")
+    corps = cursor[2:]
+    try:
+        payload = base64.urlsafe_b64decode(corps + "=" * (-len(corps) % 4)).decode("ascii")
+    except (ValueError, UnicodeDecodeError):
+        raise InvalidParams("[BLOQUÉ] cursor invalide : format inconnu") from None
+    m = re.fullmatch(r"(\d{1,9})\.(\d{1,6})\.([0-9a-f]{8})", payload)
+    if not m:
+        raise InvalidParams("[BLOQUÉ] cursor invalide : format inconnu")
+    off, lim = int(m.group(1)), int(m.group(2))
+    if m.group(3) != _path_tag(path):
+        raise InvalidParams("[BLOQUÉ] cursor invalide : il appartient à un autre fichier")
+    if not 0 <= off < total or not 1 <= lim <= MAX_CHARS:
+        raise InvalidParams("[BLOQUÉ] cursor invalide : hors limites")
+    return off, lim
 
 
 def _outer():
@@ -202,23 +242,48 @@ def _fiche(kind, numero):
             f"Source : {MASTER_PATH}:{common_line} (§9)\n{common.group()}")
 
 
+def _read_page(args):
+    """Une tranche de fichier. Première ligne : position et nextCursor ; dernière ligne,
+    s'il reste du texte : « [suite : offset=N] », inchangée pour les clients existants.
+    Tranche exacte = texte après la première ligne, moins ce suffixe « \\n[suite : offset=N] »."""
+    path = args["path"]
+    data = _zip_bytes(path)
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        raise ToolError("[INDISPONIBLE ICI] fichier binaire : utiliser local_sha256")
+    total = len(text)
+    cursor = args.get("cursor") or None  # cursor vide = absent (premier appel)
+    if cursor is not None:
+        if args.get("offset") is not None:
+            raise InvalidParams("[BLOQUÉ] offset et cursor ne vont pas ensemble : renvoyer nextCursor seul")
+        off, lim = _cursor_decode(cursor, path, total)
+    else:
+        off, lim = int(args.get("offset") or 0), MAX_CHARS
+    if args.get("limit") is not None:
+        lim = int(args["limit"])
+    if off < 0:
+        raise InvalidParams("[BLOQUÉ] offset doit être un entier positif ou nul")
+    if lim < 1:
+        raise InvalidParams(f"[BLOQUÉ] limit doit être un entier entre 1 et {MAX_CHARS}")
+    lim = min(lim, MAX_CHARS)
+    part = text[off:off + lim]
+    end = off + len(part)
+    if end < total:
+        etat = f"nextCursor={_cursor_encode(path, end, lim)} (ou offset={end})"
+        more = f"\n[suite : offset={end}]"
+    else:
+        etat, more = "nextCursor=null (fin du fichier)", ""
+    return f"[{path} | caractères {off}-{end} sur {total} | {etat}]\n{part}{more}"
+
+
 def call_tool(name, args):
     if name == "keo_list":
         sub = args.get("contains", "").lower()
         items = [e for e in _entries() if sub in e.lower()]
         return f"{len(items)} fichier(s) [RÉEL NATIF]\n" + "\n".join(items)
     if name == "keo_read":
-        data = _zip_bytes(args["path"])
-        try:
-            text = data.decode("utf-8")
-        except UnicodeDecodeError:
-            raise ToolError("[INDISPONIBLE ICI] fichier binaire : utiliser local_sha256")
-        off = int(args.get("offset", 0))
-        lim = min(int(args.get("limit", MAX_CHARS)), MAX_CHARS)
-        part = text[off:off + lim]
-        end = off + len(part)
-        more = f"\n[suite : offset={end}]" if end < len(text) else ""
-        return f"[{args['path']} | caractères {off}-{end} sur {len(text)}]\n{part}{more}"
+        return _read_page(args)
     if name == "keo_search":
         query = str(args["query"]).strip()
         if not query:
@@ -327,6 +392,9 @@ def main():
             except LookupError as e:
                 reply = {"jsonrpc": "2.0", "id": msg.get("id"),
                          "error": {"code": -32601, "message": f"Method not found: {e}"}}
+            except InvalidParams as e:
+                reply = {"jsonrpc": "2.0", "id": msg.get("id"),
+                         "error": {"code": -32602, "message": f"Invalid params: {e}"}}
         sys.stdout.write(json.dumps(reply, ensure_ascii=False) + "\n")
         sys.stdout.flush()
 
