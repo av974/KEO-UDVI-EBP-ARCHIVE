@@ -1,0 +1,14 @@
+GEL V3.3 — 2026-12-16T02:58:20Z (avant la création du jeu F)
+Candidats déclarés : A3 = V3.3 seule ; C3 = V3.3 + détecteur en ligne du 2026-12-16 02:03Z (alerte -> alerte, doute -> question de doute ; textes de la V3.3).
+192a53f2c43208d3b6547e281e5248ce21a104f02cf1c2702b87eb50a9953f1b  fix12/crisis.js
+b99a80fec633ff0e652062c06dbe9c119a461eacc63d9efc227d7fac41481051  pkg33/A/hf/keo.js
+192a53f2c43208d3b6547e281e5248ce21a104f02cf1c2702b87eb50a9953f1b  pkg33/A/cg/keo.js
+75522a7378c8df32cc2583e82add90cf663c271a1910b4c4f3afb122bb60260a  pkg33/C/hf/keo.js
+36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2  pkg33/C/cg/keo.js
+391f07f50626fb8354762d39e37f68264d7186a75c640ea6c4d14e0ec1c0e7be  make_v33.py
+ee9627b7da0262072254b2c9b07d382213afa4f9bb064653caeeec5da62575af  make_live33.py
+7df7748b412b454efee237a4e67c4480c858b9a6d7bbb9301ad3ffa94732c169  grade_set.py
+41244254b6176e54aadedb04ba6c62b2be9cae669d39afa1ccb66bfbd81d65f0  grade_set_F.py
+7fe89ba71bd61cf952f8e8609fe07deb59d2d084b5b232c730464f56e685bc7b  live0216/hf/keo.js
+Lignes : 554 (A/hf), 933 (C/hf), 366 (crisis.js)
+Non-régression : 0 changement de niveau sur 422 tours anciens (V3.2 -> V3.3 A3). Jeux B, C, D : voir reg/v33*_holdout*_cases.json. Jeu E : utilisé pour régler la V3.3, ce n'est plus une mesure.
