@@ -41,7 +41,7 @@ Antérieurement, le 2026-12-13, les contrôles structurels ont été rejoués da
 Hors de cette archive, sans modifier ses ZIP ni ses journaux :
 
 - plugin Claude Code (compétence KEO + serveur MCP public) : dépôt `av974/Keo-udvi-ebp`, dossier `.claude-plugin/` ; installation : `/plugin marketplace add av974/Keo-udvi-ebp`, puis `/plugin install keo-udvi-ebp@keo-udvi-ebp` ;
-- ZIP autonome du plugin : dépôt `av974/KEO-UDVI-EBP-PACK`, `plugin/KEO-UDVI-EBP_plugin-claude-code-2026-12-19.zip` (SHA-256 `6cbfe3dfe7104d7970c407f97793128ed423a4886b0e65d67ce44ded6e57b22f`) ;
+- ZIP autonome du plugin : dépôt `av974/KEO-UDVI-EBP-PACK`, `plugin/KEO-UDVI-EBP_plugin-claude-code-2026-12-19.zip` (SHA-256 `b0fdc3c39bc2f4b2e1b028a7b39b42ae6621b08b5f9080636c4375e847637d49`) ;
 - serveur MCP public KEO Knowledge Bridge, lecture seule : `https://keo-knowledge-bridge.lovable.app/mcp` (`claude mcp add --transport http keo-knowledge-bridge https://keo-knowledge-bridge.lovable.app/mcp`).
 
 Le serveur local `keo-local` de ce dépôt reste la voie par défaut. Installation et connexion du plugin testées dans Claude Code le 2026-12-19 ; autres plateformes non testées. Aucune validation clinique.
