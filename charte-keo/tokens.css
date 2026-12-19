@@ -1,0 +1,30 @@
+/* KEO-UDVI-EBP — jetons de la charte v1.0 (19/12/2026) — proposition à valider */
+:root {
+  /* Marque */
+  --keo-nuit: #14213D;        /* texte, titres, fonds forts — 14,9:1 sur papier */
+  --keo-or: #E0B34A;          /* fractures, filets, accents — jamais texte sur clair */
+  --keo-or-texte: #8A6516;    /* or lisible sur clair — 5,0:1 */
+  --keo-ivoire: #F1E9D2;      /* encadrés, texte sur nuit */
+  --keo-papier: #FAF7EF;      /* fond de page */
+  --keo-lagon: #1F6F78;       /* liens, orientation — 5,4:1 */
+  --keo-ardoise: #5A6170;     /* texte secondaire — 5,8:1 */
+  /* Fonctionnelles (sens réservé) */
+  --keo-verifie: #2E7D4F;     /* réel, vérifié — 4,7:1 */
+  --keo-prudence: #9A5B00;    /* incertain, non testé, à confirmer — 5,1:1 */
+  --keo-urgence: #B3261E;     /* urgence, échec, blocage UNIQUEMENT — 6,1:1 */
+  --keo-simule: #4E5394;      /* simulé, conceptuel — 6,6:1 */
+  /* Typographie */
+  --keo-police: "Inter", Arial, "Liberation Sans", sans-serif;
+  --keo-police-falc: "Atkinson Hyperlegible", "Inter", Arial, sans-serif;
+  --keo-police-mono: "DejaVu Sans Mono", Consolas, monospace;
+  --keo-t1: 1.75rem; --keo-t2: 1.25rem; --keo-t3: 1rem; --keo-texte: 1rem; --keo-legende: .8rem;
+  --keo-interligne: 1.45;
+  --keo-rayon: 6px;
+}
+body { background: var(--keo-papier); color: var(--keo-nuit); font-family: var(--keo-police); line-height: var(--keo-interligne); text-align: left; }
+a { color: var(--keo-lagon); }
+.keo-portee { background: var(--keo-ivoire); border-left: 4px solid var(--keo-or); padding: .8rem 1rem; border-radius: 0 var(--keo-rayon) var(--keo-rayon) 0; }
+.keo-urgence { border: 2px solid var(--keo-urgence); background: #fff; padding: .8rem 1rem; border-radius: var(--keo-rayon); }
+.keo-badge { display: inline-block; border: 1.5px solid currentColor; border-radius: 99px; padding: .05rem .6rem; font-size: .75rem; font-weight: 600; background: #fff; }
+.keo-badge--verifie { color: var(--keo-verifie); } .keo-badge--prudence { color: var(--keo-prudence); }
+.keo-badge--urgence { color: var(--keo-urgence); } .keo-badge--simule { color: var(--keo-simule); } .keo-badge--neutre { color: var(--keo-ardoise); }
