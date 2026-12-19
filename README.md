@@ -36,6 +36,16 @@ Le 2026-12-14, sur le maître V15.9.0-FINALE (188 765 octets, 1 961 lignes, empr
 Antérieurement, le 2026-12-13, les contrôles structurels ont été rejoués dans un répertoire temporaire : skill 14/14, agent 10/10, plugins 10/10 et instructions personnalisées 6/6 (40/40 au total). Cela ne valide pas le comportement dans les plateformes IA, les intégrations non déployées ni une quelconque validation clinique.
 
 
+## Plugin Claude Code et serveur MCP public
+
+Hors de cette archive, sans modifier ses ZIP ni ses journaux :
+
+- plugin Claude Code (compétence KEO + serveur MCP public) : dépôt `av974/Keo-udvi-ebp`, dossier `.claude-plugin/` ; installation : `/plugin marketplace add av974/keo-udvi-ebp`, puis `/plugin install keo-udvi-ebp@keo-udvi-ebp` ;
+- ZIP autonome du plugin : dépôt `av974/KEO-UDVI-EBP-PACK`, `plugin/KEO-UDVI-EBP_plugin-claude-code-2026-12-19.zip` (SHA-256 `6cbfe3dfe7104d7970c407f97793128ed423a4886b0e65d67ce44ded6e57b22f`) ;
+- serveur MCP public KEO Knowledge Bridge, lecture seule : `https://keo-knowledge-bridge.lovable.app/mcp` (`claude mcp add --transport http keo https://keo-knowledge-bridge.lovable.app/mcp`).
+
+Le serveur local `keo-local` de ce dépôt reste la voie par défaut. Installation et connexion du plugin testées dans Claude Code le 2026-12-19 ; autres plateformes non testées. Aucune validation clinique.
+
 ## Licence
 
 Le contenu de ce dépôt (archive `iZqojhNDhmHpdXZN.zip` et ses six ZIP internes, fichiers `.github/`, manifestes) est placé par son auteur sous licence **Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)**, la même que le dépôt canonique du maître [`av974/Keo-udvi-ebp`](https://github.com/av974/Keo-udvi-ebp). Texte officiel : [`LICENSE`](LICENSE) — <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.
