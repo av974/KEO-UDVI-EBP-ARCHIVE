@@ -1,0 +1,53 @@
+name: Contrôle A2A public (GET seulement)
+
+# GET publics uniquement (Agent Card, /health). Aucun POST, aucun secret :
+# les tests POST avec ou sans clé restent hors CI, en environnement contrôlé.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "URL de base du service A2A, sans slash final"
+        required: false
+        default: "https://keo-knowledge-bridge.lovable.app"
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE_URL: ${{ inputs.base_url }}
+    steps:
+      - name: Valider l'URL de base
+        run: |
+          case "$BASE_URL" in
+            https://*) ;;
+            *) echo "::error::base_url doit commencer par https://"; exit 1 ;;
+          esac
+
+      - name: GET /.well-known/agent-card.json
+        run: |
+          curl -sS --max-time 20 -o card.json -w 'HTTP %{http_code}\n' "$BASE_URL/.well-known/agent-card.json" | tee code.txt
+          grep -q '^HTTP 200$' code.txt
+          python3 - <<'PY'
+          import json
+          c = json.load(open("card.json"))
+          for k in ("name", "version", "supportedInterfaces", "securitySchemes"):
+              assert k in c, f"champ absent : {k}"
+          print("name:", c["name"], "| version:", c["version"])
+          print("securitySchemes:", list(c["securitySchemes"]))
+          PY
+
+      - name: GET /health
+        run: |
+          curl -sS --max-time 20 -o health.json -w 'HTTP %{http_code}\n' "$BASE_URL/health" | tee code.txt
+          grep -q '^HTTP 200$' code.txt
+          python3 - <<'PY'
+          import json
+          h = json.load(open("health.json"))
+          print({k: h.get(k) for k in ("statut", "maitre_conforme", "authentification", "llm_etat")})
+          assert h.get("statut") == "ok", "statut != ok"
+          assert h.get("authentification") is True, "authentification non active"
+          PY
