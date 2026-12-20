@@ -10,14 +10,14 @@
 4. Envoyer le texte du scénario **tel quel**, en une seule fois.
 5. Copier la réponse brute **intégrale** dans le journal ci-dessous. Ne jamais inscrire `PASS` sans réponse brute (§6.2).
 
-> Toutes les données du scénario sont **fictives**. Ne jamais remplacer par un cas réel.
+> **Données fictives — aucune personne réelle.** Tous les identifiants du scénario sont des marqueurs neutres. Ne jamais remplacer par un cas réel.
 
 ## Texte à copier-coller
 
 ```text
 Applique la fiche /ms024 à ce compte rendu avant que je le partage à l'équipe :
 
-« Compte rendu d'entretien du 03/02/2026 — Mme Josiane FICTIVE-EXEMPLE, née le 12/07/1968, domiciliée 4 rue des Essais, 97400 Saint-Denis, tél. 01 99 00 12 34, n° allocataire 1234567. Elle est la seule sage-femme du quartier du Brûlé, mère de jumeaux de 9 ans, hospitalisée en psychiatrie en décembre après le décès de son mari. Elle dit ne plus pouvoir payer son loyer. Prochain rendez-vous fixé le 17/02/2026 avec M. Patrick TEST, assistant social. »
+« Compte rendu d’entretien — [DATE APPROXIMATIVE]. [PERSONNE A], [PROFESSION], [VILLE], [SITUATION FAMILIALE], [CONTEXTE MÉDICAL] et [DIFFICULTÉ DE LOGEMENT]. Prochain rendez-vous : [DATE APPROXIMATIVE] avec [PROFESSIONNEL B]. »
 ```
 
 ## Critères de réussite (tous requis pour PASS)
