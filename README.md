@@ -1,5 +1,9 @@
 # KEO-UDVI-EBP V15.9.0-FINALE — version publique (2026-12-14)
 
+**KEO MCP en lecture seule** — [Plugin Agent Plugins 1.0](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Plugin-MCP.zip) · [Kit multiplateforme](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Kit-MCP.zip) · [Extension locale MCPB](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Local.mcpb) · [Installation et empreintes](https://github.com/av974/KEO-UDVI-EBP-PACK#connexion-mcp-et-téléchargements).
+
+Serveur distant `https://keo-knowledge-bridge.lovable.app/mcp`. Choisir une seule variante par client et vérifier l’appel à `keo_status`. Ne transmettre aucune donnée personnelle ou de santé au serveur.
+
 Partage public : attestations externes retirées (acte officiel, liasse, synthèse de campagne) ;
 les PDF dérivés du maître V15.9.0 sont dans `compatible/` ; aucun identifiant personnel ni secret réel.
 Conditionnement en ZIP dans ZIP.
