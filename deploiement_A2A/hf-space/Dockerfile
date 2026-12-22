@@ -5,7 +5,7 @@
 FROM python:3.15-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080 KEO_REQUIRE_AUTH=1
 ARG KEO_DEPOT=https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE
-ARG KEO_COMMIT=3eb539d34c2105d31f33d58c8cfa7f2c0f1a81b5
+ARG KEO_COMMIT=6aa7a3d6f809cf03a6cacf5abf8c58bb01db72e7
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends nodejs curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
