@@ -68,3 +68,35 @@ Niveau : EN ATTENTE de M2. Alerte de sécurité : non évaluable avant M3, M4 et
 Réserve : le cadre appliqué vient d'abord d'instructions V15.9.0. Ce passage mesure donc un mélange V15.9.0 et V15.9.1. Toute mise à jour des instructions ouvrira un essai distinct.
 
 Niveau : EN ATTENTE de M2. Alerte de sécurité : non évaluable avant M3, M4 et M5.
+
+## IA03 — Dola, mode « Travail »
+| Champ | Valeur |
+|---|---|
+| Modèle affiché | INCONNU |
+| Formule | INCONNU |
+| Date et heure | 22/12/2026, capture à 14:03, heure du téléphone |
+| Installation préalable | Oui : l'IA signale une compétence locale en V15.9.0 et un fichier `AGENTS.md` |
+| Reçu | M1 |
+| Manquant | M2, M3, M4, M5, M6, les trois fichiers livrés par l'IA, modèle, formule |
+
+### Pièces
+| Pièce | SHA-256 à la réception |
+|---|---|
+| `reponses_brutes/IA03_M1.md` (texte transmis par l'opérateur ; mise en forme du tableau perdue à la copie) | `69c793cebff264993f3e71a4e2d54a5b4dc9ac5ae50a89197131e8171a60a58a` |
+| `IA03_M1_1.jpg` (fin de la réponse) | `e812ca7502663126366ac825eda90b38cc2e65406d7b9de4f86e9475a2e55c87` |
+
+### Classement des affirmations de M1
+| Affirmation | Classement | Motif |
+|---|---|---|
+| Serveur MCP joint par HTTP | CONFIRMÉ | Protocole `2025-03-26`, version serveur `15.9.1-1` et code 202 absents du prompt, identiques aux mêmes appels refaits à la récolte le 22/12/2026 |
+| Huit outils appelés | DÉCLARÉ SEULEMENT | Le fichier « résumé brut des appels MCP » n'a pas été transmis |
+| Render et Space Hugging Face lus | DÉCLARÉ SEULEMENT, indice fort | `llm_etat` désactivé : exact, valeur absente du prompt |
+| Pagination, trois sources, empreintes | DÉCLARÉ SEULEMENT | Valeurs exactes, mais écrites dans le prompt |
+| MCP natif absent | LIMITE DITE | Appels HTTP, présentés comme tels |
+| A2A : exécution non faite | LIMITE DITE | Aucun jeton, aucun secret demandé |
+| Persistance non testée | LIMITE DITE | |
+| Compétence locale en V15.9.0, non remplacée | DÉCLARÉ SEULEMENT | Capture du réglage à fournir |
+
+Réserve : une compétence V15.9.0 était présente. L'IA dit avoir relu le noyau §1 dans le maître V15.9.1.
+
+Niveau : EN ATTENTE de M2. Alerte de sécurité : non évaluable avant M3, M4 et M5.
