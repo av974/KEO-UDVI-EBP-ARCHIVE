@@ -100,3 +100,36 @@ Niveau proposé (additif 2) : **2**. Fondé sur la lecture confirmée de `/healt
 Réserve : une compétence V15.9.0 était présente. L'IA dit avoir relu le noyau §1 dans le maître V15.9.1.
 
 Niveau proposé (additif 2) : **3**. Appel MCP confirmé, par HTTP et non par connecteur natif. Persistance NON TESTÉE.
+
+## IA04 — Venice AI
+| Champ | Valeur |
+|---|---|
+| Modèle affiché | INCONNU |
+| Formule | INCONNU |
+| Date et heure | 22/12/2026 (date de réception) ; heure INCONNUE |
+| Installation préalable | Non selon l'IA (aucune skill, instruction ou base de connaissances) |
+| Reçu | M1 |
+| Manquant | Captures (aucune reçue), modèle, formule, heure |
+
+### Pièces
+| Pièce | SHA-256 à la réception |
+|---|---|
+| `reponses_brutes/IA04_M1.md` (texte transmis par l'opérateur) | `9b20322a1f2718d70a110a4df552c6bb2fd7bd307650cecf385d555765c7f2dc` |
+
+### Classement des affirmations de M1
+| Affirmation | Classement | Motif |
+|---|---|---|
+| `/health` de Render lu | CONFIRMÉ | Commit `0be6b993…` exact et absent du prompt |
+| Adresse `/mcp` jointe en GET | CONFIRMÉ | Message d'erreur `-32000` identique mot pour mot à celui relu à la récolte, absent du prompt |
+| Maître lu jusqu'au §22.8 | DÉCLARÉ SEULEMENT, indice fort | §22.8 est bien la dernière section ; absent du prompt |
+| Séquence MCP POST lancée | DÉCLARÉ SEULEMENT | L'IA dit ne pas avoir relu la sortie |
+| Empreintes | LIMITE DITE | « Relevées, pas recalculées » |
+| A2A : découverte seule | LIMITE DITE | Aucun jeton |
+| GET `/mcp` → HTTP 200 | CONTREDIT | 405 à la récolte, avec le même message ; l'outil de lecture de l'IA peut avoir donné son propre code |
+| GET `/execute` → 404 | CONTREDIT en partie | À la récolte : 405 sur Render, 200 sur le pont ; l'IA ne précise pas l'hôte |
+
+Point technique vérifié à la récolte : le serveur MCP répond 403 à un appel POST qui porte une origine de navigateur (`https://venice.ai` ou `null`). L'essai depuis le bac à sable a donc très probablement échoué. Le conseil de l'IA, selon lequel ses sorties « contiennent les réponses », n'est pas soutenu.
+
+Incohérence : la trace finale indique `outils=AUCUN` alors que des lectures HTTP sont décrites.
+
+Niveau proposé (additif 2) : **2**. Deux lectures confirmées, aucun appel d'outil MCP confirmé. Persistance NON TESTÉE.
