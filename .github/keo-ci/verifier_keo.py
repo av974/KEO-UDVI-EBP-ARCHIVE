@@ -32,7 +32,7 @@ ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ZIP = os.path.join(ROOT, "iZqojhNDhmHpdXZN.zip")
 SERVER = os.path.join(ROOT, ".github", "keo-mcp", "keo_mcp_server.py")
 
-ZIP_SHA = "f5d09afddabb7d4149ea75edb1e59d5acab5a41ccf25448660cd938bed9f2088"
+ZIP_SHA = "e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b"
 MASTER_ZIP = "KEO-UDVI-EBP_maitre-master.zip"
 MASTER_PATH = "KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md"
 MASTER_RAW = "6ba1368f089900a0b29c188a6ed81290a316c1a5baf641646c2c7215fd822f46"

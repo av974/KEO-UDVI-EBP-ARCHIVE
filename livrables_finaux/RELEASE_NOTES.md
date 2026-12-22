@@ -12,7 +12,7 @@
 * Empreinte brute : `6ba1368f089900a0b29c188a6ed81290a316c1a5baf641646c2c7215fd822f46`
 * §22.4 : 15, 17, 18, 112, 119, 196 et 3919 vérifiés sur service-public.gouv.fr le 2026-12-22 ; 3020 renvoyé vers le 3018.
 * Paquets : versions, noms d'archives et chemins alignés ; accès aux serveurs MCP réels et à l'agent A2A pilote dans le paquet Plugins ; date erronée corrigée dans les instructions ChatGPT ; PDF régénérés.
-* Archive `iZqojhNDhmHpdXZN.zip` — 1446835 octets — SHA-256 `f5d09afddabb7d4149ea75edb1e59d5acab5a41ccf25448660cd938bed9f2088`
+* Archive `iZqojhNDhmHpdXZN.zip` — 1446835 octets — SHA-256 `e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b`
 
 ---
 
