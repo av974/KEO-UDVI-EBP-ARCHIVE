@@ -1,11 +1,11 @@
 # Space Hugging Face « keo-udvi-ebp-a2a » : même serveur A2A que deploiement_A2A/Dockerfile.
 # Les 7 fichiers sources sont lus sur GitHub (dépôt public av974/KEO-UDVI-EBP-ARCHIVE) au
-# commit testé en ligne sur Render le 2026-12-16 (11/11). Leurs empreintes SHA-256 sont
+# commit en service sur Render le 2026-12-22. Leurs empreintes SHA-256 sont
 # vérifiées (fichier SHA256SUMS) : la construction échoue si un seul fichier diffère.
 FROM python:3.15-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080 KEO_REQUIRE_AUTH=1
 ARG KEO_DEPOT=https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE
-ARG KEO_COMMIT=25556c9350abf09d24cfdce07daad035d818ae72
+ARG KEO_COMMIT=470263f6c940caaf24739c5109b53dd895b053b7
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends nodejs curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
