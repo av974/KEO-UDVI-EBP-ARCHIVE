@@ -103,7 +103,7 @@ if not API_KEYS:
 
 AGENT_CARD = AgentCard(
     name="keo-udvi-ebp-coordinator",
-    description=("Agent KEO-UDVI-EBP V15.9.0-FINALE (prototype) : routage méthodologique, "
+    description=("Agent KEO-UDVI-EBP V15.9.1-FINALE (prototype) : routage méthodologique, "
                  "fiches PSY/MS lues dans le maître via MCP, orientation de crise non substitutive "
                  "par le module de crise C3 (le même que les sites Balise Psy). "
                  "Aucun diagnostic, aucune prescription. Régime URGENCE toujours par règles ; "

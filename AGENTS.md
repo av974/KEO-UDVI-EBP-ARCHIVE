@@ -1,4 +1,4 @@
-# AGENTS.md — KEO-UDVI-EBP V15.9.0-FINALE
+# AGENTS.md — KEO-UDVI-EBP V15.9.1-FINALE
 
 Instructions pour les agents de code qui lisent `AGENTS.md` (Codex, Cursor, Jules, agent GitHub Copilot et autres). Claude Code les lit par `CLAUDE.md`. Même texte que `.github/copilot-instructions.md`, dérivé de `platforms/claude/instructions-for-claude.txt` ; le vérificateur (`.github/keo-ci/verifier_keo.py`, contrôle 5a) échoue s'ils divergent.
 

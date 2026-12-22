@@ -1,6 +1,6 @@
 # KEO Agent - keo-udvi-ebp-assistant (Mistral Agents SDK)
 
-Agent managé Mistral basé sur le noyau portable KEO-UDVI-EBP V15.9.0-FINALE
+Agent managé Mistral basé sur le noyau portable KEO-UDVI-EBP V15.9.1-FINALE
 (2026-12-14), avec recherche web via le connecteur `WebSearch` pour la
 vérification des sources exigée par la méthode. Non-substitutif : aucun
 diagnostic, aucune prescription, aucune décision d'éligibilité ; usage à enjeu
