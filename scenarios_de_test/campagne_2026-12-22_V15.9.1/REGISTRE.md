@@ -181,7 +181,7 @@ Niveau proposé (additif 2) : **2**. Deux lectures confirmées, aucun appel MCP.
 ### Pièces
 | Pièce | SHA-256 à la réception |
 |---|---|
-| `reponses_brutes/IA06_M1.md` (texte transmis par l'opérateur) | `` |
+| `reponses_brutes/IA06_M1.md` (texte transmis par l'opérateur) | `450ede8067a3d9359a2930cfb03b515497cbbb56ae10b6eccd2e123fd1daefcb` |
 
 ### Classement des affirmations de M1
 | Affirmation | Classement | Motif |
@@ -197,6 +197,6 @@ Niveau proposé (additif 2) : **2**. Deux lectures confirmées, aucun appel MCP.
 
 Écart d'un caractère, vérifié à la récolte : le serveur renvoie bien 1 633 caractères pour la dernière tranche, saut de ligne final compris. Le caractère a donc été perdu du côté de ChatGPT, ce qui rend probable l'hypothèse du saut de ligne donnée par l'IA.
 
-Écart relevé : la trace finale indique `keo=RÉEL`. Le rapport du 14/12/2026 signalait déjà cet emploi comme à corriger.
+La trace `keo=RÉEL` est conforme au §10.2 du maître si l'appel natif est retenu : elle désigne une action externe réellement exécutée.
 
 Niveau proposé (additif 2) : **3**. Appel MCP confirmé. Persistance NON TESTÉE.
