@@ -92,6 +92,8 @@ AVERTISSEMENT = ("Outil en test. Pas un service d’urgence. Réponses possiblem
 SUIVI_TTL = 1800
 SUIVI_MAX = 1000
 MAX_REQUETE = 4000
+# Commit déployé, fourni par Render à l'exécution ; null dans /health sur un autre hôte.
+COMMIT = os.environ.get("RENDER_GIT_COMMIT") or None
 API_KEYS = [k.strip() for k in os.environ.get("KEO_API_KEYS", "").split(",") if k.strip()]
 RATE_LIMIT = int(os.environ.get("KEO_RATE_LIMIT", "30"))
 if os.environ.get("KEO_REQUIRE_AUTH") == "1" and not API_KEYS:
@@ -226,7 +228,7 @@ async def health(_: Request):
         log.error("orchestrateur indisponible : %s", e)
         return JSONResponse({"statut": "erreur", "detail": str(e)[:300]}, status_code=503)
     sha_c3 = getattr(o.crise, "sha", None)
-    return JSONResponse({"statut": "ok", "mcp": o.mcp.server_info, "outils": o.mcp.tools,
+    return JSONResponse({"statut": "ok", "commit": COMMIT, "mcp": o.mcp.server_info, "outils": o.mcp.tools,
                          "maitre_conforme": o.master_ok, "authentification": bool(API_KEYS),
                          "crise_c3": {"sha256": sha_c3, "conforme": sha_c3 == EXPECTED_C3_SHA,
                                       "node": getattr(o.crise, "node", None),

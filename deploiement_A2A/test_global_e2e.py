@@ -134,6 +134,9 @@ async def a2a_client_test(base):
     return tours
 
 
+COMMIT_FICTIF = "0" * 40
+
+
 def main():
     print(f"Test E2E KEO — {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M:%S} UTC")
     print(f"Python {sys.version.split()[0]}")
@@ -151,6 +154,7 @@ def main():
     print(f"faux serveur Messages API : {mock_url}")
     log_path = os.path.join(HERE, ".e2e_server.log")
     log = open(log_path, "w", encoding="utf-8")
+    env["RENDER_GIT_COMMIT"] = COMMIT_FICTIF
     srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "server:app", "--host", "127.0.0.1",
                             "--port", str(port)], cwd=HERE, env=env, stdout=log, stderr=subprocess.STDOUT)
     print(f"\n(a) serveur A2A lancé en arrière-plan : pid {srv.pid}, {base}")
@@ -168,6 +172,7 @@ def main():
 
             print("\n(b) connexion client")
             r = c.get("/health"); show("GET /health", r)
+            check("/health : commit déployé (RENDER_GIT_COMMIT)", r.json()["commit"] == COMMIT_FICTIF)
             check("serveur et orchestrateur prêts", r.status_code == 200 and r.json()["maitre_conforme"])
             check("MCP keo-local expose 8 outils",
                   sorted(r.json()["outils"]) == [
