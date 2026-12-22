@@ -1,7 +1,7 @@
 # KEO Workflow - keo-udvi-ebp-assistant (Mistral Workflows SDK)
 
 Assistant méthodologique exécutable basé sur le noyau portable du master prompt
-KEO-UDVI-EBP V15.9.0-FINALE (2026-12-14). Le noyau §1 est intégré textuellement
+KEO-UDVI-EBP V15.9.1-FINALE (2026-12-22). Le noyau §1 est intégré textuellement
 dans `apps/worker/src/worker/workflows/keo.py`.
 
 ## Structure
@@ -19,7 +19,7 @@ jeton de compte de service injecté par la plateforme.
 
 ## Statuts et limites
 
-- Le noyau V15.9.0 est une copie textuelle de §1 du master (empreinte 250e3e10...).
+- Le noyau V15.9.1 est une copie textuelle de §1 du master (empreinte 1d41a2ec...).
 - Usage non-substitutif : aucun diagnostic, aucune prescription, aucune décision
   d'éligibilité ; usage à enjeu sous responsabilité professionnelle (§13.2).
 - Statut : [NON TESTÉ] jusqu'à la première exécution réussie sur Mistral Cloud.

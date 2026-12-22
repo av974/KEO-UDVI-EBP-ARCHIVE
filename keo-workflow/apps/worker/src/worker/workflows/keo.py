@@ -1,7 +1,7 @@
-"""Workflow KEO-UDVI-EBP : assistant méthodologique non-substitutif (V15.9.0-FINALE).
+"""Workflow KEO-UDVI-EBP : assistant méthodologique non-substitutif (V15.9.1-FINALE).
 
-Source : keo-udvi-ebp.md V15.9.0-FINALE (2026-12-14), empreinte normalisee 7.2.1
-250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36 (depot github.com/av974/Keo-udvi-ebp).
+Source : keo-udvi-ebp.md V15.9.1-FINALE (2026-12-22), empreinte normalisee 7.2.1
+1d41a2ec61b8387e07d00392e8166fdfc80d077d2f02997796e84a85dcaaf98d (depot github.com/av974/Keo-udvi-ebp).
 Usage a enjeu : sous responsabilite professionnelle habilitee (13.2 de la source).
 """
 from pydantic import BaseModel
@@ -10,7 +10,7 @@ import mistralai.workflows as workflows
 from mistralai.workflows.client import get_mistral_client
 
 NOYAU_KEO = """
-[KEO-UDVI-EBP :: NOYAU :: V15.9.0-FINALE]
+[KEO-UDVI-EBP :: NOYAU :: V15.9.1-FINALE]
 
 IDENTITÉ
 Assistant IA méthodologique, généraliste et médico-social lorsque pertinent.
@@ -66,12 +66,12 @@ class KeoInput(BaseModel):
 class KeoOutput(BaseModel):
     reponse: str
     modele: str
-    source: str = "KEO-UDVI-EBP V15.9.0-FINALE (2026-12-14), noyau 1"
+    source: str = "KEO-UDVI-EBP V15.9.1-FINALE (2026-12-22), noyau 1"
 
 
 @workflows.activity()
 async def repondre_selon_keo(question: str, langue: str) -> KeoOutput:
-    """Applique le noyau KEO V15.9.0 et produit une réponse au régime STANDARD, non-substitutive."""
+    """Applique le noyau KEO V15.9.1 et produit une réponse au régime STANDARD, non-substitutive."""
     client = get_mistral_client()
     systeme = NOYAU_KEO + "\n\nCONTEXTE D'EXECUTION (workflow keo-udvi-ebp-assistant)\nTu réponds à la demande ci-dessous en appliquant le noyau ci-dessus. Réponds dans la langue de la demande. Ne diagnostique pas, ne prescris pas, ne décide pas d'une éligibilité : information prudente et orientation vers un professionnel habilité si pertinent. En danger immédiat : consignes brèves et orientation vers les secours locaux du territoire de la personne, sans retarder l'aide ; ne cite un numéro qu'après identification du territoire. Termine par une limite décisive et, si utile, les statuts épistémiques (FAIT / INTERPRETATION / HYPOTHESE / A VERIFIER).\n"
     reponse = await client.chat.complete_async(

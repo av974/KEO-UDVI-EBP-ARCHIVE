@@ -31,9 +31,9 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 
 - [ ] **Tester les agents Mistral** (`keo-agent/`, `keo-workflow/`) avec votre clé Mistral (`agents chat`), sans données personnelles tant que l'AIPD n'est pas signée.
 
-- [ ] **Prochaine version (V15.9.1 ou suivante)** : corriger la date de `platforms/chatgpt/instructions-paid.txt` (2026-11-13 → date de la version) ; trancher le 3919 (horaires, §22.4 l. 1932) et sourcer le 3020 (l. 1930). Erratum consigné dans les notes de version.
+- [x] **V15.9.1-FINALE préparée dans l'archive** (2026-12-22 ; journal `CORRECTIONS-2026-12-22-V15.9.1.md`, paquet maître) : corriger la date de `platforms/chatgpt/instructions-paid.txt` (2026-11-13 → date de la version) ; trancher le 3919 (horaires, §22.4 l. 1932) et sourcer le 3020 (l. 1930). Erratum consigné dans les notes de version.
 
-- [ ] **Réinstaller V15.9.0 dans chaque IA** : remplacer l'ancien fichier maître et les anciennes instructions par ceux de l'archive V15.9.0 ; vérifier l'empreinte du fichier installé (`859b4e11…` brute).
+- [ ] **Réinstaller V15.9.1 dans chaque IA** : remplacer l'ancien fichier maître et les anciennes instructions par ceux de l'archive V15.9.1 ; vérifier l'empreinte du fichier installé (`6ba1368f…` brute).
 
 - [x] **Dépôt Copyright01 V15.9.0** : fait le 15/12/2026 à 05:34 UTC, certificat **CR-2026-99437** (code de vérification `904BF2834AFBDAE39F625832C2F64603`). Fichier déposé `Depot_Copyright_KEO_V15.9.0_2026-12-15.zip` (SHA-256 `6a79f39b96e4c8bcc69234297c9adcd9a830bb9c4d8670fad7f4d45209b5380e`, identique au pack préparé) ; il contient l'archive `iZqojhNDhmHpdXZN.zip` (`85f9ce81…`), l'instantané du dépôt au commit `a44c45e`, le kit 36 IA et une fiche de dépôt. Le certificat CR-2026-42292 reste valable pour V15.7.x. Toute version suivante (V15.9.1…) demandera un nouveau dépôt. Le certificat PDF contient des données personnelles du déposant : il est conservé hors du dépôt public.
   - Dépôts complémentaires du 15/12/2026 (import GitHub par Copyright01) :
@@ -68,4 +68,4 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 
 - [ ] **Obtenir la réponse de Teti** aux parties A à D du test (sa sortie ne contenait que sa réflexion interne).
 
-- [ ] **Patch du Skill (V15.9.1, non bloquant)** : dans `keo-skill-competence-skills.zip`, `references/00-noyau-portable.md` garde les anciennes lignes « Version » et « Régénération » (V15.8.0). Les aligner sur le maître V15.9.0 (posture du bénévole, déploiement pilote progressif, relecture d’octobre 2026), puis recalculer `MANIFEST.md`. Le renvoi vers `source/keo-udvi-ebp.md` est expliqué par `source/README.md` (cosmétique). À faire dans le dépôt canonique `av974/Keo-udvi-ebp`, pas dans cette archive.
+- [x] **Patch du Skill (fait dans V15.9.1)** : dans `keo-skill-competence-skills.zip`, `references/00-noyau-portable.md` garde les anciennes lignes « Version » et « Régénération » (V15.8.0). Les aligner sur le maître V15.9.0 (posture du bénévole, déploiement pilote progressif, relecture d’octobre 2026), puis recalculer `MANIFEST.md`. Le renvoi vers `source/keo-udvi-ebp.md` est expliqué par `source/README.md` (cosmétique). À faire dans le dépôt canonique `av974/Keo-udvi-ebp`, pas dans cette archive.

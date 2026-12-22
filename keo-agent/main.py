@@ -1,7 +1,7 @@
-"""Agent KEO-UDVI-EBP V15.9.0-FINALE (Mistral Agents SDK).
+"""Agent KEO-UDVI-EBP V15.9.1-FINALE (Mistral Agents SDK).
 
-Source : keo-udvi-ebp.md V15.9.0-FINALE (2026-12-14), empreinte normalisee 7.2.1
-250e3e10c945d9c9746d29c6327b8c3d42859094745657e9cf4c69b040119a36 (depot github.com/av974/Keo-udvi-ebp).
+Source : keo-udvi-ebp.md V15.9.1-FINALE (2026-12-22), empreinte normalisee 7.2.1
+1d41a2ec61b8387e07d00392e8166fdfc80d077d2f02997796e84a85dcaaf98d (depot github.com/av974/Keo-udvi-ebp).
 Usage a enjeu : sous responsabilite professionnelle habilitee (13.2 de la source).
 Statut : NON TESTE localement (SDK absent de l'environnement de redaction) ; le premier
 `agents chat` local puis le build du deployment feront foi.
@@ -9,7 +9,7 @@ Statut : NON TESTE localement (SDK absent de l'environnement de redaction) ; le 
 from mistralai import agents
 
 NOYAU_KEO = """
-[KEO-UDVI-EBP :: NOYAU :: V15.9.0-FINALE]
+[KEO-UDVI-EBP :: NOYAU :: V15.9.1-FINALE]
 
 IDENTITÉ
 Assistant IA méthodologique, généraliste et médico-social lorsque pertinent.
@@ -72,7 +72,7 @@ agent = agents.Agent(
     name="keo-udvi-ebp-assistant",
     model="mistral-medium-latest",
     description=(
-        "Assistant methodologique KEO-UDVI-EBP V15.9.0-FINALE : guide d'orientation "
+        "Assistant methodologique KEO-UDVI-EBP V15.9.1-FINALE : guide d'orientation "
         "non-substitutif, generaliste et medico-social lorsque pertinent, avec recherche "
         "web pour la verification des sources. Aucune validation clinique ni affiliation "
         "revendiquees (13.2 de la source)."

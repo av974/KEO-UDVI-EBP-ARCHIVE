@@ -1,6 +1,6 @@
 # Serveur MCP local KEO
 
-Version du maître : V15.9.0-FINALE. Licence : CC BY-NC-SA 4.0, voir [LICENSE](LICENSE).
+Version du maître : V15.9.1-FINALE. Licence : CC BY-NC-SA 4.0, voir [LICENSE](LICENSE).
 
 Le serveur `.github/keo-mcp/keo_mcp_server.py` utilise Python 3 et le transport
 stdio, sans dépendance Python externe. Il lit `iZqojhNDhmHpdXZN.zip` dans ce

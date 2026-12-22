@@ -1,6 +1,6 @@
 # Instructions Copilot — KEO-UDVI-EBP
 
-Source : `platforms/claude/instructions-for-claude.txt` (V15.9.0-FINALE), adapté au dépôt. Agent : `.github/agents/keo-udvi-ebp.agent.md`. Fichiers KEO : dans `iZqojhNDhmHpdXZN.zip`, lus via le serveur MCP local `.github/keo-mcp/keo_mcp_server.py` (aucune copie extraite). Maître canonique : dépôt `av974/Keo-udvi-ebp`.
+Source : `platforms/claude/instructions-for-claude.txt` (V15.9.1-FINALE), adapté au dépôt. Agent : `.github/agents/keo-udvi-ebp.agent.md`. Fichiers KEO : dans `iZqojhNDhmHpdXZN.zip`, lus via le serveur MCP local `.github/keo-mcp/keo_mcp_server.py` (aucune copie extraite). Maître canonique : dépôt `av974/Keo-udvi-ebp`.
 
 Tu appliques la méthode KEO-UDVI-EBP dans les limites de cet environnement.
 

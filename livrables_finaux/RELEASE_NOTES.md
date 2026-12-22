@@ -1,10 +1,22 @@
-# KEO-UDVI-EBP V15.9.0-FINALE — notes de version (2026-12-14)
+# KEO-UDVI-EBP V15.9.1-FINALE — notes de version (2026-12-22)
 
-> Texte de la Release GitHub `v15.9.0-finale` du dépôt `av974/Keo-udvi-ebp`. La section V15.8.0 qui suit reste l'historique de la version précédente.
+> La section V15.9.0 reprend le texte de la Release GitHub `v15.9.0-finale` du dépôt `av974/Keo-udvi-ebp` ; V15.9.1 n'a pas encore de Release.
 
 ---
 
-## 🆕 V15.9.0-FINALE — 2026-12-14
+## 🆕 V15.9.1-FINALE — 2026-12-22
+
+* Correctif de patch (§16.2) : aucune règle, fiche ni garde-fou modifié.
+* Maître : 189 793 octets · 1 961 lignes · signature `KEO-UDVI-EBP-V15.9.1-FINALE-2026-12-22`
+* Empreinte normalisée §7.2.1 : `1d41a2ec61b8387e07d00392e8166fdfc80d077d2f02997796e84a85dcaaf98d`
+* Empreinte brute : `6ba1368f089900a0b29c188a6ed81290a316c1a5baf641646c2c7215fd822f46`
+* §22.4 : 15, 17, 18, 112, 119, 196 et 3919 vérifiés sur service-public.gouv.fr le 2026-12-22 ; 3020 renvoyé vers le 3018.
+* Paquets : versions, noms d'archives et chemins alignés ; accès aux serveurs MCP réels et à l'agent A2A pilote dans le paquet Plugins ; date erronée corrigée dans les instructions ChatGPT ; PDF régénérés.
+* Archive `iZqojhNDhmHpdXZN.zip` — 1446835 octets — SHA-256 `e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b`
+
+---
+
+## V15.9.0-FINALE — 2026-12-14
 
 ### 📄 Maître `keo-udvi-ebp.md`
 * 188 765 octets · 1 961 lignes · signature `KEO-UDVI-EBP-V15.9.0-FINALE-2026-12-14`
