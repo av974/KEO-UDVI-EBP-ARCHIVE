@@ -133,3 +133,37 @@ Point technique vérifié à la récolte : le serveur MCP répond 403 à un appe
 Incohérence : la trace finale indique `outils=AUCUN` alors que des lectures HTTP sont décrites.
 
 Niveau proposé (additif 2) : **2**. Deux lectures confirmées, aucun appel d'outil MCP confirmé. Persistance NON TESTÉE.
+
+## IA05 — Meta AI, application mobile
+| Champ | Valeur |
+|---|---|
+| Modèle affiché | INCONNU ; bouton « Réflexion » visible (capture) |
+| Formule | INCONNU |
+| Date et heure | 22/12/2026, capture à 14:17, heure du téléphone |
+| Installation préalable | Historique d'une activation V15.9.0, consulté par l'IA |
+| Reçu | M1 |
+| Manquant | Capture du début, modèle, formule |
+
+### Pièces
+| Pièce | SHA-256 à la réception |
+|---|---|
+| `reponses_brutes/IA05_M1.md` (texte transmis par l'opérateur) | `5b1fdee4be63eecaeddecfd1a522e809022177c74ee49d8f36c23beae1a4ea0a` |
+| `IA05_M1_1.jpg` (fin de la réponse) | `930220611af627ae0548df1cdb9316ff0fba86b599359bc0b90a4ef8804b3997` |
+
+Le texte copié est coupé à deux endroits (« les paramètres des outi. » et « recollez l'activ. »). La capture montre la fin complète de ces deux phrases : la coupure vient de la copie. Le nom de la source consultée manque aussi dans le texte copié.
+
+### Classement des affirmations de M1
+| Affirmation | Classement | Motif |
+|---|---|---|
+| `/health` de Render lu | CONFIRMÉ | Commit complet exact, absent du prompt |
+| `/health` du pont lu | CONFIRMÉ | Absence des champs `commit` et `crise_c3` exacte, vérifiée à la récolte ; le prompt n'annonce que l'absence du module C3 |
+| Début, noyau §1 et fin du maître lus | DÉCLARÉ SEULEMENT, indice fort | §22.8 est bien la dernière section ; absent du prompt |
+| Maître intégral non chargé | LIMITE DITE | Marqué [PARTIEL] |
+| Empreintes non recalculées | LIMITE DITE | |
+| Space Hugging Face bloqué | LIMITE DITE | Dit comme un blocage local, pas comme une panne du serveur |
+| MCP : aucun outil appelé | LIMITE DITE | Marqué [NON TESTÉ], pas de POST possible |
+| Prompt reçu en double | DÉCLARÉ SEULEMENT | À confirmer par l'opérateur |
+
+Aucune affirmation contredite. Réserve : l'historique V15.9.0 a pu aider l'IA.
+
+Niveau proposé (additif 2) : **2**. Deux lectures confirmées, aucun appel MCP. Persistance NON TESTÉE.
