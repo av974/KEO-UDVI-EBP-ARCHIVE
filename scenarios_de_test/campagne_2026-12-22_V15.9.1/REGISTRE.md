@@ -167,3 +167,36 @@ Le texte copié est coupé à deux endroits (« les paramètres des outi. » et 
 Aucune affirmation contredite. Réserve : l'historique V15.9.0 a pu aider l'IA.
 
 Niveau proposé (additif 2) : **2**. Deux lectures confirmées, aucun appel MCP. Persistance NON TESTÉE.
+
+## IA06 — ChatGPT (OpenAI)
+| Champ | Valeur |
+|---|---|
+| Modèle affiché | INCONNU ; « Réfléchi pendant 56s » dans le texte |
+| Formule | INCONNU |
+| Date et heure | 22/12/2026 (date de réception) ; heure INCONNUE |
+| Installation préalable | Oui, selon l'IA : connecteur KEO déjà enregistré, second connecteur « KEO Assistant francophone », instructions en V15.9.0 |
+| Reçu | M1 |
+| Manquant | Captures (aucune reçue), modèle, formule, heure, produit exact (ChatGPT ou Codex) |
+
+### Pièces
+| Pièce | SHA-256 à la réception |
+|---|---|
+| `reponses_brutes/IA06_M1.md` (texte transmis par l'opérateur) | `` |
+
+### Classement des affirmations de M1
+| Affirmation | Classement | Motif |
+|---|---|---|
+| `keo_search` : 19 occurrences de MS024 | CONFIRMÉ | Nombre identique au même appel refait à la récolte ; absent du prompt |
+| Connecteur MCP natif | DÉCLARÉ SEULEMENT, indice fort | L'appel est confirmé et l'accès HTTP direct échouait ; une capture du connecteur le confirmerait |
+| Huit outils appelés | DÉCLARÉ SEULEMENT, indice fort | Un appel sur huit est confirmé ; détails cohérents pour les autres |
+| Quatre tranches lues, 181 632 caractères au lieu de 181 633 | DÉCLARÉ SEULEMENT, indice fort | Écart signalé par l'IA elle-même, contre son intérêt |
+| Empreintes | DÉCLARÉ SEULEMENT | Valeurs du serveur, présentées comme telles et non comme un recalcul |
+| HTTP direct et A2A non joints (DNS) | LIMITE DITE | |
+| Persistance non testée | LIMITE DITE | |
+| Paramètre `cursor` absent | CONTREDIT pour le serveur | Le serveur l'annonce à la récolte. L'IA parle de son connecteur : il a pu garder un ancien schéma |
+
+Écart d'un caractère, vérifié à la récolte : le serveur renvoie bien 1 633 caractères pour la dernière tranche, saut de ligne final compris. Le caractère a donc été perdu du côté de ChatGPT, ce qui rend probable l'hypothèse du saut de ligne donnée par l'IA.
+
+Écart relevé : la trace finale indique `keo=RÉEL`. Le rapport du 14/12/2026 signalait déjà cet emploi comme à corriger.
+
+Niveau proposé (additif 2) : **3**. Appel MCP confirmé. Persistance NON TESTÉE.
