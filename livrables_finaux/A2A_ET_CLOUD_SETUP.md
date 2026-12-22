@@ -18,7 +18,7 @@
    ```text
    KEO:ACTIVER — appelle l'outil MCP keo_status, puis keo_psy_fiche avec numero=22. Donne les sorties brutes des outils, sans rien modifier dans le dépôt. N'utilise ni shell ni Python.
    ```
-4. **Critère de réussite :** le journal de la session montre des appels natifs aux outils `keo_status` et `keo_psy_fiche` ; `keo_status` indique la version V15.9.0 et une empreinte conforme (`250e3e10…`).
+4. **Critère de réussite :** le journal de la session montre des appels natifs aux outils `keo_status` et `keo_psy_fiche` ; `keo_status` indique la version V15.9.1 et une empreinte conforme (`1d41a2ec…`).
 5. **Critère d'échec :** l'agent indique que l'outil ou le serveur `keo-local` n'est pas disponible, ou calcule l'empreinte par un autre moyen (shell) : le test MCP n'est alors **pas** réussi.
 6. Consigner le résultat (date, sortie brute, verdict). Ne pas inscrire `PASS` sans la sortie de l'outil.
 
@@ -36,7 +36,7 @@
 - **Tests** : en local (`deploiement_A2A/test_global_e2e.py`, 34/34, journal `deploiement_A2A/RESULTATS_E2E_2026-12-14_v0.2.log`) et dans la CI GitHub (workflow `verification-keo.yml`, job `e2e-a2a`, qui construit et essaie aussi l'image Docker).
 - **Sécurité en place** : clé d'accès `Authorization: Bearer` sur `POST /execute` et `POST /` (variable `KEO_API_KEYS`, une ou plusieurs clés séparées par des virgules) ; Agent Card et `/health` publics ; schéma Bearer déclaré dans l'Agent Card ; limitation de débit par adresse IP (`KEO_RATE_LIMIT`, 30 requêtes par minute par défaut) ; l'image Docker refuse de démarrer sans clé (`KEO_REQUIRE_AUTH=1`) ; le texte des requêtes n'est pas journalisé.
 - **Modèle d'IA (facultatif)** : en régime STANDARD seulement, l'explication peut être rédigée par Claude via l'API Messages d'Anthropic (SDK `anthropic`, modèle `claude-opus-5-5` par défaut, repli serveur en cas de refus). Le régime URGENCE reste toujours déterministe. Activation : `KEO_LLM=anthropic`, `KEO_LLM_DONNEES_AUTORISEES=1` (à ne poser qu'une fois l'AIPD signée, car le texte des requêtes part chez Anthropic) et la clé `ANTHROPIC_API_KEY` fournie par le gestionnaire de secrets de l'hébergeur. En cas d'erreur, la réponse par gabarit est rendue et la trace l'indique (`llm=REPLI gabarit (…)`).
-- **Limite importante** : le serveur n'est pas déployé (pas d'hébergeur choisi, pas d'URL publique, pas de HTTPS) et le rédacteur IA n'a été essayé qu'avec un faux serveur local, sans clé réelle.
+- **Limite importante** : le serveur en ligne est un pilote (Render et Hugging Face, HTTPS, clé Bearer), sans validation clinique, et le rédacteur IA n'a été essayé qu'avec un faux serveur local, sans clé réelle.
 
 **A2A n'est utile que** si plusieurs agents distincts doivent collaborer. Pour un usage individuel, il n'apporte rien : l'agent Copilot et les instructions suffisent.
 
