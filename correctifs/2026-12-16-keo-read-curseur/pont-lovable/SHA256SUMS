@@ -1,0 +1,5 @@
+c5fd9c04b77480e45b3971a809c06539e0b4f74feb3ce78bf0b60cad9573d4ff  src/lib/keo/core.ts
+3b9206b85e41f0b05b524de02ce8e0b6b6a45883772224fa672d44e2719d7d47  src/lib/keo/guard.server.ts
+5a71aa05e5021639cec9a6126ee14afcd1cc7b9dc17982268a46b12524cb6aba  src/lib/mcp/tools/keo_read.ts
+5ec812b842a050af782e569c0d5e249a8b3be25eb46ff3be069ad23364d52e5e  src/server.ts
+fedd5c959169ad69ef3559014df22ac759155f5b2e658e35c38c4be999fdc986  src/test/keo-read-curseur.test.ts

@@ -42,14 +42,17 @@ jobs:
       - name: Test de bout en bout
         working-directory: deploiement_A2A
         run: python3 test_global_e2e.py
+      - name: Équivalence avec le module de crise C3 (16 jeux enregistrés, jeu F)
+        working-directory: deploiement_A2A
+        run: node --version && python3 test_crise_c3.py
       - name: Image Docker du serveur A2A
         run: |
           docker build -f deploiement_A2A/Dockerfile -t keo-a2a .
           # Sans clé, l'image doit refuser de démarrer (KEO_REQUIRE_AUTH=1).
           if docker run --rm keo-a2a python -c "import server"; then echo "ERREUR : démarrage sans clé accepté"; exit 1; fi
           docker run -d --name keo-a2a -p 127.0.0.1:8080:8080 -e KEO_API_KEYS=cle-ci-factice keo-a2a
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/health && break; sleep 1; done
-          echo
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/health > health.json && break; sleep 1; done
+          python3 -c "import json; h=json.load(open('health.json')); print(h['crise_c3']); assert h['crise_c3']['conforme'] and h['maitre_conforme']"
           code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/execute -H 'Content-Type: application/json' -d '{"requete": "bonjour"}')
           test "$code" = "401" && echo "sans clé : 401"
           curl -fsS -X POST http://127.0.0.1:8080/execute -H 'Content-Type: application/json' \

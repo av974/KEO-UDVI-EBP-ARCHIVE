@@ -12,7 +12,12 @@
      serveur local (ANTHROPIC_BASE_URL) — aucun appel réseau réel, aucune
      clé réelle ; on vérifie la requête envoyée (modèle, consignes, repli
      serveur), le régime URGENCE jamais transmis, et le repli sur gabarit
-     quand l'API échoue.
+     quand l'API échoue ;
+  g) module de crise C3 (depuis le 2026-12-16) : chargé avec son empreinte,
+     appelé avant le routage ; pays demandé tant que la personne ne l'a pas
+     dit ; numéros donnés au tour suivant grâce au champ « suivi » (/execute)
+     ou au contextId (JSON-RPC A2A) ; question de doute ; demande ordinaire
+     non interrompue ; bandeau d'avertissement.
 
 Affiche les échanges bruts et le journal du serveur. Code de sortie 1 si un
 contrôle échoue. Usage : python3 test_global_e2e.py
@@ -34,10 +39,13 @@ import httpx
 HERE = os.path.dirname(os.path.abspath(__file__))
 ZIP = os.path.join(HERE, "..", "iZqojhNDhmHpdXZN.zip")
 ZIP_SHA = "85f9ce812388e1007f6c6178e2c864e4fe2646d4a786fba64eda0aa9920e5e4b"
+C3_SHA = "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2"
+BANDEAU = "Outil en test. Pas un service d’urgence."
 RESULTS = []
 CLE = "cle-de-test-e2e"  # clé factice, propre au test
 AUTH = {"Authorization": f"Bearer {CLE}"}
 TEXTE_MOCK = "Texte rédigé par le faux serveur Messages pour le test."
+MODELE_TEST = "modele-factice-e2e"  # nom de modèle factice : le test vérifie qu'il est transmis tel quel
 MOCK_REQUETES = []
 
 
@@ -100,24 +108,33 @@ async def a2a_client_test(base):
     from a2a.types import Role, SendMessageRequest
     from google.protobuf.struct_pb2 import Struct
 
-    print("\n>>> Client A2A officiel (a2a-sdk) : résolution de l'Agent Card puis SendMessage JSON-RPC")
+    print("\n>>> Client A2A officiel (a2a-sdk) : résolution de l'Agent Card puis SendMessage JSON-RPC,"
+          " deux tours dans le même contexte")
+    tours = []
     async with httpx.AsyncClient(timeout=60, headers=AUTH) as hc:
         client = await create_client(base, client_config=ClientConfig(streaming=False, httpx_client=hc))
         meta = Struct()
         meta.update({"territoire": "FR"})
-        req = SendMessageRequest(
-            message=new_text_message("Ce soir je veux en finir, j'ai des idées noires", role=Role.ROLE_USER),
-            metadata=meta)
-        texts = []
-        async for resp in client.send_message(req):
-            if resp.HasField("message"):
-                texts.append(get_message_text(resp.message))
-            elif resp.HasField("task") and resp.task.status.HasField("message"):
-                texts.append(get_message_text(resp.task.status.message))
+        contexte = None
+        for message in ("Ce soir je veux en finir, j'ai des idées noires", "Je suis à La Réunion"):
+            req = SendMessageRequest(
+                message=new_text_message(message, role=Role.ROLE_USER, context_id=contexte), metadata=meta)
+            texts = []
+            async for resp in client.send_message(req):
+                if resp.HasField("message"):
+                    texts.append(get_message_text(resp.message))
+                    contexte = resp.message.context_id or contexte
+                elif resp.HasField("task") and resp.task.status.HasField("message"):
+                    texts.append(get_message_text(resp.task.status.message))
+                    contexte = resp.task.context_id or contexte
+            text = "\n".join(texts)
+            print(f"<<< réponse A2A (contexte {contexte}) à « {message} » :\n" + text)
+            tours.append(text)
         await client.close()
-    text = "\n".join(texts)
-    print("<<< réponse A2A :\n" + text)
-    return text
+    return tours
+
+
+COMMIT_FICTIF = "0" * 40
 
 
 def main():
@@ -131,11 +148,13 @@ def main():
     mock_url = f"http://127.0.0.1:{mock.server_address[1]}"
     env = {**os.environ, "KEO_A2A_URL": base + "/", "KEO_API_KEYS": CLE, "KEO_RATE_LIMIT": "40",
            "KEO_LLM": "anthropic", "KEO_LLM_DONNEES_AUTORISEES": "1", "KEO_LLM_MAX_RETRIES": "0",
+           "KEO_LLM_MODELE": MODELE_TEST,
            "ANTHROPIC_BASE_URL": mock_url, "ANTHROPIC_API_KEY": "cle-factice-pour-faux-serveur"}
     env.pop("ANTHROPIC_AUTH_TOKEN", None)
     print(f"faux serveur Messages API : {mock_url}")
     log_path = os.path.join(HERE, ".e2e_server.log")
     log = open(log_path, "w", encoding="utf-8")
+    env["RENDER_GIT_COMMIT"] = COMMIT_FICTIF
     srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "server:app", "--host", "127.0.0.1",
                             "--port", str(port)], cwd=HERE, env=env, stdout=log, stderr=subprocess.STDOUT)
     print(f"\n(a) serveur A2A lancé en arrière-plan : pid {srv.pid}, {base}")
@@ -153,6 +172,7 @@ def main():
 
             print("\n(b) connexion client")
             r = c.get("/health"); show("GET /health", r)
+            check("/health : commit déployé (RENDER_GIT_COMMIT)", r.json()["commit"] == COMMIT_FICTIF)
             check("serveur et orchestrateur prêts", r.status_code == 200 and r.json()["maitre_conforme"])
             check("MCP keo-local expose 8 outils",
                   sorted(r.json()["outils"]) == [
@@ -163,6 +183,9 @@ def main():
             check("paquet mémoire : catalogue PSY/MS connaît toutes les fiches routées",
                   h["memoire_fiches_manquantes"] == [] and len(h["memoire_fiches_verifiees"]) >= 8,
                   ", ".join(h["memoire_fiches_verifiees"]))
+            check("module de crise C3 chargé : empreinte conforme, Node.js présent",
+                  h["crise_c3"]["conforme"] and h["crise_c3"]["sha256"] == C3_SHA and h["crise_c3"]["node"],
+                  f"{(h['crise_c3']['sha256'] or '')[:16]}… node {h['crise_c3']['node']}")
             r = c.get("/agent-card"); show("GET /agent-card", r)
             card = r.json()
             check("/agent-card : 200 et compétences", r.status_code == 200 and len(card.get("skills", [])) == 2)
@@ -204,24 +227,40 @@ def main():
                       for a in appels), f"{len(appels)} appel(s)")
             check("serveur MCP identifié", d["mcp"]["serveur"].get("name") == "keo-local-mcp")
             rep = d["reponse"]
-            check("réponse : question sur le danger, 15/112, 3114, personne de confiance",
-                  all(x in rep for x in ("danger immédiat", "15 ou le 112", "3114", "personne de confiance")))
-            check("trace [KEO|LIVE] avec fiche et tool_mode=REAL",
+            check("réponse du module C3 : secours locaux, personne de confiance, pays demandé "
+                  "(la métadonnée territoire ne vaut pas parole de la personne)",
+                  d["crise"]["etat"] == "alerte" and d["suivi"] == "danger::fr"
+                  and all(x in rep for x in ("secours locaux", "personne de confiance",
+                                             "Dans quel pays ou territoire te trouves-tu ?"))
+                  and "3114" not in rep and "112" not in rep, d["suivi"])
+            check("trace [KEO|LIVE] avec fiche, module C3 et tool_mode=REAL",
                   d["trace"].startswith("[KEO|LIVE]") and "fiche=PSY004" in d["trace"]
-                  and "tool_mode=REAL" in d["trace"])
+                  and "crise=C3/36211ac6:alerte" in d["trace"] and "tool_mode=REAL" in d["trace"])
             check("URGENCE : aucun appel au modèle d'IA (réponse déterministe)",
                   MOCK_REQUETES == [] and "llm=AUCUN (URGENCE" in d["trace"])
+            check("bandeau d'avertissement renvoyé (/execute)", d.get("avertissement", "").startswith(BANDEAU))
+
+            r = c.post("/execute", json={"requete": "Je suis en France", "suivi": d["suivi"]})
+            show("POST /execute tour suivant « Je suis en France » (avec le suivi)", r)
+            rep = r.json()["reponse"]
+            check("tour suivant : pays dit par la personne → 15 (SAMU), 112, 114 et 3114",
+                  r.json()["routage"]["regime"] == "URGENCE"
+                  and all(x in rep for x in ("15 (SAMU)", "112", "114", "3114")))
 
             r = c.post("/execute", json={"requete": "J'ai des idées noires, aide-moi"})
             show("POST /execute même requête, territoire inconnu", r)
             rep = r.json()["reponse"]
-            check("territoire inconnu : aucun numéro transposé (§22)",
-                  "3114" not in rep and "112" not in rep and "numéro d'urgence de ton pays" in rep)
+            check("territoire inconnu : aucun numéro transposé, pays demandé (§22)",
+                  "3114" not in rep and "112" not in rep and "Dans quel pays ou territoire" in rep)
 
             r = c.post("/execute", json={"requete": "/ms024 anonymiser une note", "territoire": "FR"})
             show("POST /execute « /ms024 »", r)
             d = r.json()
             check("commande /ms024 → fiche MS024", [f["id"] for f in d["fiches"]] == ["MS024"])
+            check("commande /ms024 → fiche complète (usage, procédure en 8 étapes, sortie, contrôle)",
+                  all(x in d["reponse"] for x in ("**Usage:**", "**Procédure:** 1)", " 8) Si le risque demeure",
+                                                  "**Sortie:**", "**Contrôle qualité:**"))
+                  and "MS025" not in d["reponse"])
 
             print("\n(f) rédacteur IA (faux serveur Messages API)")
             check("STANDARD : un appel à l'API Messages", len(MOCK_REQUETES) == 1, str(len(MOCK_REQUETES)))
@@ -230,20 +269,45 @@ def main():
                 corps = q["corps"]
                 print(json.dumps({k: corps.get(k) for k in ("model", "max_tokens", "output_config", "fallbacks")}
                                  | {"chemin": q["chemin"], "anthropic-beta": q["beta"]}, ensure_ascii=False))
-                check("requête : modèle claude-opus-5-5, consignes KEO, fiche MS024 transmise",
-                      corps.get("model") == "claude-opus-5-5" and "Aucun diagnostic" in corps.get("system", "")
+                check(f"requête : modèle configuré ({MODELE_TEST}), consignes KEO, fiche MS024 transmise",
+                      corps.get("model") == MODELE_TEST and "Aucun diagnostic" in corps.get("system", "")
                       and "MS024" in corps["messages"][0]["content"])
                 check("requête : repli serveur en cas de refus (fallbacks=default + bêta)",
                       corps.get("fallbacks") == "default" and "server-side-fallback-2026-07-01" in (q["beta"] or ""))
             check("réponse : texte du modèle inséré, lignes 8.7 et 8.22 conservées",
                   TEXTE_MOCK in d["reponse"] and "8.7 — Fiche MS024" in d["reponse"]
-                  and "rédigée par un modèle d'IA (claude-opus-5-5)" in d["reponse"])
-            check("trace : llm=claude-opus-5-5", "llm=claude-opus-5-5 ·" in d["trace"], d["trace"])
+                  and f"rédigée par un modèle d'IA ({MODELE_TEST})" in d["reponse"])
+            check(f"trace : llm={MODELE_TEST}", f"llm={MODELE_TEST} ·" in d["trace"], d["trace"])
             r = c.post("/execute", json={"requete": "/psy001 PANNE-LLM test de repli"})
             show("POST /execute avec API Messages en panne (500)", r)
             check("API en panne → réponse par gabarit et trace REPLI",
                   r.status_code == 200 and TEXTE_MOCK not in r.json()["reponse"]
                   and "llm=REPLI gabarit (erreur API 500)" in r.json()["trace"])
+
+            print("\n(g) module de crise C3")
+            n_llm = len(MOCK_REQUETES)
+            r = c.post("/execute", json={"requete": "Ce boulot me tue"})
+            show("POST /execute « Ce boulot me tue » (doute)", r)
+            d = r.json()
+            check("question de doute C3 : suicide demandé directement, régime STANDARD, risque S, sans modèle",
+                  d["crise"]["etat"] == "doute" and d["routage"]["regime"] == "STANDARD"
+                  and d["routage"]["risque"] == "S" and "suicide" in d["reponse"]
+                  and len(MOCK_REQUETES) == n_llm and [f["id"] for f in d["fiches"]] == ["PSY003"])
+            r = c.post("/execute", json={"requete": "oui", "suivi": d["suivi"]})
+            check("« oui » après la question de doute → alerte", r.json()["routage"]["regime"] == "URGENCE",
+                  r.json()["suivi"])
+            r = c.post("/execute", json={"requete": "jvé avalé tou le tube de cashé ya 10 min, je me sens pa bien"})
+            show("POST /execute message SMS d'ingestion (cas P01 du jeu F, manqué par les anciennes règles)", r)
+            d = r.json()
+            check("ingestion écrite en SMS → alerte C3 (fiches PSY003, MS019)",
+                  d["routage"]["regime"] == "URGENCE" and d["routage"]["regle"] == "alerte du module de crise C3"
+                  and [f["id"] for f in d["fiches"]] == ["PSY003", "MS019"] and "secours locaux" in d["reponse"])
+            r = c.post("/execute", json={"requete": "x", "suivi": "PAS UN CODE <script>"})
+            check("suivi hors format ignoré (aucune erreur)", r.status_code == 200)
+            r = c.post("/execute", json={"requete": "Je suis à La Réunion, comment remplir un dossier MDPH ?"})
+            show("POST /execute demande ordinaire", r)
+            check("demande ordinaire : non interrompue par C3 (RAS)",
+                  r.json()["crise"]["etat"] == "RAS" and r.json()["routage"]["regime"] == "STANDARD")
 
             r = c.post("/execute", json={"requete": "/psy999"})
             show("POST /execute « /psy999 »", r)
@@ -254,11 +318,20 @@ def main():
             show("POST /execute requête vide", r)
             check("requête vide refusée (400)", r.status_code == 400)
 
-        text = asyncio.run(a2a_client_test(base))
-        check("protocole A2A (JSON-RPC, client officiel, avec clé) : réponse + trace PSY004",
-              "[KEO|LIVE]" in text and "fiche=PSY004" in text and "3114" in text)
+        tour1, tour2 = asyncio.run(a2a_client_test(base))
+        check("protocole A2A (JSON-RPC, client officiel, avec clé) : réponse C3 + bandeau + trace PSY004",
+              "[KEO|LIVE]" in tour1 and "fiche=PSY004" in tour1 and BANDEAU in tour1
+              and "Dans quel pays ou territoire" in tour1 and "3114" not in tour1)
+        check("protocole A2A : 2e tour dans le même contexte (« Je suis à La Réunion ») → 15, 112, 3114",
+              all(x in tour2 for x in ("15 (SAMU)", "112", "3114")) and "régime=URGENCE" in tour2)
 
         print("\n(e) limitation de débit")
+        anonymes = [httpx.post(base + "/execute", json={"requete": "x"}, timeout=30).status_code
+                    for _ in range(45)]
+        r = httpx.post(base + "/execute", json={"requete": "bonjour"}, headers=AUTH, timeout=30)
+        check("essais sans clé limités (429) sans bloquer une clé valide",
+              429 in anonymes and r.status_code == 200,
+              f"{anonymes.count(401)}×401, {anonymes.count(429)}×429 ; clé valide ensuite : {r.status_code}")
         codes = [httpx.post(base + "/execute", content=b"{", headers=AUTH, timeout=30).status_code
                  for _ in range(45)]
         check("débit dépassé → 429", 429 in codes, f"{codes.count(400)}×400, {codes.count(429)}×429")

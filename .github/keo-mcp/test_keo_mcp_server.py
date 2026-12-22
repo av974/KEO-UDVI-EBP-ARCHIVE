@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests de lecture MCP KEO, sans dépendance externe."""
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -115,6 +116,129 @@ class TargetedToolsTest(unittest.TestCase):
             with self.subTest(expected=expected), mock.patch.object(verifier, "check") as check:
                 verifier.check_master_dimensions(data)
                 self.assertEqual([call.args[1] for call in check.call_args_list], expected)
+
+
+class KeoReadCursorTest(unittest.TestCase):
+    """keo_read par cursor/nextCursor (2026-12-16), sans changer la lecture par offset."""
+    MASTER_SHA = "859b4e1110a772dba8bbac5143b9f026b3bb18c0c3f782a3e56727a97227e162"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = server._zip_bytes(server.MASTER_PATH)
+        cls.text = cls.raw.decode("utf-8")
+
+    @staticmethod
+    def rpc(args):
+        """tools/call comme un client MCP : (texte, None) ou (None, erreur -32602)."""
+        msg = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+               "params": {"name": "keo_read", "arguments": args}}
+        try:
+            res = server.handle(msg)
+        except server.InvalidParams as e:
+            return None, e
+        assert not res["isError"], res
+        return res["content"][0]["text"], None
+
+    @staticmethod
+    def decouper(text):
+        """(début, fin, nextCursor, tranche exacte) d'une réponse."""
+        head, _, body = text.partition("\n")
+        m = re.fullmatch(r"\[(.+) \| caractères (\d+)-(\d+) sur (\d+) \| nextCursor=(\S+) .*\]", head)
+        debut, fin, cur = int(m.group(2)), int(m.group(3)), m.group(5)
+        if cur == "null":
+            return debut, fin, None, body
+        suffixe = f"\n[suite : offset={fin}]"
+        assert body.endswith(suffixe)
+        return debut, fin, cur, body[:-len(suffixe)]
+
+    def lire_par_curseur(self, premier):
+        parts, args, appels = [], dict(premier), 0
+        while True:
+            text, err = self.rpc(args)
+            self.assertIsNone(err)
+            appels += 1
+            _, _, cur, tranche = self.decouper(text)
+            parts.append(tranche)
+            if cur is None:
+                return "".join(parts), appels
+            args = {"path": premier["path"], "cursor": cur}
+
+    def test_sans_cursor_premier_segment_et_suffixe_inchanges(self):
+        text, _ = self.rpc({"path": server.MASTER_PATH})
+        self.assertTrue(text.startswith(f"[{server.MASTER_PATH} | caractères 0-60000 sur {len(self.text)} | "))
+        self.assertTrue(text.endswith("\n[suite : offset=60000]"))
+        self.assertEqual(self.decouper(text)[3], self.text[:60000])
+
+    def test_suivre_nextCursor_reconstitue_le_maitre_octet_pour_octet(self):
+        for premier, appels_attendus in (({"path": server.MASTER_PATH}, 4),
+                                         ({"path": server.MASTER_PATH, "limit": 7000}, 26)):
+            with self.subTest(premier=premier):
+                lu, appels = self.lire_par_curseur(premier)
+                self.assertEqual(appels, appels_attendus)
+                self.assertEqual(hashlib.sha256(lu.encode("utf-8")).hexdigest(), self.MASTER_SHA)
+                self.assertEqual(lu.encode("utf-8"), self.raw)
+
+    def test_lecture_par_offset_toujours_valide(self):
+        parts, off = [], 0
+        while True:
+            text, err = self.rpc({"path": server.MASTER_PATH, "offset": off})
+            self.assertIsNone(err)
+            debut, fin, cur, tranche = self.decouper(text)
+            self.assertEqual(debut, off)
+            parts.append(tranche)
+            if cur is None:
+                break
+            off = fin
+        self.assertEqual("".join(parts), self.text)
+
+    def test_cursor_vide_vaut_premier_appel(self):
+        self.assertEqual(self.rpc({"path": server.MASTER_PATH, "cursor": ""})[0],
+                         self.rpc({"path": server.MASTER_PATH})[0])
+
+    def test_parametres_invalides_donnent_32602(self):
+        autre = "keo-memoire-knowledge-connaissances.zip/keo-memoire-knowledge-connaissances/knowledge/ps-ms-catalog.md"
+        cas = {
+            "format": {"cursor": "pas-un-curseur"},
+            "base64 illisible": {"cursor": "k1!!!!"},
+            "contenu inconnu": {"cursor": "k1" + "eC55Lno"},
+            "autre fichier": {"cursor": server._cursor_encode(autre, 100, 100)},
+            "hors limites": {"cursor": server._cursor_encode(server.MASTER_PATH, len(self.text), 100)},
+            "limit nulle dans le curseur": {"cursor": server._cursor_encode(server.MASTER_PATH, 10, 0)},
+            "offset et cursor": {"cursor": server._cursor_encode(server.MASTER_PATH, 10, 100), "offset": 5},
+            "offset négatif": {"offset": -1},
+            "limit nulle": {"limit": 0},
+            "cursor nombre": {"cursor": 0},
+            "cursor liste": {"cursor": []},
+        }
+        for nom, args in cas.items():
+            with self.subTest(cas=nom):
+                text, err = self.rpc({"path": server.MASTER_PATH, **args})
+                self.assertIsNone(text)
+                self.assertIn("[BLOQUÉ]", str(err))
+
+    def test_erreur_32602_par_le_protocole_stdio(self):
+        appels = [
+            {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+             "params": {"name": "keo_read", "arguments": {"path": server.MASTER_PATH, "cursor": "k1AAAA"}}},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+             "params": {"name": "keo_read", "arguments": {"path": server.MASTER_PATH, "limit": 5}}},
+        ]
+        proc = subprocess.run([sys.executable, "-I", str(SERVER)],
+                              input="\n".join(json.dumps(c) for c in appels) + "\n",
+                              capture_output=True, text=True, check=True)
+        r1, r2 = [json.loads(line) for line in proc.stdout.splitlines()]
+        self.assertEqual(r1["error"]["code"], -32602)
+        self.assertNotIn("result", r1)
+        self.assertFalse(r2["result"]["isError"])
+        self.assertIn("nextCursor=k1", r2["result"]["content"][0]["text"].partition("\n")[0])
+
+    def test_schema_declare_cursor_et_nextCursor(self):
+        outil = next(t for t in server.TOOLS if t["name"] == "keo_read")
+        self.assertEqual(set(outil["inputSchema"]["properties"]), {"path", "offset", "limit", "cursor"})
+        self.assertRegex("", outil["inputSchema"]["properties"]["cursor"]["pattern"])
+        self.assertRegex(server._cursor_encode(server.MASTER_PATH, 1, 1),
+                         outil["inputSchema"]["properties"]["cursor"]["pattern"])
+        self.assertIn("nextCursor", outil["description"])
 
 
 if __name__ == "__main__":

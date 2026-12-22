@@ -1,0 +1,121 @@
+# Correctif keo_read (curseur) — pont « KEO Knowledge Bridge » : application, publication, essai en ligne
+# Date : 2026-12-17, heures UTC. Mode : MONO_IA. Sorties d'outils recopiées sans retouche ;
+# les blocs marqués « relevé » résument une réponse d'outil reçue dans la conversation.
+
+== 1. Application par l'agent Lovable (relevé : list_messages, list_edits, get_diff)
+00:31:44  message reçu par l'agent : partie « à envoyer » de pont-lovable/message-pour-lovable.md
+          (l'outil d'envoi a dépassé son délai de 60 s ; message retrouvé dans l'historique, non renvoyé)
+00:33:26  agent terminé ; commit 154959b620dec21e031c7634d3b94223619a108f « Corrigé pagination MCP Keo_read »
+          Files changed (6):
+          - .lovable/mcp/manifest.json (edit, +6/-1)
+          - src/lib/keo/core.ts (edit, +79/-12)
+          - src/lib/keo/guard.server.ts (edit, +23/-0)
+          - src/lib/mcp/tools/keo_read.ts (edit, +4/-1)
+          - src/server.ts (edit, +4/-1)
+          - src/test/keo-read-curseur.test.ts (new, +163/-0)
+          [RAPPORTÉ — NON REPRODUIT] selon l'agent : « vitest run --maxWorkers=2 », code de sortie 0,
+          « Test Files 4 passed (4) », « Tests 44 passed (44) », dont « keo-read-curseur.test.ts (21 tests) » ; « build OK ».
+
+== 2. Fichiers du commit 154959b, lus un par un (read_source_code_file), contrôlés ici
+$ date -u +%H:%M:%S ; sha256sum -c pont-lovable/SHA256SUMS
+00:54:07
+src/lib/keo/core.ts: OK
+src/lib/keo/guard.server.ts: OK
+src/lib/mcp/tools/keo_read.ts: OK
+src/server.ts: OK
+src/test/keo-read-curseur.test.ts: OK
+$ cmp avec pont-lovable/fichiers-corriges/
+identique octet pour octet : src/lib/keo/core.ts
+identique octet pour octet : src/lib/keo/guard.server.ts
+identique octet pour octet : src/lib/mcp/tools/keo_read.ts
+identique octet pour octet : src/server.ts
+identique octet pour octet : src/test/keo-read-curseur.test.ts
+Conséquence : les essais locaux de RESULTATS_ESSAIS_LOCAUX_PONT_2026-12-16.log portent sur ces fichiers exacts.
+
+Manifeste MCP régénéré par le plugin (relevé : get_diff .lovable/mcp/manifest.json) :
+  keo_read.description → « Lit un fichier texte du ZIP KEO, par tranches. … jusqu'à nextCursor=null. »
+  keo_read.inputSchema.properties.cursor → description « nextCursor de la réponse précédente, tel quel. Pas avec offset. »,
+                                           type string, pattern ^(k1[A-Za-z0-9_-]{4,80})?$
+
+== 3. Publication (relevé : deploy_project, get_project)
+≈00:38  deploy_project → status pending (déploiement asynchrone)
+≈00:45  get_project → is_published true ; latest_commit_sha 154959b620dec21e031c7634d3b94223619a108f
+00:45:25  essai direct de l'adresse publiée depuis cette session : refus du proxy réseau (403, hôte non autorisé) [BLOQUÉ]
+≈00:49  hôte de l'adresse publiée ajouté à l'environnement de la session, avec l'accord de l'utilisateur
+00:50:10  GET / sur l'adresse publiée → HTTP 200
+
+== 4. Essai en ligne par JSON-RPC brut : python3 -I essais-en-ligne/test_en_ligne.py <adresse publiée>/mcp <dossier> --long
+# Essai en ligne keo_read — début 2026-12-17 00:50:13 UTC ; protocole 2025-06-18
+T01 | 00:50:14 | tools/list | HTTP 200 ; 8 outils ; cursor={"description": "nextCursor de la réponse précédente, tel quel. Pas avec offset.", "type": "string", "pattern": "^(k1[A- | OK
+T02 | 00:50:14 | schémas keo_list / keo_search | keo_list=['contains'] ; keo_search=['query', 'path_contains', 'max_results'] | OK
+T03 | 00:50:18 | premier appel sans cursor | HTTP 200 ; en-tête :  caractères 0-60000 sur 180648 | nextCursor=k1NjAwMDAuNjAwMDAuODQyYTUzZGQ (ou offset=60000)] | OK
+T04 | 00:50:30 | chaîne nextCursor jusqu'à null | 4 appels ; tranches [(0, 60000), (60000, 120000), (120000, 180000), (180000, 180648)] ; SHA-256 concaténation 859b4e1110a772db… = maître | OK
+T05 | 00:50:30 | pas de tranche répétée | débuts distincts : [0, 60000, 120000, 180000] | OK
+T06 | 00:50:33 | curseur Python valide10 accepté | HTTP 200 ;  caractères 10-110 sur 180648 | nextCursor=k1MTEwLjEwMC44NDJhNTNkZA (ou offset=110)] | OK
+T07 | 00:50:37 | offset=60000 (ancien usage) = 2e tranche de la chaîne | HTTP 200 ; 60200 caractères ; identique au 2e appel par curseur : True | OK
+T08 | 00:50:40 | cursor invalide : format | HTTP 200 ; error={"code": -32602, "message": "Invalid params: [BLOQUÉ] cursor invalide : format inconnu"} | OK
+T09 | 00:50:43 | cursor invalide : autre-fichier | HTTP 200 ; error={"code": -32602, "message": "Invalid params: [BLOQUÉ] cursor invalide : il appartient à un autre fichier"} | OK
+T10 | 00:50:46 | cursor invalide : hors-limites | HTTP 200 ; error={"code": -32602, "message": "Invalid params: [BLOQUÉ] cursor invalide : hors limites"} | OK
+T11 | 00:50:50 | cursor invalide : offset-et-cursor | HTTP 200 ; error={"code": -32602, "message": "Invalid params: [BLOQUÉ] offset et cursor ne vont pas ensemble : renvoyer nextCursor seul"} | OK
+     keo_status : HTTP 200 ; isError=False ; SHA-256 de la sortie ec7481fa9efc3a1967e56ce9fe4034e5572ff32b7800dfc33fd26ef20533855c ; 1re ligne : Source : KEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md
+     keo_list : HTTP 200 ; isError=False ; SHA-256 de la sortie 7141436f79128105c6270f2c4915e9ebd9402398940ba97a158e8bcb41f58d04 ; 1re ligne : 1 fichier(s) [RÉEL NATIF]
+     keo_search : HTTP 200 ; isError=False ; SHA-256 de la sortie f81bfbab8cb0d82ab3c03558173bf16fd0dad1fadfd3719b3f2e33a1ed11a8f8 ; 1re ligne : 17 occurrence(s) de « MS024 » [RÉEL NATIF] — 3 affichée(s), augmenter max_results ou filtrer path_contains
+T12 | 00:51:00 | keo_status | version et empreintes du maître présentes | OK
+T13 | 00:51:00 | keo_list | 1 fichier(s) [RÉEL NATIF] | OK
+T14 | 00:51:00 | keo_search | 17 occurrence(s) de « MS024 » [RÉEL NATIF] — 3 affichée(s), augmenter max_results ou filtrer path_contains | OK
+T15 | 00:52:27 | chaîne longue limit=7000 | 26 appels ; SHA-256 859b4e1110a772db… = maître | OK
+BILAN : 15/15 contrôles réussis — SUCCÈS ; 40 requêtes ; fin 00:52:27 UTC
+
+Schéma de keo_read publié (tools/list, réponse brute) :
+{
+ "description": "Lit un fichier texte du ZIP KEO, par tranches. Chemin au format '<zip-interne>.zip/<chemin>' tel que donné par keo_list. La première ligne de chaque réponse donne nextCursor : le renvoyer tel quel dans cursor pour lire la tranche suivante, jusqu'à nextCursor=null.",
+ "inputSchema": {
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+   "path": {
+    "type": "string"
+   },
+   "offset": {
+    "description": "Premier caractère (défaut 0).",
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 9007199254740991
+   },
+   "limit": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 60000
+   },
+   "cursor": {
+    "description": "nextCursor de la réponse précédente, tel quel. Pas avec offset.",
+    "type": "string",
+    "pattern": "^(k1[A-Za-z0-9_-]{4,80})?$"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "additionalProperties": false
+ }
+}
+
+== 5. Comparaison avec le serveur local Python : python3 -I essais-en-ligne/reference_python.py <dépôt> <dossier>
+keo_read sans cursor                 SHA-256 Python e1d8839c1bdeb244936961718a05f14bf1c534eeb8a6f40d92496e5baeb1cb8c  en ligne e1d8839c1bdeb244936961718a05f14bf1c534eeb8a6f40d92496e5baeb1cb8c  identiques
+keo_read offset=60000                SHA-256 Python 93df70d3e21aec2bf48c85a2dac736c1c0777f8be29def47683238204d87b17a  en ligne 93df70d3e21aec2bf48c85a2dac736c1c0777f8be29def47683238204d87b17a  identiques
+keo_read cursor valide10             SHA-256 Python 66be914cd1799f3522d243f9f97a075799377c0547f1b921022486e1a0f5de71  en ligne 66be914cd1799f3522d243f9f97a075799377c0547f1b921022486e1a0f5de71  identiques
+keo_status                           SHA-256 Python ec7481fa9efc3a1967e56ce9fe4034e5572ff32b7800dfc33fd26ef20533855c  en ligne ec7481fa9efc3a1967e56ce9fe4034e5572ff32b7800dfc33fd26ef20533855c  identiques
+keo_list contains=keo-udvi-ebp.md    SHA-256 Python 7141436f79128105c6270f2c4915e9ebd9402398940ba97a158e8bcb41f58d04  en ligne 7141436f79128105c6270f2c4915e9ebd9402398940ba97a158e8bcb41f58d04  identiques
+keo_search MS024 max_results=3       SHA-256 Python f81bfbab8cb0d82ab3c03558173bf16fd0dad1fadfd3719b3f2e33a1ed11a8f8  en ligne f81bfbab8cb0d82ab3c03558173bf16fd0dad1fadfd3719b3f2e33a1ed11a8f8  identiques
+6/6 sorties identiques au serveur local Python
+
+== 6. Connecteur claude.ai « KEO Knowledge Bridge » (relevé : appels d'outils dans la conversation)
+≈00:45  keo_read path=<maître> limit=200 → « [… | caractères 0-200 sur 180648] » : ancien format, sans nextCursor
+        (publication pas encore active à ce moment : INTERPRÉTATION, le même appel donne le nouveau format plus tard)
+≈00:48  keo_status ; keo_list contains=keo-udvi-ebp.md ; keo_search MS024 max_results=3 :
+        sorties comparées à l'œil avec celles du serveur Python : identiques (version servie à ce moment : non déterminée)
+≈00:53  keo_read path=<maître> limit=200 → « [… | caractères 0-200 sur 180648 | nextCursor=k1MjAwLjIwMC44NDJhNTNkZA (ou offset=200)] »
+        keo_read cursor=k1MjAwLjIwMC44NDJhNTNkZA → « [… | caractères 200-400 sur 180648 | nextCursor=k1NDAwLjIwMC44NDJhNTNkZA (ou offset=400)] »
+        keo_read cursor=k1MTAwLjEwMC4xNWYzYTY3ZQ (autre fichier) → erreur « Invalid params: [BLOQUÉ] cursor invalide : il appartient à un autre fichier »
+        Le schéma de keo_read vu par ce client reste l'ancien, sans cursor (chargé avant la publication : INTERPRÉTATION) ;
+        l'argument cursor est quand même transmis et appliqué.

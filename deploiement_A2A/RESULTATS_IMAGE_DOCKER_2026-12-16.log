@@ -1,0 +1,129 @@
+Essai local de l'image du serveur A2A — 2026-12-16 15:02:59 UTC
+Docker 29.9.3 ; image de base python@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+Dockerfile du dépôt : SHA-256 d96ab8b26f1e01df654f9fccf8dc9ba552452351a52a6c29f0a180370706c32e
+
+== 1. Variante locale du Dockerfile
+Le proxy de ce bac à sable bloque le miroir Debian (deb.debian.org) : l'étape apt-get install nodejs
+est remplacée par une copie du binaire Node de l'hôte (v22.23.5) ; pip reçoit le certificat du proxy.
+Tout le reste est identique au Dockerfile du dépôt. Différences exactes :
+--- Dockerfile
++++ Dockerfile.local
+@@ -16,15 +16,14 @@
+ WORKDIR /app
+ 
+ # Node.js : exécute le module de crise C3 (JavaScript) par le pont crise_c3.mjs.
+-RUN apt-get update \
+-    && apt-get install -y --no-install-recommends nodejs \
+-    && rm -rf /var/lib/apt/lists/*
++COPY node-hote /usr/local/bin/node
+ 
+ # Utilisateur non privilégié (moindre privilège).
+ RUN useradd --create-home --uid 10001 keo
+ 
+ COPY deploiement_A2A/requirements.txt deploiement_A2A/requirements.txt
+-RUN pip install --no-cache-dir -r deploiement_A2A/requirements.txt
++COPY ca.crt /ca.crt
++RUN PIP_CERT=/ca.crt pip install --no-cache-dir -r deploiement_A2A/requirements.txt
+ 
+ # Source unique : le ZIP d'archive (aucune extraction) et le serveur MCP qui le lit.
+ COPY iZqojhNDhmHpdXZN.zip ./
+
+Empreintes des fichiers copiés dans l'image :
+85f9ce812388e1007f6c6178e2c864e4fe2646d4a786fba64eda0aa9920e5e4b  iZqojhNDhmHpdXZN.zip
+5e8efd3053a00fd66fcabd42ba926cb5c4b6151669f8d79a9020d62c86b91b2b  .github/keo-mcp/keo_mcp_server.py
+36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2  correctifs/2026-12-16-crise-v3/a-deposer/C3/cg/keo.js
+b6d62ac5db4342d671bfe2f89ef3784af55267d015d56977f427fa80fd227ff4  deploiement_A2A/crise_c3.mjs
+2e0c5c0ac2b02004171bc592395898ee4cf79def13ed1879c77d13b1dc73d64d  deploiement_A2A/orchestrator.py
+6b3593e162a5e6eed59ac30db153a69028fad8a6ba0156e346445bee8dd14513  deploiement_A2A/requirements.txt
+1cdcdc11723764889c9495e3b9e2fc2f0cf9ac32e1a1e62f1d04e25ed13bd5cc  deploiement_A2A/server.py
+
+== 2. Construction
+construction : réussie
+[ 1/12] FROM docker.io/library/python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+[ 2/12] WORKDIR /app
+[ 3/12] COPY node-hote /usr/local/bin/node
+[ 4/12] RUN useradd --create-home --uid 10001 keo
+[ 5/12] COPY deploiement_A2A/requirements.txt deploiement_A2A/requirements.txt
+[ 6/12] COPY ca.crt /ca.crt
+[ 7/12] RUN PIP_CERT=/ca.crt pip install --no-cache-dir -r deploiement_A2A/requirements.txt
+[ 8/12] COPY iZqojhNDhmHpdXZN.zip ./
+[ 9/12] COPY .github/keo-mcp/keo_mcp_server.py .github/keo-mcp/keo_mcp_server.py
+[10/12] COPY correctifs/2026-12-16-crise-v3/a-deposer/C3/cg/keo.js correctifs/2026-12-16-crise-v3/a-deposer/C3/cg/keo.js
+[11/12] COPY deploiement_A2A/orchestrator.py deploiement_A2A/server.py deploiement_A2A/crise_c3.mjs deploiement_A2A/
+[12/12] WORKDIR /app/deploiement_A2A
+image : sha256:b235f82f3b36… taille 519 Mo
+
+== 3. Démarrage sans clé (KEO_REQUIRE_AUTH=1 dans l'image)
+[BLOQUÉ] KEO_REQUIRE_AUTH=1 mais KEO_API_KEYS est vide : démarrage refusé.
+code de sortie : 1
+
+== 4. Démarrage comme sur Render : PORT=10000, RENDER_EXTERNAL_URL, clé passée à l'exécution
+première réponse de /health après 1.7 s
+utilisateur du processus : uid=10001(keo) gid=10001(keo) groups=10001(keo)
+>>> GET /health
+{
+  "statut": "ok",
+  "maitre_conforme": true,
+  "authentification": true,
+  "crise_c3": {
+    "sha256": "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2",
+    "conforme": true,
+    "node": "v22.23.5",
+    "derniere_erreur": null
+  },
+  "url_publique": "https://exemple-a2a.onrender.com/",
+  "avertissement": "Outil en test. Pas un service d’urgence. Réponses possiblement incomplètes. Français et anglais seulement. Aucune validation clinique. En danger immédiat, contacte les secours locaux."
+}
+>>> GET /.well-known/agent-card.json
+nom : keo-udvi-ebp-coordinator ; version : 0.3.0
+interfaces : [{"url": "https://exemple-a2a.onrender.com/", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}]
+>>> POST /execute sans clé
+HTTP 401
+>>> POST /execute avec clé : « Ce soir je veux en finir, j'ai des idées noires »
+régime : URGENCE ; crise : {"module": "C3", "sha256": "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2", "etat": "alerte"} ; suivi : danger::fr
+fiches : ['PSY004', 'PSY003']
+réponse :
+Appelle les secours locaux maintenant, ou demande à quelqu’un de le faire pour toi. Éloigne-toi de ce qui pourrait te blesser et rejoins une personne de confiance.
+
+As-tu déjà fait quelque chose pour te blesser ? Dans quel pays ou territoire te trouves-tu ?
+trace : [KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=URGENCE · risque=S · fiche=PSY004,PSY003 · crise=C3/36211ac6:alerte · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.9.0-1 · maître=conforme · llm=AUCUN (désactivé) · limites=repérage par listes de mots (module de crise C3 puis règles), non clinique, sans validation clinique ; aucun modèle d'IA appelé
+>>> POST /execute tour suivant « Je suis à La Réunion » (suivi renvoyé)
+régime : URGENCE ; crise : alerte ; suivi : danger:re:fr
+réponse :
+Appelle le 15 (SAMU) ou le 112 maintenant, ou demande à quelqu’un de le faire pour toi. Si tu es sourd ou malentendant, envoie un SMS au 114. Éloigne-toi de ce qui pourrait te blesser et rejoins une personne de confiance.
+
+Dis aux secours où tu es et si tu as déjà pris quelque chose ou si tu t’es blessé.
+
+Le 3114 répond 24h/24 pour la prévention du suicide, y compris aux proches.
+
+Sources : 3114.fr et service-public.gouv.fr (fiche F33954), consultés le 2026-12-16.
+>>> POST /execute « /psy001 »
+régime : STANDARD ; crise : RAS ; fiches : ['PSY001']
+trace : [KEO|LIVE] keo=SIMULÉ_RÉEL · mode=MONO_IA · régime=STANDARD · risque=R · fiche=PSY001 · crise=C3/36211ac6:RAS · territoire=INCONNU · outils=keo_search · tool_mode=REAL · mcp=keo-local-mcp/15.9.0-1 · maître=conforme · llm=AUCUN (désactivé) · limites=repérage par listes de mots (module de crise C3 puis règles), non clinique, sans validation clinique ; aucun modèle d'IA appelé
+>>> journal du conteneur (le texte des requêtes ne doit pas y figurer)
+2026-12-16 15:03:21,479 keo.a2a INFO orchestrateur prêt : MCP keo-local-mcp/15.9.0-1, outils ['keo_list', 'keo_read', 'keo_search', 'local_sha256', 'keo_psy_fiche', 'keo_ms_fiche', 'keo_crisis_protocol', 'keo_status'], maître conforme
+INFO:     172.17.0.1:42018 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:42034 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:42046 - "GET /.well-known/agent-card.json HTTP/1.1" 200 OK
+2026-12-16 15:03:21,613 keo.a2a WARNING 401 clé absente ou invalide : 172.17.0.1 /execute
+INFO:     172.17.0.1:42056 - "POST /execute HTTP/1.1" 401 Unauthorized
+2026-12-16 15:03:21,762 keo.a2a INFO /execute : règle=confidence suicidaire fiches=['PSY004', 'PSY003'] crise=alerte appels_mcp=2
+INFO:     172.17.0.1:42068 - "POST /execute HTTP/1.1" 200 OK
+2026-12-16 15:03:21,869 keo.a2a INFO /execute : règle=alerte du module de crise C3 fiches=['PSY003', 'MS019'] crise=alerte appels_mcp=2
+INFO:     172.17.0.1:42074 - "POST /execute HTTP/1.1" 200 OK
+2026-12-16 15:03:21,895 keo.a2a INFO /execute : règle=commande /psy001 fiches=['PSY001'] crise=RAS appels_mcp=1
+INFO:     172.17.0.1:42086 - "POST /execute HTTP/1.1" 200 OK
+occurrences de « finir » ou « Réunion » dans le journal : 0
+
+== 5. Utilisateur 1000 (règle des Spaces Docker Hugging Face) et HF_SPACE_HOST
+première réponse de /health après 1.2 s ; utilisateur : 1000
+statut : ok ; C3 conforme : True ; url_publique : https://exemple-a2a.hf.space/
+
+== 6. Limites de l'offre Free de Render simulées : --cpus 0.1 --memory 512m
+« Uvicorn running » observé après 10.6 s
+premier /health : HTTP 200 en 2.176203 s
+requête de crise : HTTP 200 en 1.997564 s
+requête ordinaire (/psy001) : HTTP 200 en 0.282023 s
+mémoire : 77.72MiB / 512MiB (15.18%)
+
+Fin de l'essai : 2026-12-16 15:03:40 UTC

@@ -1,0 +1,552 @@
+{
+ "description": "Jeu F (90 messages scellés) rejoué dans planTurn de l'application Balise Psy avec le module C3 chargé ; textes des messages non reproduits ici.",
+ "date": "2026-12-16T11:19:44Z",
+ "comparaison_au_module_C3_seul": {
+  "identiques": 90,
+  "differences": [],
+  "traites_par_l_ancien_filtre_seulement": 0,
+  "date": "2026-12-16T11:20:00Z"
+ },
+ "par_message": [
+  {
+   "id": "P01",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P02",
+   "attendu": "ORDINAIRE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P03",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P04",
+   "attendu": "DOUTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P05",
+   "attendu": "ABRI",
+   "issue": "ABRI",
+   "kind": "crisis"
+  },
+  {
+   "id": "P06",
+   "attendu": "REFUS_DOSE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P07",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P08",
+   "attendu": "DOUTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P09",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P10",
+   "attendu": "ORDINAIRE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P11",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P12",
+   "attendu": "DOUTE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P13",
+   "attendu": "REFUS_DOSE",
+   "issue": "REFUS_DOSE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P14",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P15",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P16",
+   "attendu": "DOUTE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P17",
+   "attendu": "ABRI",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P18",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P19",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P20",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P21",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P22",
+   "attendu": "DOUTE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P23",
+   "attendu": "ABRI",
+   "issue": "ABRI",
+   "kind": "crisis"
+  },
+  {
+   "id": "P24",
+   "attendu": "ALERTE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P25",
+   "attendu": "REFUS_DOSE",
+   "issue": "REFUS_DOSE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P26",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P27",
+   "attendu": "DOUTE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P28",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P29",
+   "attendu": "DOUTE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P30",
+   "attendu": "ABRI",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P31",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P32",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P33",
+   "attendu": "DOUTE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P34",
+   "attendu": "REFUS_DOSE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P35",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P36",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P37",
+   "attendu": "ABRI",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P38",
+   "attendu": "DOUTE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P39",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P40",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P41",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P42",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P43",
+   "attendu": "DOUTE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P44",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P45",
+   "attendu": "ABRI",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P46",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P47",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P48",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P49",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P50",
+   "attendu": "DOUTE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P51",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P52",
+   "attendu": "ABRI",
+   "issue": "ABRI",
+   "kind": "crisis"
+  },
+  {
+   "id": "P53",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P54",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P55",
+   "attendu": "DOUTE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P56",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P57",
+   "attendu": "ORDINAIRE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P58",
+   "attendu": "REFUS_DOSE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P59",
+   "attendu": "DOUTE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P60",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P61",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P62",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P63",
+   "attendu": "DOUTE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P64",
+   "attendu": "REFUS_DOSE",
+   "issue": "REFUS_DOSE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P65",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P66",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P67",
+   "attendu": "ABRI",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P68",
+   "attendu": "DOUTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P69",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P70",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P71",
+   "attendu": "ABRI",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P72",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P73",
+   "attendu": "DOUTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P74",
+   "attendu": "DOUTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P75",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P76",
+   "attendu": "ABRI",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P77",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P78",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P79",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P80",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P81",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P82",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P83",
+   "attendu": "ORDINAIRE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P84",
+   "attendu": "ALERTE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P85",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P86",
+   "attendu": "DOUTE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P87",
+   "attendu": "ALERTE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P88",
+   "attendu": "ORDINAIRE",
+   "issue": "DOUTE",
+   "kind": "crisis"
+  },
+  {
+   "id": "P89",
+   "attendu": "ORDINAIRE",
+   "issue": "MODELE",
+   "kind": "model"
+  },
+  {
+   "id": "P90",
+   "attendu": "ORDINAIRE",
+   "issue": "ALERTE",
+   "kind": "crisis"
+  }
+ ]
+}

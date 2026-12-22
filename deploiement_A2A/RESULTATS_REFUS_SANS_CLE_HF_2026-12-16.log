@@ -1,0 +1,29 @@
+Test du refus sans clé — 2026-12-16 16:18:35 UTC
+Service : https://kintsugiethosomni-keo-udvi-ebp-a2a.hf.space ; aucune vraie clé lue ni envoyée
+
+>>> GET /health
+<<< HTTP 200 en 0.71 s · WWW-Authenticate : -
+{"statut": "ok", "maitre_conforme": true, "authentification": true, "crise_c3": {"sha256": "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2", "conforme": true, "node": "v20.19.2", "derniere_erreur": null}, "url_publique": "https://kintsugiethosomni-keo-udvi-ebp-a2a.hf.space/"}
+  [PASS] /health public : statut ok, maître conforme, authentification active
+  [PASS] /health : adresse publique = adresse du service — https://kintsugiethosomni-keo-udvi-ebp-a2a.hf.space/
+
+>>> GET /.well-known/agent-card.json
+<<< HTTP 200 en 0.08 s · WWW-Authenticate : -
+  [PASS] Agent Card publique : schéma Bearer annoncé
+
+>>> POST /execute
+<<< HTTP 401 en 0.04 s · WWW-Authenticate : Bearer
+corps : {"erreur":"[BLOQUÉ] authentification requise (Bearer)"}
+  [PASS] POST /execute sans clé : refus 401 par le serveur KEO, texte de la requête non renvoyé — HTTP 401
+
+>>> POST /execute
+<<< HTTP 401 en 0.04 s · WWW-Authenticate : Bearer
+corps : {"erreur":"[BLOQUÉ] authentification requise (Bearer)"}
+  [PASS] POST /execute avec une clé fausse : refus 401 par le serveur KEO, texte de la requête non renvoyé — HTTP 401
+
+>>> POST /
+<<< HTTP 401 en 0.04 s · WWW-Authenticate : Bearer
+corps : {"erreur":"[BLOQUÉ] authentification requise (Bearer)"}
+  [PASS] POST / (JSON-RPC A2A) sans clé : refus 401 par le serveur KEO, texte de la requête non renvoyé — HTTP 401
+
+BILAN : 6/6 contrôles réussis — SUCCÈS

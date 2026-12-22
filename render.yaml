@@ -1,0 +1,20 @@
+# Blueprint Render — serveur A2A KEO-UDVI-EBP (pilote, offre gratuite « Free »).
+# Mode d'emploi : deploiement_A2A/DEPLOIEMENT_EN_LIGNE.md
+#
+# Aucune clé dans ce fichier : KEO_API_KEYS est générée par Render (valeur aléatoire de 256 bits,
+# encodée en base64) et se lit dans le tableau de bord Render (Environment), jamais dans le dépôt.
+# Offre gratuite (documentation Render lue le 2026-12-16) : 0,1 CPU, 512 Mo ; mise en veille après
+# 15 minutes sans requête, réveil en une minute environ ; 750 heures par mois ; pas pour la production.
+services:
+  - type: web
+    name: keo-udvi-ebp-a2a
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./deploiement_A2A/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: KEO_API_KEYS
+        generateValue: true
