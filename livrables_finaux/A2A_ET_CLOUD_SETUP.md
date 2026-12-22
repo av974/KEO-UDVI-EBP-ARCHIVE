@@ -28,7 +28,7 @@
 
 ## Partie 2 — Hébergement d'un serveur A2A (optionnel)
 
-**État :** Prototype local opérationnel (validé par le test E2E du 14/12/2026 : 34/34 contrôles, journal `deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.9.0-correctif.log`). Il n'est pas déployé : le gabarit d'Agent Card de l'archive garde `status: TEMPLATE_ONLY_NOT_RUNNING` et `url: null`. Le prototype fonctionne en `MONO_IA` ; tant que plusieurs modèles distincts ne sont pas réellement appelés, l'orchestration multi-IA reste **`MULTI_IA_SIMULÉ`** ou **`CONCEPTUEL`** (§12.1, §12.4).
+**État :** Prototype local opérationnel (validé par le test E2E du 14/12/2026 : 34/34 contrôles, journal `deploiement_A2A/RESULTATS_E2E_2026-12-14_V15.9.0-correctif.log`). Depuis le 16/12/2026, un pilote est en ligne sur Render et Hugging Face (`deploiement_A2A/DEPLOIEMENT_EN_LIGNE.md`). Le gabarit d'Agent Card de l'archive garde `status: TEMPLATE_ONLY_NOT_RUNNING` et `url: null`. Le prototype fonctionne en `MONO_IA` ; tant que plusieurs modèles distincts ne sont pas réellement appelés, l'orchestration multi-IA reste **`MULTI_IA_SIMULÉ`** ou **`CONCEPTUEL`** (§12.1, §12.4).
 
 ### État actuel du prototype
 - **Serveur A2A local codé** : `deploiement_A2A/server.py`, avec le SDK officiel `a2a-sdk 1.4.1` (Agent Card à `/.well-known/agent-card.json` et `/agent-card`, JSON-RPC A2A sur `/`, route `/execute`). L'étape 1 ci-dessous est donc faite.

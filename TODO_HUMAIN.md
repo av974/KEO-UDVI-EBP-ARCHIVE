@@ -50,8 +50,11 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
   → Pour chaque déploiement institutionnel ou à enjeu : `livrables_finaux/VALIDATION_A_SIGNER.md` (cinq conditions §13.2).
   → Ne rien publier de non signé ; obtenir l'accord écrit des signataires avant toute publication ; calculer l'empreinte de la version signée.
 
-- [ ] **A2A (optionnel)** : choisir un hébergeur, implémenter et tester un serveur réel.
-  → `livrables_finaux/A2A_ET_CLOUD_SETUP.md`, partie 2.
+- [x] **A2A (optionnel)** : serveur réel en ligne (pilote) sur Render et Hugging Face depuis le 2026-12-16, revérifié le 2026-12-22.
+  → `deploiement_A2A/DEPLOIEMENT_EN_LIGNE.md` ; `livrables_finaux/A2A_ET_CLOUD_SETUP.md`, partie 2.
+
+- [ ] **Faire relire le module de crise C3 par la référente clinique**, avant tout usage réel. Le module est déjà en ligne (pilote).
+  → `correctifs/2026-12-16-crise-v3/a-relire-referente.md`.
 
 - [x] **KEO activé et testé dans 31 assistants IA** (12 au 14/12/2026). Résultats dans le rapport d'évaluation interne au thème Balise Psy (hors dépôt public) : à publier seulement après la signature du dossier consolidé et avec l'accord écrit de l'association.
 
