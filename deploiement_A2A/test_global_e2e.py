@@ -252,6 +252,10 @@ def main():
             show("POST /execute « /ms024 »", r)
             d = r.json()
             check("commande /ms024 → fiche MS024", [f["id"] for f in d["fiches"]] == ["MS024"])
+            check("commande /ms024 → fiche complète (usage, procédure en 8 étapes, sortie, contrôle)",
+                  all(x in d["reponse"] for x in ("**Usage:**", "**Procédure:** 1)", " 8) Si le risque demeure",
+                                                  "**Sortie:**", "**Contrôle qualité:**"))
+                  and "MS025" not in d["reponse"])
 
             print("\n(f) rédacteur IA (faux serveur Messages API)")
             check("STANDARD : un appel à l'API Messages", len(MOCK_REQUETES) == 1, str(len(MOCK_REQUETES)))

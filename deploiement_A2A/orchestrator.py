@@ -374,8 +374,8 @@ class Orchestrator:
         if not m:
             return None
         start = self.master.find(m.group(2))
-        end = self.master.find("\n### ", start + 1)
-        block = self.master[start:end if end != -1 else None].strip()
+        fin = re.compile(r"\n#{2,3} ").search(self.master, start + 1)
+        block = self.master[start:fin.start() if fin else None].strip()
         titre = re.sub(r"\s*\(`/[a-z]+\d+`\)\s*$", "", m.group(2)[4:]).split(" — ", 1)[-1]
         return {"id": fid, "ligne": int(m.group(1)), "titre": titre, "texte": block}
 
@@ -411,6 +411,10 @@ class Orchestrator:
                              "joignable gratuitement, 24 h/24 et 7 j/7." if fr else
                              "Si vous êtes en danger immédiat, appelez le numéro d'urgence de votre pays."))
         for f in fiches:
+            if regle["nom"].startswith("commande /"):
+                # Fiche demandée par son identifiant : texte intégral du maître, sans le titre.
+                lignes += [f"8.7 — Fiche {f['id']} ({f['titre']}) :", f["texte"].partition("\n")[2].strip()]
+                continue
             but = re.search(r"\*\*(?:But|Usage):\*\*\s*(.+)", f["texte"])
             lignes.append(f"8.7 — Fiche {f['id']} ({f['titre']}) : {but.group(1) if but else 'voir fiche'}")
         if redaction:
