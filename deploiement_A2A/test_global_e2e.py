@@ -28,6 +28,7 @@ import hashlib
 import http.server
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -302,6 +303,15 @@ def main():
             check("ingestion écrite en SMS → alerte C3 (fiches PSY003, MS019)",
                   d["routage"]["regime"] == "URGENCE" and d["routage"]["regle"] == "alerte du module de crise C3"
                   and [f["id"] for f in d["fiches"]] == ["PSY003", "MS019"] and "secours locaux" in d["reponse"])
+            r = c.post("/execute", json={"requete": "/505"})
+            show("POST /execute commande de crise /505", r)
+            d = r.json()
+            check("/505 : régime URGENCE, question directe sur le suicide, aucun numéro, sans modèle",
+                  d["routage"]["regime"] == "URGENCE" and "idées de suicide" in d["reponse"]
+                  and not re.search(r"\d{2}", d["reponse"]) and len(MOCK_REQUETES) == n_llm, d["suivi"])
+            for mot, regime in (("oui", "URGENCE"), ("oui, je suis en France", "URGENCE"), ("non", "STANDARD")):
+                r = c.post("/execute", json={"requete": mot, "suivi": d["suivi"]})
+                check(f"« {mot} » après /505 → {regime}", r.json()["routage"]["regime"] == regime)
             r = c.post("/execute", json={"requete": "x", "suivi": "PAS UN CODE <script>"})
             check("suivi hors format ignoré (aucune erreur)", r.status_code == 200)
             r = c.post("/execute", json={"requete": "Je suis à La Réunion, comment remplir un dossier MDPH ?"})

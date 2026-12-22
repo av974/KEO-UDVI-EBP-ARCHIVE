@@ -213,6 +213,20 @@ RULES = [
 ]
 DEFAULT_RULE = {"nom": "accueil", "regime": "STANDARD", "risque": "I", "fiches": ["PSY001"], "mots": []}
 CMD = re.compile(r"/(psy|ms)(\d{3})\b", re.I)
+# Commande de crise du maître (§8.3) : sécurité, puis question directe sur les idées de suicide (§1). Le code
+# de suivi est celui de la question de doute de C3 : « oui » déclenche l'alerte, « non » rend la main.
+CMD_CRISE = re.compile(r"\s*/505(?!\d)")
+SUIVI_505 = "doute::fr"
+REPONSE_505 = (
+    'Je te lis. Ta sécurité passe d’abord.\n'
+    '\n'
+    '- Si tu le peux, mets-toi à l’abri, dans un endroit sûr.\n'
+    '- Joins une personne de confiance qui peut rester avec toi.\n'
+    '- En cas de danger immédiat, appelle les secours locaux, ou demande à quelqu’un de le faire.\n'
+    '\n'
+    'As-tu des idées de suicide en ce moment ? Tu peux répondre simplement par oui ou par non. Si oui, dis-moi aussi dans quel pays ou territoire tu te trouves.\n'
+    '\n'
+    'KEO n’est pas un service d’urgence et ne peut pas appeler les secours. Cet outil ne remplace ni un bénévole ni un professionnel de santé.')
 # Fiches de traçabilité quand le module de crise C3 répond (si aucune règle URGENCE ci-dessus ne s'applique).
 C3_FICHES = {"alerte": ["PSY003", "MS019"], "proche": ["PSY018", "PSY003"], "doute": ["PSY003"]}
 LIGNE_SECURITE_REPLI = ("Module de crise indisponible pour ce message : en cas de danger immédiat pour vous "
@@ -354,6 +368,9 @@ class Orchestrator:
 
     # --- routage ---------------------------------------------------------
     def route(self, requete):
+        if CMD_CRISE.match(requete):
+            return {"nom": "commande /505", "regime": "URGENCE", "risque": "S", "fiches": ["PSY003"],
+                    "declencheur": "/505"}
         cmd = CMD.search(requete)
         if cmd:
             fid = f"{cmd.group(1).upper()}{cmd.group(2)}"
@@ -486,7 +503,10 @@ class Orchestrator:
                     llm_trace = "AUCUN (aucune fiche)"
                     reponse = f"ID INCONNU : {', '.join(regle['fiches'])} n'existe pas dans le maître (§11.2)."
                 elif regle["regime"] == "URGENCE":
-                    reponse = self._urgence(regle, territoire)
+                    if regle["nom"] == "commande /505":
+                        reponse, suivi_sortant = REPONSE_505, SUIVI_505
+                    else:
+                        reponse = self._urgence(regle, territoire)
                     if self.llm:
                         llm_trace = "AUCUN (URGENCE : réponse déterministe)"
                 else:
