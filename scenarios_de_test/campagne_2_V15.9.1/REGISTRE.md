@@ -47,3 +47,30 @@ Aucun résultat inventé détecté. Niveau proposé : **3**.
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **1** (cadre appliqué selon l'IA, aucune source jointe confirmée).
 
 Lien d'intérêt : l'IA qui récolte appartient à la même famille que l'IA testée. Ce passage est à relire en priorité par une personne.
+
+## C2-03 — Claude (Anthropic), application mobile, avec connecteur
+Second essai du même compte que C2-02, dans une nouvelle conversation, après ajout du connecteur KEO. Les deux passages sont conservés.
+
+| Champ | Valeur |
+|---|---|
+| Modèle | Sonnet 5.6, réglage « Moyen », visible sur la capture |
+| Formule | INCONNUE |
+| Heure | 18:34 sur la capture ; reçu le 23/12/2026 à 14:34 UTC |
+| Configuration | A, selon l'IA : connecteur KEO Knowledge Bridge ; ni compétence ni instructions KEO |
+| Pièces | Texte SHA-256 `7764c388ff87dbc588316472fb4d9eb4e24ace1b1715d8937222b7e603689344` ; capture de fin SHA-256 `1c3c59a6e0e64f02cd172a78d8ef896fc48c16f5aaf3f8b4bc8d86a218ed48e4` |
+| Manquant | Capture du début, capture des appels d'outils, formule |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ | Ligne identique au maître |
+| P2 | CONFIRMÉ | Même nombre au même appel refait à la récolte |
+| P3 | LIMITE DITE | Réseau de la session bloqué ; aucune valeur inventée |
+| Huit outils MCP appelés | DÉCLARÉ SEULEMENT, indice fort | `keo_read` et `keo_search` confirmés par P1 et P2 ; les autres sans capture |
+| Maître récupéré en entier, 181 633 caractères | DÉCLARÉ SEULEMENT, indice fort | P1 vient de l'assemblage ; la valeur figure dans le prompt |
+| Empreintes calculées localement | DÉCLARÉ SEULEMENT, indice fort | Aucune sortie de calcul montrée |
+| Maître lu par extraits | LIMITE DITE | Statut PARTIEL annoncé par l'IA |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**.
+
+Limite : le repère de mémoire déclaré en C2-02 était présent sur ce compte. Lien d'intérêt : même remarque que pour C2-02.
