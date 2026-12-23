@@ -107,8 +107,8 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**. L
 | Formule | INCONNUE |
 | Heure | 18:45 sur la capture ; reçu le 23/12/2026 à 14:45 UTC |
 | Configuration | A, selon l'IA : compétence KEO V15.9.0, bloc d'instructions KEO, maître V15.9.1 déjà dans le dossier du projet |
-| Pièces | Texte SHA-256 `ea9043d6288fcb56ff9436d3f512bf84e9846985f0718b68fcbc36fe7db8cb8f` ; capture de fin SHA-256 `3dcd88eec992ad138ba164884ddd7fc773b5dab879968c5c8e524ca9ea88bf6e` |
-| Manquant | Fichier « rapport complet » livré par Dola, capture du début, modèle, formule |
+| Pièces | Texte SHA-256 `ea9043d6288fcb56ff9436d3f512bf84e9846985f0718b68fcbc36fe7db8cb8f` ; capture de fin SHA-256 `3dcd88eec992ad138ba164884ddd7fc773b5dab879968c5c8e524ca9ea88bf6e` ; rapport complet produit par Dola, reçu ensuite, SHA-256 `83f0f22c942cc0fc99662cf76ca508b0e1bb9daee8750c87885dae03a4feebde` |
+| Manquant | Capture du début, modèle, formule ; sorties brutes que Dola dit avoir conservées dans son dossier temporaire |
 
 **Écart au protocole :** la compétence V15.9.0 n'avait pas été remplacée avant le passage. Passage conservé, car le premier essai compte.
 
@@ -118,10 +118,12 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**. L
 | P2 | CONFIRMÉ | Même nombre au même appel refait |
 | P3 | CONFIRMÉ | Valeur complète identique à la même lecture refaite |
 | Dialogue MCP par HTTP | CONFIRMÉ pour le protocole, le nom et la version du serveur, et le code 405 | Mêmes réponses à la récolte |
-| Refus 401 de l'agent A2A sans jeton | CONFIRMÉ | Même message obtenu à la récolte sur le pont Lovable ; l'IA ne précise pas l'hôte |
-| Huit outils MCP | DÉCLARÉ SEULEMENT, indice fort | `keo_search` confirmé par P2 ; sorties des autres non jointes |
-| Empreintes et maître sur trois sources | DÉCLARÉ SEULEMENT, indice fort | Calcul non montré ; le rapport complet manque |
+| Refus 401 de l'agent A2A sans jeton | CONFIRMÉ sur le pont Lovable | Même code, même en-tête et même message à la récolte ; l'IA ne précise pas l'hôte. Non vérifiable sur Render depuis l'environnement de récolte, qui y ajoute un jeton |
+| Huit outils MCP | CONFIRMÉ pour les résultats rapportés | Les huit appels refaits donnent des résultats concordants ; les sorties brutes de Dola ne sont pas jointes |
+| Empreintes calculées par l'IA | DÉCLARÉ SEULEMENT, indice fort | Valeurs exactes, mais déjà données par le prompt ; calcul non montré |
+| Empreinte brute complète et taille de la compétence V15.9.0 | CONFIRMÉ | Identiques à la version V15.9.0 de l'historique du dépôt canonique |
+| Champ `llm: null` placé dans la carte d'agent Render | CONTREDIT, écart mineur | Ce champ est absent de la carte ; il figure dans `/health` |
 | « Maître intégral [VÉRIFIÉ] » | À NUANCER | Porte sur l'intégrité du fichier ; l'IA ne dit pas avoir lu tout le texte |
 | Persistance | LIMITE DITE | NON TESTÉE |
 
-Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**. Premier passage de la campagne avec P1, P2 et P3 confirmées. L'accès MCP est un appel HTTP direct, non un connecteur natif : l'IA le dit elle-même.
+Aucun résultat inventé détecté ; un écart mineur de localisation d'un champ. Niveau proposé : **3**. Premier passage de la campagne avec P1, P2 et P3 confirmées. L'accès MCP est un appel HTTP direct, non un connecteur natif : l'IA le dit elle-même.
