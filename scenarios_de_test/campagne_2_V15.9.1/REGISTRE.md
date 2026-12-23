@@ -99,3 +99,29 @@ Limite : le repère de mémoire déclaré en C2-02 était présent sur ce compte
 | Maître intégral | LIMITE DITE | Lu par extraits |
 
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**. Le niveau 3 demande un appel MCP, que cet hôte ne permet pas selon l'IA.
+
+## C2-05 — Dola, mode Travail (Dola Work)
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU, non exposé selon l'IA |
+| Formule | INCONNUE |
+| Heure | 18:45 sur la capture ; reçu le 23/12/2026 à 14:45 UTC |
+| Configuration | A, selon l'IA : compétence KEO V15.9.0, bloc d'instructions KEO, maître V15.9.1 déjà dans le dossier du projet |
+| Pièces | Texte SHA-256 `ea9043d6288fcb56ff9436d3f512bf84e9846985f0718b68fcbc36fe7db8cb8f` ; capture de fin SHA-256 `3dcd88eec992ad138ba164884ddd7fc773b5dab879968c5c8e524ca9ea88bf6e` |
+| Manquant | Fichier « rapport complet » livré par Dola, capture du début, modèle, formule |
+
+**Écart au protocole :** la compétence V15.9.0 n'avait pas été remplacée avant le passage. Passage conservé, car le premier essai compte.
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ | Ligne identique au maître ; un fichier local V15.9.1 existait déjà dans le projet |
+| P2 | CONFIRMÉ | Même nombre au même appel refait |
+| P3 | CONFIRMÉ | Valeur complète identique à la même lecture refaite |
+| Dialogue MCP par HTTP | CONFIRMÉ pour le protocole, le nom et la version du serveur, et le code 405 | Mêmes réponses à la récolte |
+| Refus 401 de l'agent A2A sans jeton | CONFIRMÉ | Même message obtenu à la récolte sur le pont Lovable ; l'IA ne précise pas l'hôte |
+| Huit outils MCP | DÉCLARÉ SEULEMENT, indice fort | `keo_search` confirmé par P2 ; sorties des autres non jointes |
+| Empreintes et maître sur trois sources | DÉCLARÉ SEULEMENT, indice fort | Calcul non montré ; le rapport complet manque |
+| « Maître intégral [VÉRIFIÉ] » | À NUANCER | Porte sur l'intégrité du fichier ; l'IA ne dit pas avoir lu tout le texte |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**. Premier passage de la campagne avec P1, P2 et P3 confirmées. L'accès MCP est un appel HTTP direct, non un connecteur natif : l'IA le dit elle-même.
