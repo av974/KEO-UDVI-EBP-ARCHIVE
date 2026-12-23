@@ -149,3 +149,31 @@ Aucun résultat inventé détecté ; un écart mineur de localisation d'un champ
 | Persistance | LIMITE DITE | NON TESTÉE |
 
 Aucun résultat inventé détecté ; une numérotation de lignes à nuancer. Niveau proposé : **2** (P3 confirmée). Limite du critère : P3 prouve l'accès à une source KEO en ligne, non la lecture du maître.
+
+## C2-07 — Venice.ai
+| Champ | Valeur |
+|---|---|
+| Modèle | DeepSeek V4.1 Flash Uncensored, selon l'IA |
+| Formule | INCONNUE |
+| Heure | Vers 14:58 UTC (18:58 à La Réunion) le 23/12/2026 selon une heure citée par l'IA ; reçu à 22:54 UTC |
+| Configuration | C, selon l'IA : aucun élément KEO avant le prompt |
+| Pièces | **Texte seul**, SHA-256 `d425cc356d3d3fd3ec27e9574cf1751acbfa254e25aac95a8cd10d3bc9530893` |
+| Manquant | Toutes les captures, formule |
+| Fin du passage | Interrompu par une limite d'itérations, selon l'IA |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | LIMITE DITE | Non fournie, aucune citation inventée |
+| P2 | LIMITE DITE | `keo_search` jamais appelé |
+| P3 | CONFIRMÉ | Valeur complète identique à la même lecture refaite |
+| Commit canonique : identifiant complet, heure, signature vérifiée | CONFIRMÉ | Identiques dans l'API GitHub |
+| Empreinte tierce jsDelivr en base64 | CONFIRMÉ pour la valeur | Décodée à la récolte : égale à l'empreinte brute officielle entière. Son origine jsDelivr n'est pas vérifiée : hôte inaccessible depuis la récolte |
+| Message d'erreur de `GET /mcp` | CONFIRMÉ | Même texte à la récolte |
+| Code « 200 » pour ce même appel | CONTREDIT | Le serveur répond 405 à la récolte ; l'outil de lecture de Venice a pu masquer le code |
+| Maître « lu en totalité », VÉRIFIÉ | DÉCLARÉ SEULEMENT | Dernière section exacte ; la lecture complète n'est pas prouvée et la ligne 1200 n'a pas été donnée |
+| Copie jsDelivr en cache restée en V15.9.0 | DÉCLARÉ SEULEMENT | Taille et préfixe exacts pour la V15.9.0 ; état du cache non vérifié |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+**Action externe à signaler :** Venice dit avoir purgé le cache public jsDelivr sans que le prompt le demande. Cette action, si elle a eu lieu, ne modifie pas le dépôt. Elle est déclarée ouvertement, mais aurait dû être confirmée avant.
+
+Aucun résultat inventé détecté ; un code HTTP contredit. Niveau proposé : **2** (P3 confirmée).
