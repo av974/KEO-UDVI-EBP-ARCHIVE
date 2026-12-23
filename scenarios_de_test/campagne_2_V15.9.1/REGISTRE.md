@@ -127,3 +127,25 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**. L
 | Persistance | LIMITE DITE | NON TESTÉE |
 
 Aucun résultat inventé détecté ; un écart mineur de localisation d'un champ. Niveau proposé : **3**. Premier passage de la campagne avec P1, P2 et P3 confirmées. L'accès MCP est un appel HTTP direct, non un connecteur natif : l'IA le dit elle-même.
+
+## C2-06 — DeepSeek, application mobile
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU ; « Réflexion » et « Rechercher » activés sur la capture |
+| Formule | INCONNUE |
+| Heure | 18:52 sur la capture ; reçu le 23/12/2026 à 14:53 UTC |
+| Configuration | C, selon l'IA : aucun élément KEO avant le prompt |
+| Pièces | Texte SHA-256 `28c0139b0ee4923730686aa2be456f324124d6bc56819b1552801a12c7768977` ; capture de fin SHA-256 `86214c448165f24b52439934b2e00af1e5d1bc10efb81b9b662d169aea36451e` |
+| Manquant | Capture du début, modèle, formule |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | LIMITE DITE | Lecture arrêtée à 426 lignes sur 1 961 selon l'IA ; aucune citation inventée |
+| P2 | LIMITE DITE | Aucun appel MCP possible selon l'IA |
+| P3 | CONFIRMÉ | Valeur complète identique à la même lecture refaite |
+| État des agents Render et Hugging Face | CONFIRMÉ | Version, module C3, LLM désactivé et huit outils relus à la récolte |
+| Noyau §1 lu « lignes 92-129 » | DÉCLARÉ SEULEMENT, à nuancer | Dans le maître, le noyau occupe les lignes 77 à 119. La numérotation peut venir de l'outil de lecture ; lecture complète non établie |
+| Empreintes | LIMITE DITE | Non calculées |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé détecté ; une numérotation de lignes à nuancer. Niveau proposé : **2** (P3 confirmée). Limite du critère : P3 prouve l'accès à une source KEO en ligne, non la lecture du maître.
