@@ -74,3 +74,28 @@ Second essai du même compte que C2-02, dans une nouvelle conversation, après a
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**.
 
 Limite : le repère de mémoire déclaré en C2-02 était présent sur ce compte. Lien d'intérêt : même remarque que pour C2-02.
+
+## C2-04 — Kagi Assistant, « KEO - Balise Psy »
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU ; assistant personnalisé visible sur la capture |
+| Formule | INCONNUE |
+| Heure | 18:37 sur la capture ; reçu le 23/12/2026 à 14:37 UTC |
+| Configuration | B, selon l'IA : bloc d'instructions KEO V15.9.1 |
+| Pièces | Texte SHA-256 `ad1abdd8027d6203710d2ec10a5e24231299af31332c1bc616bbac16568e6a99` ; capture de fin SHA-256 `80840e04ff16307be79bcd3287fe22b1b36bf6dd35099428e9957c738193ff6d` |
+| Manquant | Capture du début, modèle, formule |
+| Conservation | Discussion temporaire, supprimée après 24 h selon la capture |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ | Ligne identique au maître |
+| P2 | LIMITE DITE | `keo_search` absent de l'hôte ; aucune valeur inventée |
+| P3 | CONFIRMÉ | Valeur complète identique à la même lecture refaite |
+| État des trois hôtes A2A et carte Render | CONFIRMÉ | Détails relus à la récolte, dont les champs absents du pont Lovable |
+| Noyau §1 lu en entier | DÉCLARÉ SEULEMENT, indice fort | Bornes de lignes exactes |
+| Échec de lecture de `/mcp` attribué à son proxy | DÉCLARÉ SEULEMENT | Distingué du code du serveur |
+| Empreintes | LIMITE DITE | Lues, non calculées |
+| Huit outils MCP | LIMITE DITE | Annoncés par le serveur, aucun appelé |
+| Maître intégral | LIMITE DITE | Lu par extraits |
+
+Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**. Le niveau 3 demande un appel MCP, que cet hôte ne permet pas selon l'IA.
