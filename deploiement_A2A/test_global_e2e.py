@@ -23,6 +23,7 @@ Affiche les échanges bruts et le journal du serveur. Code de sortie 1 si un
 contrôle échoue. Usage : python3 test_global_e2e.py
 """
 import asyncio
+import calendar
 import datetime
 import hashlib
 import http.server
@@ -174,6 +175,9 @@ def main():
             print("\n(b) connexion client")
             r = c.get("/health"); show("GET /health", r)
             check("/health : commit déployé (RENDER_GIT_COMMIT)", r.json()["commit"] == COMMIT_FICTIF)
+            ecart = abs(time.time() - calendar.timegm(time.strptime(r.json()["heure_utc"], "%Y-%m-%dT%H:%M:%SZ")))
+            check("/health : heure UTC actuelle et réponse non mise en cache",
+                  ecart < 60 and r.headers.get("cache-control") == "no-store")
             check("serveur et orchestrateur prêts", r.status_code == 200 and r.json()["maitre_conforme"])
             check("MCP keo-local expose 8 outils",
                   sorted(r.json()["outils"]) == [
