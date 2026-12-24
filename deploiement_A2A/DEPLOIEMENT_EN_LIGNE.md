@@ -22,7 +22,7 @@ Ce document complète `livrables_finaux/A2A_ET_CLOUD_SETUP.md` (partie 2) sans l
 ## Ce qui a changé le 2026-12-22
 
 - **Fiches complètes.** `/msNNN` et `/psyNNN` rendent le texte intégral de la fiche, et non plus la seule ligne « Usage » ou « But ». Une phrase libre donne toujours le résumé.
-- **Commit en service.** Le champ `commit` de `/health` donne le commit déployé sur Render (`RENDER_GIT_COMMIT`). Il vaut `null` ailleurs.
+- **Commit en service.** Le champ `heure_utc` donne l'heure de la réponse, qui ne doit pas être mise en cache. Le champ `commit` de `/health` donne le commit déployé sur Render (`RENDER_GIT_COMMIT`). Il vaut `null` ailleurs.
 - **Branche.** Le code est dans `main`. L'ancienne branche de déploiement `claude/stoic-mayer-ezg6na` est supprimée : le service Render doit viser `main` (**Settings**, *Branch*).
 
 ## Pourquoi Render d'abord

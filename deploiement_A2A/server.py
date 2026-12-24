@@ -228,7 +228,9 @@ async def health(_: Request):
         log.error("orchestrateur indisponible : %s", e)
         return JSONResponse({"statut": "erreur", "detail": str(e)[:300]}, status_code=503)
     sha_c3 = getattr(o.crise, "sha", None)
-    return JSONResponse({"statut": "ok", "commit": COMMIT, "mcp": o.mcp.server_info, "outils": o.mcp.tools,
+    # Heure et no-store : une IA a cité une ancienne copie de /health le 2026-12-24.
+    heure = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    return JSONResponse({"statut": "ok", "heure_utc": heure, "commit": COMMIT, "mcp": o.mcp.server_info, "outils": o.mcp.tools,
                          "maitre_conforme": o.master_ok, "authentification": bool(API_KEYS),
                          "crise_c3": {"sha256": sha_c3, "conforme": sha_c3 == EXPECTED_C3_SHA,
                                       "node": getattr(o.crise, "node", None),
@@ -236,7 +238,8 @@ async def health(_: Request):
                          "url_publique": PUBLIC_URL, "avertissement": AVERTISSEMENT,
                          "llm": getattr(o.llm, "modele", None), "llm_etat": o.llm_etat,
                          "memoire_fiches_verifiees": o.memoire_fiches_verifiees,
-                         "memoire_fiches_manquantes": o.memoire_manquantes})
+                         "memoire_fiches_manquantes": o.memoire_manquantes},
+                        headers={"cache-control": "no-store"})
 
 
 _hits = collections.defaultdict(collections.deque)
