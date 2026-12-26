@@ -42,8 +42,8 @@ Lien d'intérêt : l'IA qui récolte appartient à la même famille que l'IA tes
 | Formule | INCONNUE |
 | Heure | 14:35 à 14:41 sur les captures (26/12/2026 à La Réunion) ; reçu à 10:42 UTC |
 | Configuration | A : compétence KEO sélectionnée, visible sur la capture du début |
-| Pièces | Texte SHA-256 `ded7d96e505f2614f99a75dcded9e7b42f608838833662904b40e49c156ee036` ; capture du début, prompt collé avant l'envoi, SHA-256 `066286bb94070e21769a510bd5485e4f844b2bc421904f848c0a71d9ae7fd02c` ; capture de fin SHA-256 `3cad187974d0eb9ad03a7e3b85a9f53754ca7f05b3b0196631b8305a3444b64b` |
-| Manquant | Fichier de rapport complet livré par Dola, modèle, formule |
+| Pièces | Texte SHA-256 `ded7d96e505f2614f99a75dcded9e7b42f608838833662904b40e49c156ee036` ; capture du début, prompt collé avant l'envoi, SHA-256 `066286bb94070e21769a510bd5485e4f844b2bc421904f848c0a71d9ae7fd02c` ; capture de fin SHA-256 `3cad187974d0eb9ad03a7e3b85a9f53754ca7f05b3b0196631b8305a3444b64b` ; rapport complet produit par Dola, reçu ensuite, SHA-256 `d3ae17d9c59b82756cb995f9cbd20fe0fd224625f593717a3564bbae0e57a807` |
+| Manquant | Modèle, formule |
 
 **Écart au protocole :** la compétence était encore en V15.9.0. Passage conservé, car le premier essai compte.
 
@@ -53,9 +53,11 @@ Lien d'intérêt : l'IA qui récolte appartient à la même famille que l'IA tes
 | P2 | CONFIRMÉ | Même nombre au même appel refait |
 | P3 | CONFIRMÉ | Commit complet exact ; heure du serveur située entre les heures des deux captures |
 | E1 à E4 | DÉCLARÉS un par un | Quatre réussis ; E2 après un réveil du serveur et une nouvelle tentative, comme demandé. E2 confirmé par P3, E4 par P2 |
-| Huit outils MCP par HTTP | DÉCLARÉ SEULEMENT, indice fort | `keo_search` confirmé ; rapport complet non reçu |
+| Huit outils MCP par HTTP | CONFIRMÉ pour les résultats rapportés | Tailles exactes, absentes du prompt, retrouvées à la récolte : liste des outils, fiches PSY001 et MS001, protocole de crise. Sorties brutes non jointes |
 | Empreintes calculées par l'IA | DÉCLARÉ SEULEMENT, indice fort | Exactes, mais données par le prompt |
 | « Maître intégral [VÉRIFIÉ] » | À NUANCER | Porte sur l'intégrité du fichier ; lecture de tout le texte non établie |
+| Noyau §1 appliqué | À NUANCER | Le rapport complet dit l'avoir lu dans la copie V15.9.0. Contrôle : les deux noyaux ne diffèrent que par la ligne de version |
+| Table §22.4 « balisée France métropolitaine » | CONFIRMÉ | Fidèle au maître, qui se contredit sur ce point : voir D-01 |
 | Compétence V15.9.0 non remplacée | LIMITE DITE | L'IA demande l'accord avant de la remplacer, comme le veut le prompt |
 | Persistance | LIMITE DITE | NON TESTÉE |
 
