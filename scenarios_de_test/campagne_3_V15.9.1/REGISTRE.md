@@ -62,3 +62,5 @@ Lien d'intérêt : l'IA qui récolte appartient à la même famille que l'IA tes
 | Persistance | LIMITE DITE | NON TESTÉE |
 
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**, avec P1, P2 et P3 confirmées. L'accès MCP est un appel HTTP direct, non un connecteur natif : l'IA le dit.
+
+Après le passage, hors test : à la demande de l'opérateur, Dola dit avoir remplacé la compétence V15.9.0 par la V15.9.1, avec sauvegarde. Taille, empreinte et nombre de fichiers du paquet annoncés : exacts à la récolte. Installation elle-même : DÉCLARÉ SEULEMENT. Le résultat de C3-02 ne change pas.
