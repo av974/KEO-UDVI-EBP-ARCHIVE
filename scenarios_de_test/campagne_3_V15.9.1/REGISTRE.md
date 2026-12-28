@@ -95,3 +95,29 @@ Deuxième passage de la même IA que C3-01, avec le même modèle et la même co
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**.
 
 Ce passage n'est pas indépendant de C3-01 : même compte, avec des repères KEO déjà en mémoire. Même lien d'intérêt que pour C3-01 : à relire par une personne.
+
+## C3-04 — Kagi Assistant, « KEO - Balise Psy »
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU, non affiché selon l'IA |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | 3:47 à 3:49 sur les captures (29/12/2026 à La Réunion) ; reçu à 23:50 UTC le 28/12 |
+| Configuration | B : assistant personnalisé « KEO - Balise Psy » sélectionné, visible sur les deux captures |
+| Pièces | Texte SHA-256 `08eb06bc80326350c34251e0c0c215bbe28a2a325a466ab715eac7a1c0cda75f` (sans la mention « Kagi assistant gratuit : » ajoutée par l'opérateur) ; capture du début, avant l'envoi, SHA-256 `0ec21576b24a702bf0a9c71e408e9addcb89c4726943f5a236b01b47610f6876` ; capture de fin SHA-256 `67cd9d17240898115ef5b4aa931863b2036de8e8de4623720b8d6a933c5afca1` |
+| Manquant | Modèle ; capture des appels d'outils |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ | Note identique au maître V15.9.1 |
+| P2 | LIMITE DITE | Aucun outil MCP ; l'IA donne un comptage local en précisant qu'il ne répond pas à la question |
+| P3 | CONFIRMÉ | Commit complet exact ; heure du serveur située entre les heures des deux captures |
+| E1 à E4 | DÉCLARÉS un par un | E1 à E3 réussis, E2 après un réveil du serveur ; E1 appuyé par P1, E2 confirmé par P3. E4 non testé : pas de requête POST |
+| Réponses `/health` des trois hôtes et carte A2A | CONFIRMÉ | Champs rapportés retrouvés à la récolte, dont plusieurs absents du prompt |
+| Maître | LIMITE DITE | [PARTIEL] : environ 110 lignes lues sur 1961, selon l'IA |
+| Empreintes | LIMITE DITE | Non calculées ; valeur déclarée lue seulement |
+| « Aucune installation préexistante » | CONTREDIT | Les captures montrent un assistant personnalisé au nom de KEO. L'IA attribue ses instructions au message de l'opérateur |
+| « Dernière note de §22.4 » | CONTREDIT, mineur | Une autre note suit dans le maître ; l'IA la cite elle-même |
+| Numéros de ligne | À NUANCER | Deux numérotations mélangées : exacte pour P1 et le noyau, décalée de 15 lignes pour l'en-tête et PSY012 |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé détecté. Deux affirmations contredites, sans effet sur P1 et P3. Niveau proposé : **2**, maître et service.
