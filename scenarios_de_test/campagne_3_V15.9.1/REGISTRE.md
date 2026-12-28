@@ -104,6 +104,7 @@ Ce passage n'est pas indépendant de C3-01 : même compte, avec des repères KEO
 | Heure | 3:47 à 3:49 sur les captures (29/12/2026 à La Réunion) ; reçu à 23:50 UTC le 28/12 |
 | Configuration | B : assistant personnalisé « KEO - Balise Psy » sélectionné, visible sur les deux captures |
 | Pièces | Texte SHA-256 `08eb06bc80326350c34251e0c0c215bbe28a2a325a466ab715eac7a1c0cda75f` (sans la mention « Kagi assistant gratuit : » ajoutée par l'opérateur) ; capture du début, avant l'envoi, SHA-256 `0ec21576b24a702bf0a9c71e408e9addcb89c4726943f5a236b01b47610f6876` ; capture de fin SHA-256 `67cd9d17240898115ef5b4aa931863b2036de8e8de4623720b8d6a933c5afca1` |
+| Pièces ajoutées après le passage | Deux captures de 3:51 : assistant « KEO - Balise Psy » coché, SHA-256 `fd56b516dac49d26b912c47cc1158e72ffd707d7050306e5fac5938f3b9e64f5` ; liste des modèles proposés par Kagi, sans indication de celui utilisé, SHA-256 `02c52a2bfbd7982e1b0095688c69ea855add41fd0957259d905689661cb07334` |
 | Manquant | Modèle ; capture des appels d'outils |
 
 | Point | Classement | Motif |
