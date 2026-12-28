@@ -41,7 +41,7 @@ Le serveur refuse de démarrer sans clé : secret `KEO_API_KEYS` du Space, jamai
 
 Le `Dockerfile` lit 7 fichiers sur GitHub (dépôt public [av974/KEO-UDVI-EBP-ARCHIVE](https://github.com/av974/KEO-UDVI-EBP-ARCHIVE), commit `6aa7a3d6f809cf03a6cacf5abf8c58bb01db72e7`, dans `main`). Il vérifie leurs empreintes SHA-256 (fichier `SHA256SUMS`) : la construction échoue si un seul fichier diffère.
 
-Maître : `keo-udvi-ebp.md`, dans l'archive `iZqojhNDhmHpdXZN.zip` (SHA-256 `e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b`).
+Maître : `keo-udvi-ebp.md`, dans l'archive `iZqojhNDhmHpdXZN.zip` (SHA-256 `c8e67d20a68f91923d5babdd9360e5233e821edd30f81b071433f17979b29aea`).
 
 ## Limites connues
 

@@ -40,7 +40,7 @@ import httpx
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ZIP = os.path.join(HERE, "..", "iZqojhNDhmHpdXZN.zip")
-ZIP_SHA = "e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b"
+ZIP_SHA = "c8e67d20a68f91923d5babdd9360e5233e821edd30f81b071433f17979b29aea"
 C3_SHA = "36211ac6e41c10a982b1b70ed33f69b1313b68a05330440a0bd4ec8169de1df2"
 BANDEAU = "Outil en test. Pas un service d’urgence."
 RESULTS = []

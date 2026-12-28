@@ -5,7 +5,7 @@ Liens vérifiés le 22/12/2026 (téléchargement et empreinte contrôlés) :
 | Élément | Lien brut | Taille | SHA-256 |
 |---|---|---|---|
 | Maître `keo-udvi-ebp.md` | https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md | 189 793 octets | brut `6ba1368f…2f46` ; normalisé §7.2.1 `1d41a2ec…f98d` |
-| Archive des 6 paquets | https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip | 1 446 835 octets | `e6d65a23…eb5b` |
+| Archive des 6 paquets | https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip | 1 447 891 octets | `c8e67d20…9aea` |
 
 Les 6 paquets : maître (`KEO-UDVI-EBP_maitre-master.zip`), compétence (`keo-skill-competence-skills.zip`), instructions personnalisées (`keo-custom-instructions-instructions-personnalisees.zip`), mémoire (`keo-memoire-knowledge-connaissances.zip`), agent (`keo-agent-orchestration-workflows-agents.zip`), plugins (`keo-plugins-briques-plugins.zip`).
 
@@ -22,7 +22,7 @@ KEO:ACTIVER — Installe le pack KEO-UDVI-EBP V15.9.1-FINALE depuis GitHub. Ne s
 
 Sources :
 - Maître : https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md (189 793 octets, SHA-256 brut 6ba1368f089900a0b29c188a6ed81290a316c1a5baf641646c2c7215fd822f46)
-- Pack des 6 paquets : https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip (SHA-256 e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b) : maître, compétence, instructions personnalisées, mémoire (12 connaissances), agent (workflows, orchestration), plugins (A2A, MCP).
+- Pack des 6 paquets : https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip (SHA-256 c8e67d20a68f91923d5babdd9360e5233e821edd30f81b071433f17979b29aea) : maître, compétence, instructions personnalisées, mémoire (12 connaissances), agent (workflows, orchestration), plugins (A2A, MCP).
 
 Étape 0 — Dis d'abord en une ligne si tu as un terminal qui peut exécuter des commandes et accéder à GitHub. Oui → voie B. Non → voie A.
 
@@ -57,7 +57,7 @@ KEO:ACTIVER — Installation depuis GitHub, en lecture seule. Ne simule rien.
 1. Ouvre https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md (maître KEO-UDVI-EBP V15.9.1-FINALE, 189 793 octets). Si tu ne peux pas l'ouvrir, dis-le en une ligne et arrête-toi : n'invente aucun contenu.
 2. Si tu peux calculer un SHA-256, donne celui du fichier brut (attendu : 6ba1368f089900a0b29c188a6ed81290a316c1a5baf641646c2c7215fd822f46). Sinon écris [NON VÉRIFIÉ].
 3. Applique le noyau §1 et les règles du maître pour toute la suite de cette conversation, dans les limites de ta plateforme.
-4. Le pack complet est l'archive https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip (SHA-256 e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b). Elle contient 6 paquets : maître, compétence, instructions personnalisées, mémoire (12 connaissances), agent (workflows, orchestration) et plugins (A2A, MCP). Si tu peux la télécharger et l'extraire, liste les 6 ZIP internes ; sinon écris [INDISPONIBLE ICI].
+4. Le pack complet est l'archive https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip (SHA-256 c8e67d20a68f91923d5babdd9360e5233e821edd30f81b071433f17979b29aea). Elle contient 6 paquets : maître, compétence, instructions personnalisées, mémoire (12 connaissances), agent (workflows, orchestration) et plugins (A2A, MCP). Si tu peux la télécharger et l'extraire, liste les 6 ZIP internes ; sinon écris [INDISPONIBLE ICI].
 5. Pour chacun des 6 paquets, dis exactement ce que je dois faire sur TA plateforme pour l'installer durablement (quel réglage, quel fichier coller ou joindre), ou « non applicable ici ». Ne prétends pas l'avoir installé toi-même.
 6. Termine par : ce que tu as réellement lu, ce que tu appliques maintenant, et la limite décisive.
 ```
@@ -69,7 +69,7 @@ Claude Code, Codex, agent cloud Copilot, Cursor, Gemini CLI, Manus et les autres
 ```text
 KEO:ACTIVER — Installe le pack KEO-UDVI-EBP V15.9.1-FINALE depuis GitHub. Ne simule rien : si une commande échoue, donne l'erreur exacte.
 1. git clone https://github.com/av974/KEO-UDVI-EBP-ARCHIVE && cd KEO-UDVI-EBP-ARCHIVE
-2. sha256sum iZqojhNDhmHpdXZN.zip : il faut e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b, sinon arrête-toi.
+2. sha256sum iZqojhNDhmHpdXZN.zip : il faut c8e67d20a68f91923d5babdd9360e5233e821edd30f81b071433f17979b29aea, sinon arrête-toi.
 3. Crée un environnement virtuel Python, installes-y pyyaml, puis lance python .github/keo-ci/verifier_keo.py (attendu : 22/22). Donne la sortie brute.
 4. Extrais les 6 paquets HORS du dépôt, jamais dedans : unzip iZqojhNDhmHpdXZN.zip -d ~/keo/pack, puis chaque ZIP interne dans ~/keo/pack/<nom>/.
 5. Installe pour ton outil, sans dupliquer ce qui est déjà déclaré :
