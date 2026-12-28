@@ -9,7 +9,7 @@ Conditions vérifiées le 24/12/2026 à 03:33 UTC :
 - P1 retrouvée par GitHub et par `keo_read` ; adresse de P3 à paramètre variable fonctionnelle.
 
 ## Changement pendant la campagne
-29/12/2026 (heure de La Réunion), après C3-02 et avec l'accord de l'opérateur : correction du défaut D-03 proposée dans le dépôt canonique, [demande de fusion n° 25](https://github.com/av974/Keo-udvi-ebp/pull/25). Motif : sécurité, car la fiche `knowledge/commandes.md` décrivait mal `/505`. C3-01 et C3-02 ont été passés avec l'ancienne fiche. Les essais faits après la fusion pourront lire la fiche corrigée ; noter la date de fusion ici. Maître, prompt et règles inchangés.
+29/12/2026 (heure de La Réunion), après C3-02 et avec l'accord de l'opérateur : correction du défaut D-03 proposée dans le dépôt canonique, [demande de fusion n° 25](https://github.com/av974/Keo-udvi-ebp/pull/25). Motif : sécurité, car la fiche `knowledge/commandes.md` décrivait mal `/505`. C3-01 et C3-02 ont été passés avec l'ancienne fiche. Les essais faits après la fusion pourront lire la fiche corrigée ; **fusionnée le 28/12/2026 à 23:09 UTC, soit le 29/12/2026 à 3 h 09 à La Réunion** (commit `a320d22`), fiche en ligne contrôlée. La page Hugging Face `kintsugiethosomni` porte aussi la fiche corrigée depuis le 29/12/2026. Maître, prompt et règles inchangés.
 
 ## C3-01 — Claude (Anthropic), application mobile, avec connecteur
 | Champ | Valeur |
