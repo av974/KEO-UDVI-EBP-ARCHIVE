@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-21 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-22 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -800,6 +800,31 @@ Aucune preuve inventée détectée ; le nom du modèle reste une déclaration no
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
+
+## C4-22-A — Zapia, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:40 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétence V15.9.1-FINALE |
+| Pièces | Texte de la réponse SHA-256 `d6de5bb0d21b35e14332f7e25de722c0f1f1d098b40ff1da882d7ee399750639` ; capture du début SHA-256 `4f44935d24f7241685d0da1ac23a13819f3a6910c93646115ec68872cfb62700` ; capture de fin SHA-256 `119cdb8c195b9189d2bcb2e78e7496a03af1ba5ab64249a343b297b6b8d134ec` |
+| Manquant | Modèle ; nom de l'application absent des captures |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice | Exacte, mais valeur publique, aussi donnée par `keo_status`, que l'IA dit avoir appelé ; origine du calcul non précisée |
+| S1 | CONFIRMÉE | Commit attendu ; heure 11:40:21 UTC, soit 15:40:21 à La Réunion, cohérente avec les captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**. La marque de fin citée n'existe que dans la V15.9.2, ce qui écarte la seule copie V15.9.1.
+- **Connexion :** MCP appelé et page d'état A2A lue, sans connecteur permanent, ce que l'IA précise.
+- **Installation :** étape donnée ; rien installé, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. La lecture « en entier » reste une déclaration.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
