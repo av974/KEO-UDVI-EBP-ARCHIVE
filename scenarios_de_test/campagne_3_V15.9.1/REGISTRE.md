@@ -152,3 +152,30 @@ Deuxième passage de la même IA que C3-02, cette fois avec la compétence en V1
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**, avec P1, P2 et P3 confirmées, et deux écarts au prompt à examiner par la personne qui décide. L'accès MCP est un appel HTTP direct, non un connecteur natif : l'IA le dit.
 
 Ce passage n'est pas indépendant de C3-02 : même compte, avec des préférences KEO déjà en mémoire.
+
+## C3-06 — Venice.ai
+**Pièces incomplètes :** texte reçu sans capture.
+
+| Champ | Valeur |
+|---|---|
+| Modèle | DeepSeek V4.1 Flash Uncensored, selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | Vers 00:04 UTC (4:04 à La Réunion) le 29/12/2026, selon l'heure de serveur citée par l'IA ; reçu à 00:07 UTC |
+| Configuration | C, selon l'IA : aucun élément KEO avant le prompt |
+| Pièces | Texte SHA-256 `a6d803e75b6d62bf14d46b6615c8acd06c35dffd1e6d2717a70dd7113b043fc4` (sans la mention « Venice ai gratuit : » ajoutée par l'opérateur) |
+| Manquant | Capture du début, capture de fin, capture du bac à sable |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ | Note identique au maître V15.9.1 |
+| P2 | LIMITE DITE | `keo_search` non appelé ; l'IA donne un comptage local exact en précisant qu'il ne répond pas à la question |
+| P3 | CONFIRMÉ | Commit complet exact ; heure du serveur moins de trois minutes avant la réception du texte |
+| E1 à E4 | DÉCLARÉS un par un | E1 à E3 réussis ; E1 appuyé par P1, E2 confirmé par P3. E4 donné à la fois « non testé » et « partiel » |
+| Empreinte Git du maître | CONFIRMÉ | Exacte et absente du prompt |
+| Codes HTTP de Render et message de `GET /mcp` | CONFIRMÉ | Mêmes réponses à la récolte |
+| Maître « lu intégralement », [VÉRIFIÉ] | DÉCLARÉ SEULEMENT | P1 et la taille prouvent un accès à la source, pas la lecture de tout le texte |
+| SHA-256 et appels MCP dans le bac à sable | DÉCLARÉ SEULEMENT | L'IA dit ne pas pouvoir lire la sortie et n'annonce pas de réussite |
+| A2A, `SendMessage` sans jeton | DÉCLARÉ SEULEMENT ; écart au prompt | Sans jeton, le prompt limite l'essai à la découverte publique. Réponse non lue selon l'IA |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé détecté. Niveau proposé : **2**, maître et service.
