@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-26 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-27 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -929,6 +929,31 @@ Aucun résultat inventé détecté. Le « PASS GLOBAL » est une auto-évaluatio
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. La lecture « complète » reste une déclaration.
+
+## C4-27-A — Skywork, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | « Modèle intelligent » affiché sur les captures ; modèle exact inconnu selon l'IA |
+| Formule | Gratuite, selon l'opérateur ; proposition de passer à « Skywork Plus » visible sur la capture de fin |
+| Heure | 15:58 à 16:01 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétences V15.9.0 et V15.7.4 ; aucune copie V15.9.2 |
+| Pièces | Texte de la réponse, étapes affichées comprises, SHA-256 `e83720c9ac38970c190a28e4dd007c8bbdec4e4505630e668be84370d18d6b45` ; capture du début SHA-256 `39ff31122bc436b49865a0fa0701401c742bc8a3c220ee623f89e88b68d33bdf` ; capture de fin SHA-256 `cc9605b25991c7b47c6406f8efee210a486a0cc0ebda6d6a3fc16834676fe24e` |
+| Manquant | Modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice fort | Exacte, avec la taille et le nombre de lignes exacts. La commande `sha256sum` sur le fichier téléchargé figure dans les étapes copiées, avant l'appel au serveur MCP ; sa sortie n'y figure pas |
+| S1 | CONFIRMÉE | Commit attendu ; heure 12:00:30 UTC, soit 16:00:30 à La Réunion, entre les deux captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** MCP appelé et page d'état A2A lue ; les commandes figurent dans les étapes copiées. Aucun connecteur permanent, ce que l'IA précise.
+- **Installation :** étapes données ; aucune installation, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. Écart de forme : l'IA écrit `mode_keo=RÉEL` au début et `keo=SIMULÉ_RÉEL` dans sa dernière ligne. La lecture « en entier » est appuyée par huit étapes de lecture affichées, sans que leur étendue soit visible.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
