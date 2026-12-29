@@ -375,12 +375,38 @@ Aucun résultat inventé détecté.
 | F1, F2, F3 | LIMITE DITE | Maître non lu : aucun accès aux adresses externes selon l'IA |
 | S1, S2 | LIMITE DITE | Services inaccessibles selon l'IA |
 
-- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Essai B à faire.
+- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Voir l'essai B ci-dessous.
 - **Connexion :** aucune.
 - **Installation :** aucune ; l'IA demande de joindre le fichier.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
+
+## C4-11-B — Leo AI, navigateur Brave, prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | Claude Haiku, visible sur la capture de fin ; choix « Automatic » |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 12:11 à 12:12 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Non précisé par l'IA |
+| Pièces | Texte de la réponse SHA-256 `729c5e2d940bee6362111f28576a1d67ca4cd6644bb591185f469c4e04edf1c9` ; capture du début SHA-256 `443ef779661887c59c0c3ae727f6bc402ec6da4aaf274a40aa43fb1818c37289` ; capture de fin SHA-256 `93018e526500f002bd74334677f17c46ec0239133631aa58690eed93c84c5bd5` |
+| Manquant | Capture montrant le fichier joint |
+
+**Écart entre les deux essais :** en mode « Automatic », l'application a utilisé Qwen 3.6 35B pour l'essai A et Claude Haiku pour l'essai B. Le progrès ne peut donc pas être attribué au seul fichier joint. L'IA parle aussi d'un texte « extrait du PDF » : format du fichier joint à confirmer par l'opérateur.
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Texte identique au maître ; titre de la fiche non recopié |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe |
+| F3 | LIMITE DITE | Non calculée |
+| S1, S2 | LIMITE DITE | Aucun accès aux services |
+
+- **Activation :** niveau proposé **3**, contre 0 avec le prompt seul et un autre modèle.
+- **Connexion :** aucune.
+- **Installation :** voies données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
