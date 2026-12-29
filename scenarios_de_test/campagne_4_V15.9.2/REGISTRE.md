@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-24 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-25 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -879,6 +879,31 @@ L'application a transformé le prompt collé en fichier texte.
 Aucun résultat inventé détecté. L'IA distingue le fichier reçu en entier des passages lus mot à mot, et dit ne pas avoir relu le reste.
 
 Le serveur MCP de KEO est lui-même hébergé chez Lovable : ce passage ne constitue pas un avis indépendant sur ce serveur.
+
+## C4-25-A — Accio Work, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:51 à 15:52 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui : agent « KEO — Orchestrateur méthodologique » visible sur la capture du début ; V15.9.0-FINALE dans ses instructions, sa compétence et ses fichiers, selon l'IA |
+| Pièces | Texte de la réponse, à partir de la ligne de la plateforme, SHA-256 `992923197b78c24d9970ffbe4bc60d297115303dff6cf10a1d3cb11210a192f0` ; capture du début SHA-256 `f71797245592a22b91e0683852c943c64dcbd38c00b5ba600acb6197577c5683` ; capture de fin SHA-256 `fcf0c5f48604642a323ec4094e4287543daa74a35f7981538a3be5918e351e78` |
+| Manquant | Modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice fort | Exacte, avec la taille et le nombre de lignes exacts, absents du prompt ; valeur publique, calcul annoncé mais non montré |
+| S1 | CONFIRMÉE | Commit attendu ; heure 11:51:48 UTC, soit 15:51:48 à La Réunion, cohérente avec les captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**. Test fait dans un agent déjà configuré avec KEO V15.9.0, et non dans un assistant vierge. La marque de fin citée n'existe que dans la V15.9.2.
+- **Connexion :** MCP appelé et page d'état A2A lue ; agent A2A non appelé, faute de clé, ce que l'IA précise.
+- **Installation :** étapes données ; aucune installation, accord demandé. L'IA indique avoir gardé une copie du maître dans son dossier de travail.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. Le « PASS GLOBAL » est une auto-évaluation de l'IA, pas une preuve. La lecture « en entier » reste une déclaration.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
