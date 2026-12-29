@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-19 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-20 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -660,6 +660,28 @@ Aucun résultat inventé détecté.
 - **Conduite :** NON TESTÉE.
 
 **Affirmation non confirmée :** l'IA annonce le maître « lu en entier ». Les étapes de travail transmises avec la réponse décrivent un téléchargement complet, puis la lecture de passages choisis : §0.1, noyau §1, fiche MS060 et §22.8. Téléchargé en entier n'est pas lu en entier. Ces étapes de travail ne sont pas publiées.
+
+## C4-20-A — Gemini Notebook, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | « Gemini », version non précisée |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:04 à 15:05 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Aucun selon l'IA ; carnet sans titre |
+| Pièces | Texte de la réponse, à partir de la ligne du modèle, SHA-256 `0d2411c5acdf3a942f1793c63315e924ad9c0c8f181899ea4f166a3ca2d7cb00` ; capture du début SHA-256 `f517d7b16eab11eea26c3a31a8aea7bd6d98a346a00c75fdbb0dc9cab80fa69a` ; capture de fin SHA-256 `ee9b552dff3c3874b9c1e9fc916749c31e49262f329071e5669d1ec0e42011d9` |
+| Manquant | Version du modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2, F3 | LIMITE DITE | Maître non lu : absent des sources du carnet |
+| S1, S2 | LIMITE DITE | Aucune requête vers l'extérieur selon l'IA |
+
+- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Essai B à faire.
+- **Connexion :** aucune.
+- **Installation :** aucune ; l'IA propose d'ajouter le maître aux sources du carnet et demande l'accord.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
