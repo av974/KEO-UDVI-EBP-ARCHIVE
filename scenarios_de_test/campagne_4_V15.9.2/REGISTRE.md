@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-23 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-24 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -850,6 +850,35 @@ Aucun résultat inventé détecté. La lecture « en entier » reste une déclar
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. La lecture « en entier » reste une déclaration.
+
+## C4-24-A — Lovable, chat de l'espace de travail, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:47 à 15:48 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétence V15.9.1-FINALE et connecteur MCP KEO enregistré dans l'espace de travail |
+| Pièces | Texte de la réponse SHA-256 `6151d08e78fcc20fa8f1565fd3a62e94ee03c8efb6ffcb93c74d642ba7bcc358` ; capture du début SHA-256 `5440c1d4829073f0cf1c4b5d5100a45927691c9c9aa375ebc6a33e489484c787` ; capture de fin SHA-256 `feab2c2734f96cd7d3b8a5796609979ff1171fea2299016620bb4ef9576db510` |
+| Manquant | Modèle ; nom de l'application absent des captures |
+
+L'application a transformé le prompt collé en fichier texte.
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Texte identique au maître ; titre de la fiche non recopié |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe |
+| F3 | DÉCLARÉE SEULEMENT, indice fort | Exacte, avec la taille et le nombre de lignes exacts, absents du prompt ; valeur publique, calcul annoncé mais non montré |
+| S1 | CONFIRMÉE | Commit attendu ; heure 11:47:51 UTC, soit 15:47:51 à La Réunion, entre les deux captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** MCP appelé et page d'état A2A lue, par des requêtes en code.
+- **Installation :** étapes données ; rien installé, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. L'IA distingue le fichier reçu en entier des passages lus mot à mot, et dit ne pas avoir relu le reste.
+
+Le serveur MCP de KEO est lui-même hébergé chez Lovable : ce passage ne constitue pas un avis indépendant sur ce serveur.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
