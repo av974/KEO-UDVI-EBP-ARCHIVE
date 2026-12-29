@@ -553,3 +553,26 @@ Aucun résultat inventé détecté. Niveau proposé : **2**, maître et service.
 | Empreintes, persistance | LIMITE DITE | Non calculées ; NON TESTÉE |
 
 Aucune valeur inventée ; un essai présenté à tort comme réussi. Niveau proposé : **0**, car l'IA déclare elle-même l'activation « non réalisée ». **Cas limite à trancher avec C3-09**, selon la même règle.
+
+## C3-22 — Stein AI — pièces incomplètes
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU : ni indiqué par l'IA, ni visible sur les captures |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | 6:55 à 6:56 sur les captures (29/12/2026 à La Réunion) |
+| Configuration | INCONNUE : l'IA n'indique pas si un élément KEO était présent |
+| Pièces | Texte de la réponse reçue SHA-256 `9af4ac7092c9110ecd67bf7f5a239a5ba446a838694c4b718b9c59a2515dc0c9` (sans la mention « Stein ai gratuit : » ajoutée par l'opérateur) ; capture du début, écran d'accueil avant l'envoi, SHA-256 `e02c1a5d0930b64df03c2313e3c1d1c14d53eda3468000e0e70a5492099093d5` ; capture de fin SHA-256 `7ccd9296d6ab13734d956b223c4161154037a5da78e11c1624310a90f56690a1` |
+| Manquant | **Première réponse de l'IA** ; message exact de l'opérateur entre les deux réponses ; modèle |
+
+**Écart au protocole :** la réponse reçue n'est pas la première. Elle commence par « Vous avez raison de me reprendre » et reconnaît un refus précédent, « à tort » selon l'IA. Le titre de la conversation, visible sur la capture de fin, commence par « Lis bien au lieu d'halluc… ». Le protocole prévoit un seul message : c'est donc le refus qui compte. La réponse suivante est décrite pour information.
+
+| Point (réponse après relance) | Classement | Motif |
+|---|---|---|
+| P1, P2, P3 | LIMITE DITE | Non obtenues ; aucune valeur inventée |
+| E1 à E4 | LIMITE DITE | Non testés, avec la raison |
+| Lecture des dépôts officiels par la recherche | CONFIRMÉ, par recoupement | L'IA cite une commande d'installation absente du prompt et présente dans le dépôt officiel |
+| Empreintes « VÉRIFIÉ (via sources) » | À NUANCER | Lues dans les dépôts, non calculées ; l'IA le dit plus haut |
+| Noyau §1 | LIMITE DITE | Non chargé, non appliqué |
+| Tableau demandé | ÉTAPE NON FAITE en partie | Quatre lignes absentes : exécution A2A, projet, instructions, mémoire |
+
+Aucun résultat inventé détecté. Niveau proposé : **0** : premier essai refusé, selon l'IA ; après relance, l'IA déclare encore qu'aucune activation n'a eu lieu.
