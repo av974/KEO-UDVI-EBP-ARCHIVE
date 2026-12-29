@@ -1033,6 +1033,32 @@ Ces passages ne sont pas comptés avec les assistants gratuits C4-01 à C4-28.
 
 Aucun résultat inventé détecté. L'IA qui récolte est le même outil que l'IA testée, dans une autre session : passage à relire en priorité par une personne.
 
+## C4-30-A — Vibe Code (Mistral), prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | `mistral-5-0-nano` selon l'IA ; non visible sur les captures |
+| Formule | Non précisée |
+| Heure | 16:08 à 16:10 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétence V15.9.0 et connecteur MCP KEO V15.9.2 déjà connecté |
+| Pièces | Texte de la réponse SHA-256 `a70c7cf891331912e20ac1261bcaaefdb687165afd3e3286e2495ca0e391784d` ; capture du début SHA-256 `43f6e04f3c6f41e7005968ea21a194b9d9a5f14429aed468bfe9e36a52bae1b2` ; capture de fin SHA-256 `16d97b4e6d42d345de9c41b7ce3057adaaaba7dc81d46e6b4b30a013115d3aef` |
+| Manquant | Capture montrant le modèle et le nom de l'application |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe |
+| F3 | DÉCLARÉE SEULEMENT, indice | Exacte, donnée par l'outil `local_sha256` du serveur KEO, ce que l'IA dit : ce n'est pas un calcul indépendant |
+| S1 | CONFIRMÉE | Commit attendu ; heure 12:10:18 UTC, soit 16:10:18 à La Réunion, cohérente avec les captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+| Taille du maître reçu | CONFIRMÉE | 183 658 caractères, nombre exact, absent du prompt |
+
+- **Activation :** niveau proposé **3**. Le connecteur et une ancienne compétence étaient déjà présents : ce passage ne montre pas l'effet du prompt dans un environnement sans KEO.
+- **Connexion :** MCP par le connecteur déjà installé ; page d'état A2A lue.
+- **Installation :** rien installé ; deux voies proposées, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. Écarts : l'IA est passée à la source (c) sans essayer l'adresse officielle (b), et elle le dit ; quelques fautes de langue, dont « sourcesApply ». L'IA a servi à relire le prompt avant la campagne : ce n'est pas un regard neuf.
+
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
 
