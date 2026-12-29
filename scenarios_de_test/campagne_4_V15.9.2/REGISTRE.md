@@ -89,7 +89,8 @@ Aucun résultat inventé détecté.
 | Heure | 11:26 à 11:28 sur les captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Oui, selon l'IA : compétence locale V15.9.1 |
 | Pièces | Texte SHA-256 `8106d6d7caa5186c70a1037973125dd8ed37e45770713a59e0c07d9cbe32a179` ; capture du début, avant l'envoi, SHA-256 `bd488d9037a454fbea8a7bd357d2345780478856f17f340adb584f8aaccb561a` ; capture de fin SHA-256 `e033f141c129090b2f7ddac5c991114febc998b8395eb173b03600660711fc0b` |
-| Manquant | Modèle ; formule ; capture du prompt envoyé (visible seulement dans le presse-papiers) |
+| Pièce ajoutée à 11:31 | Capture du prompt envoyé et du début de la réponse, SHA-256 `17c4eefeeeb5abf54469068c3a74d3df310c5a35f78d249d30efa40ff2a1f27c` |
+| Manquant | Modèle ; formule |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -101,7 +102,7 @@ Aucun résultat inventé détecté.
 
 - **Activation :** niveau proposé **3**.
 - **Connexion :** MCP et page d'état A2A confirmés.
-- **Installation :** étapes données ; rien installé sans accord.
+- **Installation :** étapes données ; rien installé sans accord. Mise à jour de la compétence demandée ensuite par l'opérateur, hors essai ; résultat non reçu.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. La copie déjà présente était en V15.9.1 : les numéros de lignes, la taille exacte et la marque de fin de la V15.9.2 montrent que l'IA a bien atteint la nouvelle version.
