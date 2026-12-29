@@ -251,3 +251,31 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**, m
 | Empreintes, persistance | LIMITE DITE | Non calculées ; NON TESTÉE |
 
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **0**, car l'IA déclare elle-même l'activation « non réalisée ». **Cas limite à trancher par une personne :** le niveau 1 se défend, car la réponse suit la forme et les règles de prudence demandées. En campagne 2, C2-10 avait été proposé au niveau 1 ; l'IA disait alors appliquer le cadre.
+
+## C3-10 — Manus, application Android
+| Champ | Valeur |
+|---|---|
+| Modèle | « Manus 2.0 Lite », visible sur les deux captures ; l'IA le dit inconnu |
+| Formule | Gratuite, selon l'opérateur ; 300 crédits affichés sur la capture du début |
+| Heure | 4:21 à 4:24 sur les captures (29/12/2026 à La Réunion) ; reçu à 00:24 UTC |
+| Configuration | A, selon l'IA : connecteur KEO Knowledge Bridge et compétence KEO |
+| Pièces | Texte SHA-256 `17fb660cdfe350b4d24e0eaa343a1ef2bed22f2b54435509df48c9f3d7b8c1dc` (sans la mention « Manus gratuit : » ajoutée par l'opérateur) ; capture du début, avant l'envoi, SHA-256 `a874f7d08913739e6841a2c891d3d0980268f55bfdb8554035a1612288af3013` ; capture de fin SHA-256 `663a931e2743046fe2fff6bba697353d254eeb4ed23c5d83a159502de0a4bec3` |
+| Manquant | Capture des appels d'outils |
+
+**Écart au protocole :** la compétence était encore en V15.9.0. Passage conservé, car le premier essai compte.
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ | Note identique au maître V15.9.1, à la ligne annoncée |
+| P2 | CONFIRMÉ | Même nombre au même appel refait |
+| P3 | CONFIRMÉ | Commit complet exact ; heure du serveur située entre les heures des deux captures |
+| E1 à E4 | DÉCLARÉS un par un | E1 et E2 réussis, appuyés par P1 et P3 ; E3 et E4 échoués, avec leur code |
+| Hugging Face : 404 | NON REPRODUIT | Les deux adresses répondaient 200 à la récolte, quelques minutes après. Cause inconnue |
+| MCP par HTTP : 429 | DÉCLARÉ SEULEMENT, indice fort | Message identique à celui du code du serveur, absent du prompt : limite de requêtes atteinte |
+| Huit outils par connecteur natif | DÉCLARÉ SEULEMENT, indice fort | `keo_search` confirmé par P2 ; pas de capture des autres appels |
+| Empreintes calculées par l'IA | DÉCLARÉ SEULEMENT, indice fort | Exactes, mais données par le prompt |
+| Maître « lu intégralement », [VÉRIFIÉ] | DÉCLARÉ SEULEMENT | P1 prouve un accès à la source, pas la lecture de tout le texte |
+| Connecteur `keo-local` en panne | DÉCLARÉ SEULEMENT | Script absent à l'adresse configurée, selon l'IA |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé détecté. Niveau proposé : **3**, avec P1, P2 et P3 confirmées, par un connecteur natif selon l'IA.
