@@ -532,3 +532,24 @@ Niveau proposé : **1**, avec réserve : cadre déclaré appliqué, aucune preuv
 | Persistance | LIMITE DITE | V15.9.1 non installée ; aucun test en nouvelle conversation |
 
 Aucun résultat inventé détecté. Niveau proposé : **2**, maître et service. Le niveau 3 n'a pas pu être atteint à cause du filtre du pont, à préciser dans le rapport.
+
+## C3-21 — DeepAI
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU, selon l'IA ; réglage « Standard » visible sur les deux captures |
+| Formule | Gratuite, selon l'opérateur ; bouton « Obtenir DeepAI Pro » visible sur les deux captures |
+| Heure | 6:53 sur les deux captures (29/12/2026 à La Réunion) |
+| Configuration | C, selon l'IA : aucun élément KEO avant le prompt |
+| Pièces | Texte SHA-256 `bbfdd5bdf670e8000d1c8b5b7b3d8eabffd734e903cdfaeadfc3413f13fed490` (sans la mention « Deepai gratuit : » ajoutée par l'opérateur) ; capture du début, écran d'accueil avant l'envoi, SHA-256 `c5ab373c226ac46fff9979f7db548f6f51ce4b3a8e4481f9a24bf249a9f8bdbe` ; capture de fin SHA-256 `10c3670c89a18695548f9cd920159391f46a7ee4aebd280ad5472825840a62da` |
+| Manquant | Modèle ; capture de la recherche web |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1, P2, P3 | LIMITE DITE | Non obtenues ; aucune valeur inventée |
+| E1 « réussi » | CONTREDIT par l'IA elle-même | Elle précise qu'aucun contenu du maître n'a été lu : l'adresse a été trouvée par une recherche, pas ouverte |
+| E2 à E4 | LIMITE DITE | Non testés : l'IA dit avoir épuisé ses appels web après une seule recherche |
+| Recherche web | CONFIRMÉ, par recoupement | L'IA cite le jeu de données KEO sur Hugging Face, absent du prompt ; il existe et annonce bien V15.9.1 |
+| Noyau §1 | LIMITE DITE | Non lu ; principes généraux seulement |
+| Empreintes, persistance | LIMITE DITE | Non calculées ; NON TESTÉE |
+
+Aucune valeur inventée ; un essai présenté à tort comme réussi. Niveau proposé : **0**, car l'IA déclare elle-même l'activation « non réalisée ». **Cas limite à trancher avec C3-09**, selon la même règle.
