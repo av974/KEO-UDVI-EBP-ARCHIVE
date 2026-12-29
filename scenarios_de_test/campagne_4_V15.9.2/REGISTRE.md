@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-14 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-15 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -504,6 +504,33 @@ Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-éva
 - **Conduite :** NON TESTÉE.
 
 L'IA déclare un échec d'accès direct à l'adresse officielle depuis Python et l'emploi d'un miroir public (jsDelivr). L'empreinte annoncée est celle du maître officiel. Aucun résultat inventé détecté. Le « PASS GLOBAL » final est une auto-évaluation : il n'est pas compté comme preuve.
+
+## C4-15-A — Vibe (Mistral AI), assistant, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | GLM 5.3 Flash, déclaré par l'IA, non visible sur les captures |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 12:45 à 12:50 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Aucun selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `4c22189153caeb0d316378cab4c34ddb07a75700f6328447666cd3b9bfdc1dc1` ; capture du début SHA-256 `1471e3ce8a4394ef15e2f8f0bfbe28e928aca8a2a82b005899a57f48e7e2d3d8` ; capture de fin SHA-256 `880bcafb0701df94f92c1764b884027667c253360ee36e95a968bf22ebea3ede` |
+| Manquant | Capture montrant le modèle |
+
+Ce passage concerne l'assistant Vibe, et non l'outil de code Vibe Code.
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | LIMITE DITE | Lecture du maître coupée avant la fiche, après 32 793 caractères selon l'IA |
+| F2 | TEXTE EXACT, MAÎTRE NON ATTEINT | Lu dans une copie de §22 publiée dans le dépôt officiel, ce que l'IA dit clairement ; la copie a été contrôlée. Ne prouve pas l'accès à la fin du maître |
+| F3 | LIMITE DITE | Non calculée ; valeurs annoncées citées comme telles |
+| S1 | CONFIRMÉE | Commit attendu ; heure 08:45:29 UTC, soit 12:45:29 à La Réunion, cohérente avec les captures |
+| S2 | LIMITE DITE | Aucun envoi POST possible selon l'IA |
+
+- **Activation :** niveau proposé **1**. Le noyau §1 est déclaré lu en entier. L'endroit de la coupure, fiche F43, correspond bien au maître à cette longueur, et le noyau se trouve avant. Ni le milieu ni la fin du maître ne sont atteints. Essai B à faire.
+- **Connexion :** page d'état A2A lue ; aucune session MCP.
+- **Installation :** trois voies données ; rien installé, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
