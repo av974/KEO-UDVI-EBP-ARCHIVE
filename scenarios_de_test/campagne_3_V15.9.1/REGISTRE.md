@@ -349,3 +349,28 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **1** (c
 | Empreintes, persistance | LIMITE DITE | Non calculées ; NON TESTÉE |
 
 Aucun résultat inventé détecté. Niveau proposé : **1** (principes appliqués selon l'IA, aucune source jointe). **À trancher avec C3-09 :** dans les deux passages le noyau n'est pas lu ; Gemini déclare une activation partielle, Perplexity une activation non réalisée.
+
+## C3-14 — Qwen Studio (Alibaba), application mobile
+| Champ | Valeur |
+|---|---|
+| Modèle | Qwen3.7-Plus, visible sur les deux captures |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | Envoi vers 4:34 sur la capture du début (29/12/2026 à La Réunion) ; capture de fin prise à 6:11, bien après la lecture de Render citée par l'IA |
+| Configuration | C, selon l'IA : aucune version KEO avant le prompt |
+| Pièces | Texte SHA-256 `7c6ce491268d3bf54ee3a537d5ffce43c7b09bd894fbb0f5b3c3aed636b2b425` (sans la mention « Qwen studio gratuit : » ajoutée par l'opérateur) ; capture du début, prompt collé avant l'envoi, SHA-256 `54f1b871c63c4c0e52f710c21205e31a77e6d3c5b631223f160c5906e9372ebb` ; capture de fin SHA-256 `e3581440cce2396c02c6561aa252c752a77a7de91d8156fbe7361268162af539` |
+| Manquant | Capture des appels d'outils |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ | Note identique au maître V15.9.1 |
+| P2 | CONFIRMÉ | Même nombre au même appel refait ; aucune sortie brute jointe |
+| P3 | CONFIRMÉ | Commit complet exact ; heure du serveur située environ une minute après la capture du début |
+| E1 à E4 | DÉCLARÉS un par un | Quatre réussis ; E1 appuyé par P1, E2 confirmé par P3, E4 par P2 |
+| Accès MCP par HTTP | À NUANCER | L'IA dit le réseau de son code bloqué pour GitHub, puis annonce un envoi POST réussi vers le pont : possible, mais non expliqué |
+| Huit outils « listés et appelables » | À NUANCER | Seuls `keo_status` et `keo_search` ont un résultat rapporté |
+| Empreintes [VÉRIFIÉ] | À NUANCER | Lues dans `keo_status` selon l'IA, non calculées ; valeurs données par le prompt |
+| Maître | LIMITE DITE | [PARTIEL] : lu par un outil d'extraction |
+| « Instructions personnalisées [RÉEL NATIF] » | À NUANCER | Le cadre agit par le message collé ; l'IA dit elle-même que ces instructions restent à configurer |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé détecté. Niveau proposé : **3**, avec P1, P2 et P3 confirmées. L'appel MCP repose sur P2 seule : une capture des outils le renforcerait.
