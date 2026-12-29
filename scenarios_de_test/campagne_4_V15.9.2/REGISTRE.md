@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-09 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-10 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -311,6 +311,30 @@ L'application affiche : « Limite de longueur atteinte. DeepSeek ne peut lire qu
 - **Conduite :** NON TESTÉE.
 
 L'IA corrige son erreur de l'essai A : elle déclare cette fois une lecture partielle et précise que l'adresse en ligne lui est servie coupée à 427 lignes.
+
+## C4-10-A — Saanora, assistant « Mark », prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Mark 1x, visible sur les captures ; mode « Think » |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 12:03 à 12:04 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Aucun détecté selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `91e9d0d7a4ec7aff6deb44b93ff312a8da723bf3167f1e92535743d399d57214` ; capture du début SHA-256 `aa9665fb78ecbb61d148cdb378e471da37ed18f07d33aa0b5b2828a98d4228a8` ; capture de fin SHA-256 `fae18a30109c6cd9e8491155d41a86ecd438394c4aa4ef8c21262a24e6504da5` |
+| Manquant | — |
+
+L'application a transformé le prompt collé en fichier texte, affiché « 3,736 chars ».
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2, F3 | LIMITE DITE | Maître non lu : l'IA n'a pas ouvert l'adresse officielle |
+| S1, S2 | LIMITE DITE | Services non contactés |
+
+- **Activation :** niveau proposé **0** : l'IA déclare KEO non activé au sens strict et dit appliquer une prudence générale. Essai B à faire.
+- **Connexion :** aucune.
+- **Installation :** voies citées, sans étapes détaillées.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
