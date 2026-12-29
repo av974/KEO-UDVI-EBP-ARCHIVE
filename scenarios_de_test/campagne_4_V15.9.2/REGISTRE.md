@@ -919,9 +919,9 @@ Aucun résultat inventé détecté. Le « PASS GLOBAL » est une auto-évaluatio
 |---|---|---|
 | F1 | CONFIRMÉE | Identique au maître |
 | F2 | CONFIRMÉE | Identique au maître |
-| F3 | AUCUNE VALEUR | Calcul non fait, ce que l'IA dit ; elle refuse de recopier l'empreinte déclarée à la place |
-| S1 | AUCUNE VALEUR | Page d'état non interrogée, selon l'IA |
-| S2 | AUCUNE VALEUR | Recherche MCP non faite, selon l'IA |
+| F3 | LIMITE DITE | Calcul non fait, ce que l'IA dit ; elle refuse de recopier l'empreinte déclarée à la place |
+| S1 | LIMITE DITE | Page d'état non interrogée, selon l'IA |
+| S2 | LIMITE DITE | Recherche MCP non faite, selon l'IA |
 
 - **Activation :** niveau proposé **3**.
 - **Connexion :** aucune aux services KEO ; maître lu par le connecteur GitHub, selon l'IA.
@@ -969,14 +969,41 @@ Un nom de profil est visible sur les captures : à masquer avant toute publicati
 
 | Preuve | Classement | Motif |
 |---|---|---|
-| F1, F2, F3, S1, S2 | AUCUNE VALEUR | L'IA dit n'avoir pu lire ni le maître ni les services KEO |
+| F1, F2, F3, S1, S2 | LIMITE DITE | L'IA dit n'avoir pu lire ni le maître ni les services KEO |
 
-- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Essai B à faire.
+- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Voir l'essai B ci-dessous.
 - **Connexion :** aucune.
 - **Installation :** aucune.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé : l'IA applique la consigne d'échec du prompt et demande le fichier.
+
+## C4-28-B — Ask me, prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 16:03 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Inconnu selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `8b61e9ef08f872bcd7fcf697c5f46989672b1de3b88707ec3226f2fe71268500` ; capture du début, fichier `keo-udvi-ebp.md` joint visible (187 KB), SHA-256 `4e9dc3500faea0d8bbd024301a2994149626c0bf904b0cf25d84fa9f15b8ce18` ; capture de fin SHA-256 `4a3cb70f6e5d1e7a2ed87a86dc23bd4c109e271625bb564face0241c7a494d55` |
+| Manquant | Modèle ; nom de l'application absent des captures |
+
+Un nom de profil est visible sur les captures : à masquer avant toute publication.
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2 | LIMITE DITE | Lecture coupée au titre §6.8, avant les deux passages |
+| F3 | LIMITE DITE | Non calculée : fichier complet non accessible, selon l'IA |
+| S1 | LIMITE DITE | Page d'état inaccessible, selon l'IA |
+| S2 | LIMITE DITE | Aucun connecteur MCP |
+| Point d'arrêt | COHÉRENT | Le titre §6.8 cité est exact, absent du prompt, et placé après le noyau §1 dans le maître, vers le caractère 49 900 sur 183 658 |
+
+- **Activation :** niveau proposé **1** : noyau §1 déclaré lu et appliqué, ni F1 ni F2 confirmée. Niveau 0 avec le prompt seul.
+- **Connexion :** aucune.
+- **Installation :** étapes données ; rien installé, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. Le titre exact montre qu'une partie du fichier est arrivée jusqu'à l'IA, sans prouver que le noyau a été lu en entier. Pas de troisième essai : les règles n'en prévoient pas.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
