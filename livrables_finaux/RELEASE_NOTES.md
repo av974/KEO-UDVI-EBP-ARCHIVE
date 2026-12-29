@@ -1,10 +1,25 @@
-# KEO-UDVI-EBP V15.9.1-FINALE — notes de version (2026-12-22)
+# KEO-UDVI-EBP V15.9.2-FINALE — notes de version (2026-12-29)
 
-> La section V15.9.0 reprend le texte de la Release GitHub `v15.9.0-finale` du dépôt `av974/Keo-udvi-ebp` ; V15.9.1 n'a pas encore de Release.
+> La section V15.9.0 reprend le texte de la Release GitHub `v15.9.0-finale` du dépôt `av974/Keo-udvi-ebp`.
 
 ---
 
-## 🆕 V15.9.1-FINALE — 2026-12-22
+## 🆕 V15.9.2-FINALE — 2026-12-29
+
+* Correctif de patch (§16.2) : règles, conduites de crise, garde-fous et numéros inchangés.
+* Maître : 191 917 octets · 1 997 lignes · signature `KEO-UDVI-EBP-V15.9.2-FINALE-2026-12-29`
+* Empreinte normalisée §7.2.1 : `781d7e204effcbec62d11e503abd666915a54918d70b7200ce3913dcc6b16f90`
+* Empreinte brute : `65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3`
+* §0.1 : activer, connecter et installer, avec les adresses officielles.
+* §22.4 : territoire indiqué numéro par numéro ; source du 114 vérifiée le 2026-12-29.
+* §11.4 et §13.2 : résultats des tests et état réel décrits chacun en un seul endroit.
+* Marque de fin de fichier, pour repérer une lecture coupée.
+* Paquets, PDF et configurations alignés. Détail : `CORRECTIONS-2026-12-29-V15.9.2.md` (paquet maître).
+* Archive `iZqojhNDhmHpdXZN.zip` — 1466306 octets — SHA-256 `ef65cd45e6859f6d2e96f6932d3e6fc3f72b5b3c7fdb6342231f13d4e989788c`
+
+---
+
+## V15.9.1-FINALE — 2026-12-22
 
 * Correctif de patch (§16.2) : aucune règle, fiche ni garde-fou modifié.
 * Maître : 189 793 octets · 1 961 lignes · signature `KEO-UDVI-EBP-V15.9.1-FINALE-2026-12-22`
@@ -12,7 +27,8 @@
 * Empreinte brute : `6ba1368f089900a0b29c188a6ed81290a316c1a5baf641646c2c7215fd822f46`
 * §22.4 : 15, 17, 18, 112, 119, 196 et 3919 vérifiés sur service-public.gouv.fr le 2026-12-22 ; 3020 renvoyé vers le 3018.
 * Paquets : versions, noms d'archives et chemins alignés ; accès aux serveurs MCP réels et à l'agent A2A pilote dans le paquet Plugins ; date erronée corrigée dans les instructions ChatGPT ; PDF régénérés.
-* Archive `iZqojhNDhmHpdXZN.zip` — 1446835 octets — SHA-256 `e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b`
+* Archive `iZqojhNDhmHpdXZN.zip` — 1447891 octets — SHA-256 `c8e67d20a68f91923d5babdd9360e5233e821edd30f81b071433f17979b29aea`
+* Correctif du 2026-12-29 : dans la fiche `commandes.md` du paquet Connaissances, `/505` redevient l'orientation de crise (défaut D-03). Maître inchangé. Archive précédente : `e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b`.
 
 ---
 

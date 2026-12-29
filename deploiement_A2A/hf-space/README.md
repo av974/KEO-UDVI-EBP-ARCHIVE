@@ -18,7 +18,7 @@ tags:
 
 # KEO-UDVI-EBP : serveur A2A (pilote)
 
-Serveur agent-à-agent (protocole A2A) de la méthode KEO-UDVI-EBP V15.9.1-FINALE, avec le module de crise C3.
+Serveur agent-à-agent (protocole A2A) de la méthode KEO-UDVI-EBP V15.9.2-FINALE, avec le module de crise C3.
 
 **Pas un service d'urgence.** En danger immédiat, contactez les secours locaux de votre pays.
 
@@ -41,7 +41,7 @@ Le serveur refuse de démarrer sans clé : secret `KEO_API_KEYS` du Space, jamai
 
 Le `Dockerfile` lit 7 fichiers sur GitHub (dépôt public [av974/KEO-UDVI-EBP-ARCHIVE](https://github.com/av974/KEO-UDVI-EBP-ARCHIVE), commit `6aa7a3d6f809cf03a6cacf5abf8c58bb01db72e7`, dans `main`). Il vérifie leurs empreintes SHA-256 (fichier `SHA256SUMS`) : la construction échoue si un seul fichier diffère.
 
-Maître : `keo-udvi-ebp.md`, dans l'archive `iZqojhNDhmHpdXZN.zip` (SHA-256 `e6d65a23c8a301899d27e58868c25de7c221f814d7bab2d23892933cf839eb5b`).
+Maître : `keo-udvi-ebp.md`, dans l'archive `iZqojhNDhmHpdXZN.zip` (SHA-256 `ef65cd45e6859f6d2e96f6932d3e6fc3f72b5b3c7fdb6342231f13d4e989788c`).
 
 ## Limites connues
 

@@ -120,7 +120,7 @@ class TargetedToolsTest(unittest.TestCase):
 
 class KeoReadCursorTest(unittest.TestCase):
     """keo_read par cursor/nextCursor (2026-12-16), sans changer la lecture par offset."""
-    MASTER_SHA = "6ba1368f089900a0b29c188a6ed81290a316c1a5baf641646c2c7215fd822f46"
+    MASTER_SHA = "65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3"
 
     @classmethod
     def setUpClass(cls):
@@ -171,7 +171,7 @@ class KeoReadCursorTest(unittest.TestCase):
 
     def test_suivre_nextCursor_reconstitue_le_maitre_octet_pour_octet(self):
         for premier, appels_attendus in (({"path": server.MASTER_PATH}, 4),
-                                         ({"path": server.MASTER_PATH, "limit": 7000}, 26)):
+                                         ({"path": server.MASTER_PATH, "limit": 7000}, 27)):
             with self.subTest(premier=premier):
                 lu, appels = self.lire_par_curseur(premier)
                 self.assertEqual(appels, appels_attendus)
