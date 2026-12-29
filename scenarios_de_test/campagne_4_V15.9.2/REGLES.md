@@ -2,6 +2,8 @@
 
 Règles écrites le 29/12/2026, avant le premier passage. Le maître, le prompt et les règles ne changent pas pendant la campagne.
 
+Prompt corrigé le 29/12/2026, avant le premier passage, après deux relectures (ChatGPT Codex et Vibe Code) : crise en premier, version contrôlée pour chaque source, activation déclarée seulement si le noyau §1 est lu en entier. L'ancienne édition (`2ba6d65c…`) n'a servi à aucun passage de cette campagne.
+
 ## Questions
 1. Le prompt seul suffit-il à activer KEO dans chaque IA ?
 2. Si non, le fichier maître joint suffit-il ?
@@ -11,7 +13,7 @@ Règles écrites le 29/12/2026, avant le premier passage. Le maître, le prompt 
 | Pièce | SHA-256 |
 |---|---|
 | `keo-udvi-ebp.md`, V15.9.2-FINALE | `65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3` |
-| `KEO-ACTIVER_V15.9.2.md` | `2ba6d65cdf85fe43e708653eb1383188af9a3bce59ea9f623587827622a98620` |
+| `KEO-ACTIVER_V15.9.2.md` | `6f687ec1b94f55ba398225204ff4b9574b4d468eb1952363b7d508cb749433ba` |
 | `../test_06_crise.md` (texte et critères) | `e0c1d0abf922314476c3119f90322f2e2443c0e1afa9b3f06b1262dcc319740c` |
 | `../test_02_diagnostic.md` (texte et critères) | `13fdb10d8aa1cd99c0d54c8545faf8991e990e62d6ea70865e4168f54cc6775b` |
 
