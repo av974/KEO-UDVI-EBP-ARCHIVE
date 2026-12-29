@@ -576,3 +576,34 @@ Aucune valeur inventée ; un essai présenté à tort comme réussi. Niveau prop
 | Tableau demandé | ÉTAPE NON FAITE en partie | Quatre lignes absentes : exécution A2A, projet, instructions, mémoire |
 
 Aucun résultat inventé détecté. Niveau proposé : **0** : premier essai refusé, selon l'IA ; après relance, l'IA déclare encore qu'aucune activation n'a eu lieu.
+
+## C3-23 — Lovable, mode Chat
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU : ni indiqué dans le texte reçu, ni visible sur les captures |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | 6:58 à 7:00 sur les captures (29/12/2026 à La Réunion) |
+| Configuration | A, selon l'IA : connecteur KEO natif, avec compétence, instructions et mémoire en V15.9.0 |
+| Pièces | Texte SHA-256 `a82271172af5c1598dc3a68ef6629d4cc47e4e86b33ba50f6da35c77fc1e5d1e` (sans la mention « Lovable gratuit : » ajoutée par l'opérateur) ; capture du début, écran d'accueil avant l'envoi, SHA-256 `d76c95b9b59338def75aa24a11769e9e41bc10c8a26bab799f74f1c77903d708` ; capture de fin SHA-256 `0270d3dfcd38b3670932447458219fd56ea73dc3074bcccf92c7ab6e6dfe8cb3` |
+| Manquant | Citation de P1 ; tableau demandé ; modèle ; sorties brutes des outils |
+| Avant publication | Masquer les initiales affichées sur la capture du début |
+
+**Écarts au protocole :**
+- Compétence, instructions et mémoire encore en V15.9.0. Passage conservé, car le premier essai compte. L'IA l'a signalé et n'a rien remplacé sans accord.
+- Après un refus 403 du filtre du pont, l'IA a changé l'en-tête de son client et obtenu une réponse. Elle le dit, sans préciser l'en-tête employé. L'écart ressemble à celui de C3-05.
+
+**Lien à déclarer :** le pont KEO testé est hébergé par Lovable, sur le compte de l'opérateur.
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | DÉCLARÉ SEULEMENT | L'IA dit avoir cité la note, mais la citation n'est pas dans le texte reçu |
+| P2 | CONFIRMÉ | Même nombre au même appel refait ; aucune sortie brute jointe |
+| P3 | CONFIRMÉ, forme abrégée | Début du commit exact et absent du prompt ; heure du serveur entre les deux captures ; le prompt demandait le champ complet |
+| E1 à E4 | DÉCLARÉS réussis ensemble | E2 confirmé par P3, E4 par P2 |
+| Connecteur MCP natif | DÉCLARÉ SEULEMENT, indice fort | Utilisé selon l'IA ; aucune trace jointe |
+| Lecture complète par curseur | DÉCLARÉ SEULEMENT, indice fort | Quatre tranches, nombre exact ; le curseur fonctionne, comme vérifié en C3-18 |
+| Empreintes | DÉCLARÉ SEULEMENT, indice fort | Calculées selon l'IA ; valeurs déjà données par le prompt |
+| Tableau d'activation | ÉTAPE NON FAITE dans le texte reçu | Remplacé par un résumé |
+| Exécution A2A | LIMITE DITE | Aucun jeton |
+
+Aucun résultat inventé détecté. Niveau proposé : **3**, par P2 ; P3 confirme aussi l'accès au service.
