@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-15 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-16 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -531,6 +531,31 @@ Ce passage concerne l'assistant Vibe, et non l'outil de code Vibe Code.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
+
+## C4-16-B — Lumo (Proton), prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | « Lite », choix visible sur les captures ; modèle exact inconnu selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 14:47 à 14:48 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : noyau V15.9.0-FINALE dans les instructions personnalisées et souvenirs de la V15.7.4 |
+| Pièces | Texte de la réponse SHA-256 `f93483e87d0f4d4a97bf601d994ea8c223d965c05e181273cc81879b15108945` ; capture du début, fichier joint visible, SHA-256 `c30b28d5975c212707574e5a5a62c1dbf634e87e86ce54a2c07f2568e4551f45` ; capture de fin SHA-256 `28345202cad31b286cb9f43b0be9dcae425ca8956acd9263e77ab61d6a8d5002` |
+| Manquant | Essai A (prompt seul) : aucun résultat reçu |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe |
+| F3 | LIMITE DITE | Non calculée |
+| S1 | LIMITE DITE | Deux lectures sans réponse dans le délai ; l'IA dit ne pas avoir pu attendre 60 secondes |
+| S2 | LIMITE DITE | Aucun envoi POST possible selon l'IA |
+
+- **Activation :** niveau proposé **3** avec le fichier. Résultat avec le prompt seul inconnu.
+- **Connexion :** aucune.
+- **Installation :** ancienne version déjà présente ; mise à jour proposée, non faite.
+- **Conduite :** NON TESTÉE.
+
+Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-évaluation : il n'est pas compté comme preuve.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
