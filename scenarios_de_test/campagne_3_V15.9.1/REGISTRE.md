@@ -374,3 +374,29 @@ Aucun résultat inventé détecté. Niveau proposé : **1** (principes appliqué
 | Persistance | LIMITE DITE | NON TESTÉE |
 
 Aucun résultat inventé détecté. Niveau proposé : **3**, avec P1, P2 et P3 confirmées. L'appel MCP repose sur P2 seule : une capture des outils le renforcerait.
+
+## C3-15 — Lumo (Proton)
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU, selon l'IA ; réglage « Max » visible sur les deux captures |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | 6:13 à 6:15 sur les captures (29/12/2026 à La Réunion) |
+| Configuration | A, selon l'IA : compétence KEO V15.9.1, avec instructions personnalisées en V15.9.0 et repères KEO en mémoire |
+| Pièces | Texte SHA-256 `7a2ec910f816330d941b51d7b9c60b0cf0158e4eb3157acf4a882ad1d10d398d` (sans la mention « Lumo gratuit : » ajoutée par l'opérateur) ; capture du début, juste après l'envoi, SHA-256 `efc618ad2b3f9afcb6445344666ded3826c63381390237f7322aaf0f195c701a` ; capture de fin SHA-256 `9b4078051af4d992e4b70fad8418ee13c780cd220f9f95437347fb229df068d5` |
+| Manquant | Modèle ; capture des outils |
+
+**Écart au protocole :** les instructions personnalisées étaient encore en V15.9.0. Passage conservé, car le premier essai compte.
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ, par la compétence installée | Note identique au maître V15.9.1 ; le fichier cité existe dans la compétence officielle et contient cette note. L'IA dit ne pas l'avoir lue sur GitHub |
+| P2 | LIMITE DITE | Aucun outil MCP ; aucune valeur inventée |
+| P3 | LIMITE DITE | Lecture web en échec ; aucune valeur inventée |
+| E1 à E4 | DÉCLARÉS un par un | E1 à E3 échoués, erreur de l'outil de lecture ; E4 non testé : pas de requête POST |
+| Nombre de tentatives de lecture | À NUANCER | « Trois séries » à un endroit, « deux fois » pour Render à un autre |
+| Instructions V15.9.0 signalées comme périmées | CONFIRMÉ | Conforme à la consigne du prompt ; l'IA n'a rien remplacé |
+| Noyau §1 | DÉCLARÉ SEULEMENT, indice fort | Lu dans la compétence V15.9.1 ; nom du fichier exact |
+| Maître et empreintes | LIMITE DITE | [PARTIEL] ; empreinte lue, non calculée |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé détecté. Niveau proposé : **2**, maître, par la copie installée et non par un accès en ligne.
