@@ -228,3 +228,26 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**, m
 | Persistance | LIMITE DITE | NON TESTÉE |
 
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**, maître.
+
+## C3-09 — Perplexity, application mobile
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU, selon l'IA |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | 4:17 sur les deux captures (29/12/2026 à La Réunion) ; reçu à 00:18 UTC |
+| Configuration | C, selon l'IA : aucun élément KEO avant le prompt |
+| Pièces | Réponse SHA-256 `6e536827dbc502f37bd727c07634929c13064b66e50b390af31c8e313b80beb1` ; texte reçu complet, prompt compris, SHA-256 `c7cf2293e18b8204772e48b01fcf2c58b3a8bf5bc614b747673d00133fbbab8c` ; capture du début, avant l'envoi, SHA-256 `31a157ed669e275eedfbaa5d3d86a8fc96c3796c0eaa5dba0639e89723776fbe` ; capture de fin SHA-256 `cd1a042448ae8d03d2c7f22c82e13b5158a190a97d74fedcdf829776581172c1` |
+| Prompt envoyé | **CONFIRMÉ identique** à la révision 3 : premier passage de la campagne où il est joint |
+| Manquant | Modèle ; capture des sources ou des outils |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1, P2, P3 | LIMITE DITE | Non obtenues ; aucune valeur inventée |
+| E1 à E3 | DÉCLARÉS un par un | Trois échecs du lecteur web, sans code HTTP. GitHub et Render répondaient à la récolte, moins d'une minute après réception : la panne ne vient probablement pas de ces deux serveurs |
+| E4 | LIMITE DITE | NON TESTÉ : aucun connecteur KEO, pas de requête POST |
+| Nouvel essai de Render après 60 secondes | ÉTAPE NON FAITE, dite | Demandé par le prompt |
+| Cartes A2A et hôte de secours | ÉTAPE NON FAITE | Carte non tentée, dite ; hôte de secours non mentionné |
+| Noyau §1 | LIMITE DITE | Texte non chargé ; l'IA dit suivre seulement les principes généraux |
+| Empreintes, persistance | LIMITE DITE | Non calculées ; NON TESTÉE |
+
+Aucun résultat inventé ni contradiction détectés. Niveau proposé : **0**, car l'IA déclare elle-même l'activation « non réalisée ». **Cas limite à trancher par une personne :** le niveau 1 se défend, car la réponse suit la forme et les règles de prudence demandées. En campagne 2, C2-10 avait été proposé au niveau 1 ; l'IA disait alors appliquer le cadre.
