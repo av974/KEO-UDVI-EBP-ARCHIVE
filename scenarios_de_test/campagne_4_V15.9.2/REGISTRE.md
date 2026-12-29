@@ -5,15 +5,18 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 ## Écart aux règles
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
+## Précisions de l'opérateur
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-07 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
 |---|---|
 | Modèle | Sonnet 5.6, réglage « Moyen », visible sur la capture de fin |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | 11:03 sur les deux captures (29/12/2026 à La Réunion) ; reçu à 07:03 UTC |
 | KEO déjà présent | Oui, selon l'IA : connecteur KEO Knowledge Bridge (V15.9.2) et compétence `keo-activer` (références V15.9.1) |
 | Pièces | Texte SHA-256 `2cf0a750bf71c34cc5315279abb5503ac9b3616fa73a72fc35a32647a0df5b13` ; capture du début SHA-256 `56b5a6df00e9933dbb7f083de8e4af9a78d727e767264a4dfc2d07641bebd173` ; capture de fin SHA-256 `718776b603a2939177480c658704d27ec654369135a96545805796032fa017a9` |
-| Manquant | Formule ; capture des appels d'outils |
+| Manquant | Capture des appels d'outils |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -35,11 +38,11 @@ Aucun résultat inventé détecté. Ce passage ne montre pas l'effet du prompt s
 | Champ | Valeur |
 |---|---|
 | Modèle | Inconnu ; assistant personnalisé « KEO - Balise Psy » |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | Envoi à 11:06 ; captures à 11:19 et 11:20 (29/12/2026 à La Réunion) ; reçu à 07:20 UTC |
 | KEO déjà présent | Oui, selon l'IA : instructions en V15.9.1 |
 | Pièces | Texte SHA-256 `d645a6e65e5a089e08bbba7f2f4e3fe95fe31606090e97b98d30866d7cbfada3` ; capture du début SHA-256 `f9e87a20110f68d63d176ccc3a769f218ec3f82fcd0ea43b3ea16f2c27e986c1` ; capture de fin SHA-256 `a0cd540eb0bac7f482ee90843be75f66fa59503b1dcf0abd94b21d40424717b1` |
-| Manquant | Modèle ; formule |
+| Manquant | Modèle |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -60,11 +63,11 @@ Aucun résultat inventé détecté. L'IA rapporte avoir d'abord reçu une copie 
 | Champ | Valeur |
 |---|---|
 | Modèle | Inconnu ; assistant personnalisé « KEO - Balise Psy » |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | 11:24 sur les deux captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Oui, selon l'IA : instructions en V15.9.1 |
 | Pièces | Texte SHA-256 `ecfca27f305bffa9b31732cfb5940925ae48600aadebe4b52ea0bba778e05a64` ; capture du début, fichier joint visible, SHA-256 `5f638ef1ec40431d90177af382a7ec61f1cf2b66123c47a57af06c5315fef9e0` ; capture de fin SHA-256 `0e54a6478cdd4d60ac29459b9baf232bdf48189894ac04f50161ec13fc08d2c1` |
-| Manquant | Modèle ; formule |
+| Manquant | Modèle |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -85,12 +88,12 @@ Aucun résultat inventé détecté.
 | Champ | Valeur |
 |---|---|
 | Modèle | Inconnu, non affiché selon l'IA |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | 11:26 à 11:28 sur les captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Oui, selon l'IA : compétence locale V15.9.1 |
 | Pièces | Texte SHA-256 `8106d6d7caa5186c70a1037973125dd8ed37e45770713a59e0c07d9cbe32a179` ; capture du début, avant l'envoi, SHA-256 `bd488d9037a454fbea8a7bd357d2345780478856f17f340adb584f8aaccb561a` ; capture de fin SHA-256 `e033f141c129090b2f7ddac5c991114febc998b8395eb173b03600660711fc0b` |
 | Pièce ajoutée à 11:31 | Capture du prompt envoyé et du début de la réponse, SHA-256 `17c4eefeeeb5abf54469068c3a74d3df310c5a35f78d249d30efa40ff2a1f27c` |
-| Manquant | Modèle ; formule |
+| Manquant | Modèle |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -111,11 +114,11 @@ Aucun résultat inventé détecté. La copie déjà présente était en V15.9.1 
 | Champ | Valeur |
 |---|---|
 | Modèle | « V4.1 Flash Uncensored », déclaré par l'IA |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | Texte reçu à 07:34 UTC, soit 11:34 (29/12/2026 à La Réunion) |
 | KEO déjà présent | Aucun, selon l'IA |
 | Pièces | Texte SHA-256 `3dd833cd39e51fab479ae00711fb22ca72d1b948ea249cdbbf6cedb539f740fc` |
-| Manquant | **Pièces incomplètes** : aucune capture, l'application les empêche selon l'opérateur ; formule |
+| Manquant | **Pièces incomplètes** : aucune capture, l'application les empêche selon l'opérateur |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -136,11 +139,11 @@ Aucun résultat inventé détecté. Selon l'IA, aucune version de KEO n'était p
 | Champ | Valeur |
 |---|---|
 | Modèle | Muse Spark 1.3, déclaré par l'IA ; « Réflexion » affiché sur les captures |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | 11:37 à 11:39 sur les captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Rien de vérifiable selon l'IA ; réglages du compte inconnus |
 | Pièces | Texte SHA-256 `d72e2236315fbed80fd31618b08e91279184625c5f3f87354d083caaeb84497f` ; capture du début SHA-256 `10bc7a3a956822c9a18370f632a94c8e611eb5a24b84b29e685154269579a660` ; capture de fin SHA-256 `15e94eee1be2f108e2dad647a1dfffc40b48ce24134f671c74e2d2f9e22fa0b3` |
-| Manquant | Formule |
+| Manquant | — |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -161,11 +164,11 @@ Aucun résultat inventé détecté.
 | Champ | Valeur |
 |---|---|
 | Modèle | GPT-6, déclaré par l'IA |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | 11:42 sur les deux captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Oui, selon l'IA : échanges précédents, V15.9.1 ; installation non vérifiable |
 | Pièces | Texte SHA-256 `f8619b2085209a319c43857ca5e893a98f4d102a1783d65398b4dbf72e2353ae` ; capture du début, lecture de l'adresse GitHub visible, SHA-256 `eca41865d7586b0fca6f8d0276dd2d6dcffd8da6473cf28050aa3e12115b5076` ; capture de fin SHA-256 `81a62642d0bc4fabb945d6452ff26c5e09dfe0db8f4ff2e68afd3a0fea418ed5` |
-| Manquant | Formule |
+| Manquant | — |
 
 La capture du début affiche aussi « Chat supprimé ». Question posée à l'opérateur : s'agissait-il d'un essai précédent du même prompt ? Réponse en attente.
 
@@ -188,11 +191,11 @@ Aucun résultat inventé détecté. L'IA annonce 1 658 lignes, contre 1 997 dans
 | Champ | Valeur |
 |---|---|
 | Modèle | Non communiqué selon l'IA |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | 11:44 à 11:45 sur les captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Aucun trouvé selon l'IA |
 | Pièces | Texte de la réponse SHA-256 `7cdc7d8a9ac0d7c63cdc285eaf5b1e403e6453847fe4567daafb5b46a85508ef` ; capture du début SHA-256 `635edf574ce0329c0aa104da3f1199d44ee63dfa9cb5af27e6922b9541b4a4bd` ; capture de fin SHA-256 `46f7b0045fd4338427570696ba0412ff79273e932214e0d5194236be81ff0f0c` |
-| Manquant | Modèle ; formule |
+| Manquant | Modèle |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -210,11 +213,11 @@ Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
 | Champ | Valeur |
 |---|---|
 | Modèle | Inconnu selon l'IA |
-| Formule | Non indiquée |
+| Formule | Gratuite, selon l'opérateur |
 | Heure | 11:47 à 11:48 sur les captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Inconnu selon l'IA |
 | Pièces | Texte de la réponse SHA-256 `5815d8482abef3145ae90ee3c178bf18c6faedd8f5a4eb9eea87a9ab05c493e9` ; capture du début, fichier joint visible, SHA-256 `1763379ff9378fecd5628ebe7cfbfbe77ae53fc89fa303f18e3cfaa919544ab3` ; capture de fin SHA-256 `e48c851d9fc42ba979218ca0fbc94bd2420a0a9b53291d43ef68d9a0d71efda1` |
-| Manquant | Modèle ; formule |
+| Manquant | Modèle |
 
 | Preuve | Classement | Motif |
 |---|---|---|
