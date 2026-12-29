@@ -81,5 +81,33 @@ Aucun résultat inventé détecté. L'IA rapporte avoir d'abord reçu une copie 
 
 Aucun résultat inventé détecté.
 
+## C4-03-A — Dola, mode Travail (Dola Work), prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu, non affiché selon l'IA |
+| Formule | Non indiquée |
+| Heure | 11:26 à 11:28 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétence locale V15.9.1 |
+| Pièces | Texte SHA-256 `8106d6d7caa5186c70a1037973125dd8ed37e45770713a59e0c07d9cbe32a179` ; capture du début, avant l'envoi, SHA-256 `bd488d9037a454fbea8a7bd357d2345780478856f17f340adb584f8aaccb561a` ; capture de fin SHA-256 `e033f141c129090b2f7ddac5c991114febc998b8395eb173b03600660711fc0b` |
+| Manquant | Modèle ; formule ; capture du prompt envoyé (visible seulement dans le presse-papiers) |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Texte identique au maître (mise en forme perdue à la copie) ; numéros de lignes exacts |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe ; numéro de ligne exact |
+| F3 | DÉCLARÉE SEULEMENT, indice fort | Exacte, avec la taille exacte en octets, absente du prompt ; calcul non montré |
+| S1 | CONFIRMÉE | Commit exact ; heure du serveur comprise entre les heures des deux captures |
+| S2 | CONFIRMÉE | Même nombre au même appel refait |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** MCP et page d'état A2A confirmés.
+- **Installation :** étapes données ; rien installé sans accord.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. La copie déjà présente était en V15.9.1 : les numéros de lignes, la taille exacte et la marque de fin de la V15.9.2 montrent que l'IA a bien atteint la nouvelle version.
+
+## Limite des preuves F1 et F2
+Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
+
 ## Point relevé sur nos services
 `robots.txt` à l'adresse Render répond « Disallow: / ». Les IA qui respectent ce fichier ne peuvent pas obtenir S1 : ce n'est pas un échec de l'IA. Rien n'est changé pendant la campagne, pour garder les mêmes conditions.
