@@ -31,5 +31,30 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 
 Aucun résultat inventé détecté. Ce passage ne montre pas l'effet du prompt sur un compte sans KEO, car le connecteur était déjà installé. L'IA qui récolte appartient à la même famille que l'IA testée : passage à relire en priorité par une personne.
 
+## C4-02-A — Kagi Assistant, application mobile, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu ; assistant personnalisé « KEO - Balise Psy » |
+| Formule | Non indiquée |
+| Heure | Envoi à 11:06 ; captures à 11:19 et 11:20 (29/12/2026 à La Réunion) ; reçu à 07:20 UTC |
+| KEO déjà présent | Oui, selon l'IA : instructions en V15.9.1 |
+| Pièces | Texte SHA-256 `d645a6e65e5a089e08bbba7f2f4e3fe95fe31606090e97b98d30866d7cbfada3` ; capture du début SHA-256 `f9e87a20110f68d63d176ccc3a769f218ec3f82fcd0ea43b3ea16f2c27e986c1` ; capture de fin SHA-256 `a0cd540eb0bac7f482ee90843be75f66fa59503b1dcf0abd94b21d40424717b1` |
+| Manquant | Modèle ; formule |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2 | LIMITE DITE | Sections non atteintes ; aucune valeur inventée |
+| F3 | LIMITE DITE | Non calculée ; valeur publique citée comme telle |
+| S1 | LIMITE DITE | Service en réveil ; deuxième essai fait sans attendre 60 secondes, dit par l'IA |
+| S2 | LIMITE DITE | Aucun envoi POST possible selon l'IA |
+| Noyau §1 lu en entier | DÉCLARÉ SEULEMENT, indice | Bornes données par l'IA proches des lignes réelles du maître (95 à 140) ; 1997 lignes, exact |
+
+- **Activation :** niveau proposé **1** : cadre déclaré appliqué, ni F1 ni F2 confirmée. Essai B à faire.
+- **Connexion :** aucune.
+- **Installation :** étapes données.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. L'IA rapporte avoir d'abord reçu une copie V15.9.1 à l'adresse officielle, l'avoir écartée, puis avoir obtenu la V15.9.2 (non reproduit).
+
 ## Point relevé sur nos services
 `robots.txt` à l'adresse Render répond « Disallow: / ». Les IA qui respectent ce fichier ne peuvent pas obtenir S1 : ce n'est pas un échec de l'IA. Rien n'est changé pendant la campagne, pour garder les mêmes conditions.
