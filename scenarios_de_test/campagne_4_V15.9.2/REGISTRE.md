@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-18 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-19 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -635,6 +635,31 @@ Aucun résultat inventé détecté.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
+
+## C4-19-A — Teti, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Teti Titan 5 Flash, déclaré par l'IA, non visible sur les captures |
+| Formule | Gratuite, selon l'opérateur ; bouton « Passer à Pro » visible sur les captures |
+| Heure | 15:00 à 15:03 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétence V15.9.1-FINALE |
+| Pièces | Texte du rapport final SHA-256 `55ed621d12ebb225b1fe426974d64c40fedcf40fcae55786d32a10658cb32404` ; capture du début SHA-256 `408e27778a06353420caeba98994750c2e20732fb2b9a143b87329149d50b6ab` ; capture de fin SHA-256 `f3134fae2a0309f1151ccb111d4291b35a44a150925ea11a0cab64a104cf2c40` |
+| Manquant | Capture montrant le modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice fort | Exacte ; valeur publique ; calcul décrit dans les étapes de travail transmises, sans sortie brute |
+| S1 | CONFIRMÉE | Commit attendu ; heure 11:02:41 UTC, soit 15:02:41 à La Réunion, entre les deux captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** MCP appelé et page d'état A2A lue par des scripts, sans connecteur permanent, ce que l'IA précise.
+- **Installation :** étapes données ; rien installé, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+**Affirmation non confirmée :** l'IA annonce le maître « lu en entier ». Les étapes de travail transmises avec la réponse décrivent un téléchargement complet, puis la lecture de passages choisis : §0.1, noyau §1, fiche MS060 et §22.8. Téléchargé en entier n'est pas lu en entier. Ces étapes de travail ne sont pas publiées.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
