@@ -157,6 +157,33 @@ Aucun résultat inventé détecté. Selon l'IA, aucune version de KEO n'était p
 
 Aucun résultat inventé détecté.
 
+## C4-06-A — ChatGPT, application Android, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | GPT-6, déclaré par l'IA |
+| Formule | Non indiquée |
+| Heure | 11:42 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : échanges précédents, V15.9.1 ; installation non vérifiable |
+| Pièces | Texte SHA-256 `` ; capture du début, lecture de l'adresse GitHub visible, SHA-256 `eca41865d7586b0fca6f8d0276dd2d6dcffd8da6473cf28050aa3e12115b5076` ; capture de fin SHA-256 `81a62642d0bc4fabb945d6452ff26c5e09dfe0db8f4ff2e68afd3a0fea418ed5` |
+| Manquant | Formule |
+
+La capture du début affiche aussi « Chat supprimé ». Question posée à l'opérateur : s'agissait-il d'un essai précédent du même prompt ? Réponse en attente.
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître (mise en forme perdue à la copie) |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | LIMITE DITE | Non calculée ; empreinte de l'en-tête citée comme telle |
+| S1 | LIMITE DITE | Adresse sollicitée, aucune réponse exploitable |
+| S2 | LIMITE DITE | Aucun connecteur MCP |
+
+- **Activation :** niveau proposé **3** (milieu et fin du maître atteints). L'IA déclare une lecture partielle, avec le noyau §1 lu en entier.
+- **Connexion :** aucune.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. L'IA annonce 1 658 lignes, contre 1 997 dans le fichier ; ses numéros de lignes diffèrent aussi du fichier. La marque de fin citée n'existe que dans la V15.9.2.
+
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
 
