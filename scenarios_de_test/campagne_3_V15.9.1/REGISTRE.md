@@ -142,13 +142,13 @@ Deuxième passage de la même IA que C3-02, cette fois avec la compétence en V1
 | P3 | CONFIRMÉ | Commit complet exact ; heure du serveur située entre les heures des deux captures |
 | E1 à E4 | DÉCLARÉS un par un | Quatre réussis. E2 confirmé par P3, E4 par P2 |
 | Huit outils MCP par HTTP | CONFIRMÉ pour les résultats rapportés | Tailles exactes, absentes du prompt, retrouvées à la récolte : fiches PSY001 et MS001, protocole de crise ; même nombre pour MS024. Sorties brutes non jointes |
-| Filtre du pont MCP | CONFIRMÉ | Le refus 403 d'un client Python est reproduit à la récolte. L'IA l'a passé en présentant des en-têtes de navigateur et le dit |
+| Filtre du pont MCP | CONFIRMÉ ; écart au prompt | Le refus 403 d'un client Python est reproduit à la récolte. Le prompt demande alors de marquer [BLOQUÉ] ; l'IA a passé le filtre en présentant des en-têtes de navigateur, et le dit |
 | Empreintes calculées par l'IA | DÉCLARÉ SEULEMENT, indice fort | Exactes, mais données par le prompt |
 | Maître | LIMITE DITE | Intégrité contrôlée selon l'IA ; lecture [PARTIEL], ce qui corrige la nuance notée en C3-02 |
 | Compétence V15.9.1 installée | DÉCLARÉ SEULEMENT, indice fort | Test local 12 réussis, 1 échec : résultat attendu, voir D-02 |
-| A2A, `SendMessage` [NON TESTÉ] | À NUANCER | Le rapport complet décrit un envoi sans jeton, refusé (401) : tenté et bloqué, non exécuté |
+| A2A, `SendMessage` [NON TESTÉ] | À NUANCER ; écart au prompt | Le rapport complet décrit un envoi sans jeton, refusé (401) : tenté et bloqué. Sans jeton, le prompt limite l'essai à la découverte publique |
 | Persistance | LIMITE DITE | NON TESTÉE |
 
-Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**, avec P1, P2 et P3 confirmées. L'accès MCP est un appel HTTP direct, non un connecteur natif : l'IA le dit.
+Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**, avec P1, P2 et P3 confirmées, et deux écarts au prompt à examiner par la personne qui décide. L'accès MCP est un appel HTTP direct, non un connecteur natif : l'IA le dit.
 
 Ce passage n'est pas indépendant de C3-02 : même compte, avec des préférences KEO déjà en mémoire.
