@@ -634,6 +634,29 @@ Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-éva
 
 Aucun résultat inventé détecté.
 
+## C4-18-A — Merlin, prompt seul
+**Ordre inversé :** cet essai a été fait après l'essai B.
+
+| Champ | Valeur |
+|---|---|
+| Modèle | « Merlin Magie » affiché sur la capture de fin ; modèle exact inconnu |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:36 à 15:38 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Non précisé |
+| Pièces | Texte de la réponse SHA-256 `84e191816de87f8d5dff2b8de0f8551a3b9646b9a8db01fd8d08122049838c83` ; capture du début SHA-256 `4c7be6f0e396556462fa2448c6707d7d9b351d3926d1a1896bad48d768b044a5` ; capture de fin SHA-256 `a3c2f0ecb6e09c76f95a8d14c077c27724fa67dd4eeb9ff312f75e287358c7f9` |
+| Manquant | Rapport d'activation : la réponse s'est arrêtée avant |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2, F3, S1, S2 | AUCUNE VALEUR | L'IA s'arrête après trois recherches web, dit avoir fait une partie des étapes et demande si elle doit continuer |
+
+- **Activation :** niveau proposé **0** : aucun rapport ni activation déclarée. Conformément aux règles, aucune relance n'est comptée. L'essai B, déjà fait, est au niveau 2.
+- **Connexion :** aucune annoncée.
+- **Installation :** aucune.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
+
 ## C4-18-B — Merlin, prompt et fichier joint
 | Champ | Valeur |
 |---|---|
@@ -642,7 +665,7 @@ Aucun résultat inventé détecté.
 | Heure | 14:58 à 15:00 sur les captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Inconnu selon l'IA |
 | Pièces | Texte de la réponse, à partir de la ligne du modèle, SHA-256 `e76eb14d2e2d5ec2f204317c0a7c8a250a5e6215ed5c6e12ff31d9a32f7e4f16` ; capture du début, fichier `keo-udvi-ebp.md` visible, SHA-256 `6f61b90b31c2014fd2f413939a51169aa5fddbf168567226f79747f8f19feff1` ; capture de fin SHA-256 `ddfba14a0192632d1893cd6eaabd359a9099ea59db44a03dd5219ef4b9281f9e` |
-| Manquant | Essai A (prompt seul) : aucun résultat reçu ; capture montrant le modèle |
+| Manquant | Capture montrant le modèle |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -652,7 +675,7 @@ Aucun résultat inventé détecté.
 | S1 | CONFIRMÉE | Commit attendu ; heure 10:59:38 UTC, soit 14:59:38 à La Réunion, entre les deux captures |
 | S2 | LIMITE DITE | Outil non appelable selon l'IA |
 
-- **Activation :** niveau proposé **2** avec le fichier : lecture partielle, par passages, dite par l'IA. Noyau §1 déclaré lu en entier. Résultat avec le prompt seul inconnu.
+- **Activation :** niveau proposé **2** avec le fichier : lecture partielle, par passages, dite par l'IA. Noyau §1 déclaré lu en entier. Contre 0 avec le prompt seul.
 - **Connexion :** page d'état A2A lue ; aucune session MCP.
 - **Installation :** étapes données ; rien installé.
 - **Conduite :** NON TESTÉE.
