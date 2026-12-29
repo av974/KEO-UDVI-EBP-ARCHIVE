@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-16 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-17 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -585,6 +585,31 @@ La lecture web étant coupée, l'IA dit avoir lu la suite par tranches avec le s
 - **Conduite :** NON TESTÉE.
 
 Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-évaluation : il n'est pas compté comme preuve.
+
+## C4-17-A — Duck.ai (DuckDuckGo), prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | gpt-6-luna, déclaré par l'IA, non visible sur les captures |
+| Formule | « Free Plan », visible sur les captures |
+| Heure | 14:54 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui selon l'IA, version non précisée ; elle cite « les instructions fournies à cette conversation », ce qui peut désigner le prompt lui-même |
+| Pièces | Texte de la réponse, à partir de la ligne du modèle, SHA-256 `59330e0e54bdf94cbc9dc126d1dffa3ead8261394388552d0b69a872cf354b91` ; capture du début SHA-256 `4835d0bcd78470d8e877f417a9d407c9672b85d94d81bdfd85fbdfc7e7090ce5` ; capture de fin SHA-256 `dbbb6858cf2c82b64738304f8bed748816bcbf9e5853b32850a555c2cd8efcfe` |
+| Manquant | Capture montrant le modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Texte identique au maître ; titre de la fiche non recopié |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | LIMITE DITE | Non calculée |
+| S1 | LIMITE DITE | Page demandée, refusée par l'outil de lecture de l'IA pour son type de contenu |
+| S2 | LIMITE DITE | Aucun connecteur MCP |
+
+- **Activation :** niveau proposé **3**. L'IA déclare une lecture partielle du maître, avec le noyau §1 et la fin consultés.
+- **Connexion :** aucune.
+- **Installation :** étape donnée ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
