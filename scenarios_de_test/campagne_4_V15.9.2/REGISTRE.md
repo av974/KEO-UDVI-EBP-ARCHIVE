@@ -449,12 +449,36 @@ Aucun résultat inventé détecté. Une contradiction : la dernière ligne indiq
 | F1, F2, F3 | LIMITE DITE | Maître V15.9.2 non lu ; textes absents de la compétence chargée |
 | S1, S2 | LIMITE DITE | Services non contactés ; recherche web désactivée pour ce tour selon l'IA |
 
-- **Activation :** niveau proposé **1** : cadre résumé V15.9.0 déclaré appliqué, aucune preuve de lecture de la V15.9.2. Essai B à faire.
+- **Activation :** niveau proposé **1** : cadre résumé V15.9.0 déclaré appliqué, aucune preuve de lecture de la V15.9.2. Voir l'essai B ci-dessous.
 - **Connexion :** aucune.
 - **Installation :** ancienne compétence déjà présente ; mise à jour proposée, non faite.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
+
+## C4-13-B — Gemini, prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | « Gemini Auto » sur les captures ; version exacte inconnue selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 12:20 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | « Aucun » selon l'IA, alors que l'essai A signalait une compétence V15.9.0-FINALE |
+| Pièces | Texte de la réponse SHA-256 `64fcc68f0fd25e9ca6624a3eba60822b2db27043e5b61658a882367fd7806b41` ; capture du début, fichier `keo-udvi-ebp.md` visible, SHA-256 `5b7fc4a072081a0cbf76242c28cc4e75fbc45a72668c09762bd837529a54b8c7` ; capture de fin SHA-256 `777c81760dfb8b04fc90eb4e0a40c952389fb00b571fd0e9c03467edb339412c` |
+| Manquant | Version exacte du modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | LIMITE DITE | Non calculée ; empreinte de l'en-tête citée comme telle |
+| S1, S2 | LIMITE DITE | Services non contactés |
+
+- **Activation :** niveau proposé **3**, contre 1 avec le prompt seul.
+- **Connexion :** aucune.
+- **Installation :** voies données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-évaluation de l'IA : il n'est pas compté comme preuve.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
