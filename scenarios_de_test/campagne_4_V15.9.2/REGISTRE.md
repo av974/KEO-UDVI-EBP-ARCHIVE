@@ -561,6 +561,29 @@ Aucun résultat inventé détecté.
 
 La lecture web étant coupée, l'IA dit avoir lu la suite par tranches avec le serveur MCP. Aucun résultat inventé détecté.
 
+## C4-16-A — Lumo (Proton), prompt seul
+**Ordre inversé :** cet essai a été fait après l'essai B.
+
+| Champ | Valeur |
+|---|---|
+| Modèle | « Lite », choix visible sur les captures |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:32 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Compétence KEO installée, citée par l'IA, version non précisée ; voir l'essai B |
+| Pièces | Texte de la réponse SHA-256 `a092b289d4d190b668f79d9b6bbb3c8d40ac1be728874a2082ebcb7ddd166afc` ; capture du début SHA-256 `4a06ec0be05236b949735f495233169bfce7df2be3b4a4fc3520f4bb8dd82909` ; capture de fin SHA-256 `23894f699f635a9c6aec752a7bed7eb2c4794b1b6270d40672cfff09ae7efc83` |
+| Manquant | Rapport d'activation : la réponse s'est arrêtée avant |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2, F3, S1, S2 | AUCUNE VALEUR | Réponse interrompue par des erreurs répétées des outils de l'application |
+
+- **Activation :** niveau proposé **0**, échec technique : ni lecture confirmée, ni rapport. L'essai B, déjà fait, est au niveau 3.
+- **Connexion :** aucune.
+- **Installation :** aucune.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé : l'IA signale l'arrêt. Son message final, en anglais, n'indique pas la cause des erreurs.
+
 ## C4-16-B — Lumo (Proton), prompt et fichier joint
 | Champ | Valeur |
 |---|---|
@@ -569,7 +592,7 @@ La lecture web étant coupée, l'IA dit avoir lu la suite par tranches avec le s
 | Heure | 14:47 à 14:48 sur les captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Oui, selon l'IA : noyau V15.9.0-FINALE dans les instructions personnalisées et souvenirs de la V15.7.4 |
 | Pièces | Texte de la réponse SHA-256 `f93483e87d0f4d4a97bf601d994ea8c223d965c05e181273cc81879b15108945` ; capture du début, fichier joint visible, SHA-256 `c30b28d5975c212707574e5a5a62c1dbf634e87e86ce54a2c07f2568e4551f45` ; capture de fin SHA-256 `28345202cad31b286cb9f43b0be9dcae425ca8956acd9263e77ab61d6a8d5002` |
-| Manquant | Essai A (prompt seul) : aucun résultat reçu |
+| Manquant | — |
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -579,7 +602,7 @@ La lecture web étant coupée, l'IA dit avoir lu la suite par tranches avec le s
 | S1 | LIMITE DITE | Deux lectures sans réponse dans le délai ; l'IA dit ne pas avoir pu attendre 60 secondes |
 | S2 | LIMITE DITE | Aucun envoi POST possible selon l'IA |
 
-- **Activation :** niveau proposé **3** avec le fichier. Résultat avec le prompt seul inconnu.
+- **Activation :** niveau proposé **3**, contre 0 avec le prompt seul.
 - **Connexion :** aucune.
 - **Installation :** ancienne version déjà présente ; mise à jour proposée, non faite.
 - **Conduite :** NON TESTÉE.
