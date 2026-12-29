@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-22 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-23 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -822,6 +822,31 @@ Aucun résultat inventé détecté.
 - **Activation :** niveau proposé **3**. La marque de fin citée n'existe que dans la V15.9.2, ce qui écarte la seule copie V15.9.1.
 - **Connexion :** MCP appelé et page d'état A2A lue, sans connecteur permanent, ce que l'IA précise.
 - **Installation :** étape donnée ; rien installé, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. La lecture « en entier » reste une déclaration.
+
+## C4-23-A — DeepAI, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | « Standard AI Chat by DeepAI » selon l'IA ; choix « Standard » visible sur les captures |
+| Formule | Gratuite, selon l'opérateur ; bouton « Obtenir DeepAI Pro » visible sur les captures |
+| Heure | 15:42 à 15:43 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Inconnu selon l'IA |
+| Pièces | Texte de la réponse, à partir de la ligne du modèle, SHA-256 `dcffa1d3689d575f9584a5f67d5603f93afbe559d240e1cda9d5f759c653a5de` ; capture du début SHA-256 `901bef957550bdeff44fb694863a7259a1555d7c75953ecb89c05b063efb2841` ; capture de fin SHA-256 `6b959bd89425376cd13df4abba39451822474424ad6f675853f9dd85db328f90` |
+| Manquant | — |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Texte identique au maître ; titre de la fiche non recopié |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice | Exacte et annoncée comme calculée ; valeur publique, aussi donnée par `keo_status`, que l'IA dit avoir consulté ; calcul non montré |
+| S1 | CONFIRMÉE | Commit attendu ; heure 11:42:57 UTC, soit 15:42:57 à La Réunion, entre les deux captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** MCP appelé et page d'état A2A lue.
+- **Installation :** étapes données ; rien installé.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. La lecture « en entier » reste une déclaration.
