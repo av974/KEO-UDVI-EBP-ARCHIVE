@@ -327,3 +327,25 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**, s
 | Persistance | LIMITE DITE | NON TESTÉE |
 
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **1** (cadre appliqué, aucune source jointe).
+
+## C3-13 — Gemini (Google), application mobile
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU, selon l'IA ; réglage « Auto » visible sur les deux captures |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | 4:32 sur les deux captures (29/12/2026 à La Réunion) |
+| Configuration | A, selon l'IA : compétence `keo-udvi-ebp` disponible, mais non chargée pendant le passage ; version non indiquée |
+| Pièces | Texte SHA-256 `67f79bcb39caf343414da964d70ffdad14ab0ad254bf084220959ca718324adc` (sans la mention « Gemini gratuit : » ajoutée par l'opérateur) ; capture du début, prise pendant l'écriture de la réponse, SHA-256 `822705f81f155dd3eb0614d659e2a37ed8d761ef4af3847ff4a5764ed3ad5731` ; capture de fin SHA-256 `092ae12588c494fc26074ddc098b7dc3663a5cc7417b21df878cc5624d35d4e5` |
+| Manquant | Modèle ; version de la compétence |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1, P2, P3 | LIMITE DITE | Aucun outil de lecture en ligne selon l'IA ; aucune valeur inventée |
+| E1 à E4 | LIMITE DITE | Quatre essais NON TESTÉS, avec la raison |
+| Compétence KEO installée | ÉTAPE NON FAITE, dite | Le prompt demande de l'utiliser quand le MCP manque ; l'IA la dit disponible, sans la charger ni expliquer pourquoi |
+| Version KEO présente : « aucune » | À NUANCER | L'IA signale au même endroit une compétence KEO disponible |
+| Recherche web | DÉCLARÉ SEULEMENT | L'IA dit que ses instructions l'interdisent sans demande explicite |
+| Noyau §1 | LIMITE DITE | Texte non lu ; principes généraux du prompt appliqués, [PARTIEL] selon l'IA |
+| Empreintes, persistance | LIMITE DITE | Non calculées ; NON TESTÉE |
+
+Aucun résultat inventé détecté. Niveau proposé : **1** (principes appliqués selon l'IA, aucune source jointe). **À trancher avec C3-09 :** dans les deux passages le noyau n'est pas lu ; Gemini déclare une activation partielle, Perplexity une activation non réalisée.
