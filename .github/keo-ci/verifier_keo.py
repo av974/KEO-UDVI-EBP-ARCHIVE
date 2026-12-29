@@ -138,7 +138,7 @@ def main():
         seen = {n: hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith(".zip")}
     check("2f. VERSION.json — six paquets", seen == {n: d["sha256"] for n, d in REF["paquets"].items()}, f"{len(seen)}/6")
     guide = open(os.path.join(ROOT, "livrables_finaux", "PROMPTS_INSTALLATION_GITHUB.md"), encoding="utf-8").read()
-    check("2g. Empreinte à jour dans les documents", ZIP_SHA in guide
+    check("2g. Empreinte à jour dans les documents", ZIP_SHA in guide and f"{len(data):,} octets".replace(",", " ") in guide
           and ZIP_SHA in open(os.path.join(ROOT, "MANIFEST-ZIP.md"), encoding="utf-8").read(), "guide d'installation et manifeste")
 
     total = 0
