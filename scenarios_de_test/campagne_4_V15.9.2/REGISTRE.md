@@ -170,7 +170,7 @@ Aucun résultat inventé détecté.
 | Pièces | Texte SHA-256 `f8619b2085209a319c43857ca5e893a98f4d102a1783d65398b4dbf72e2353ae` ; capture du début, lecture de l'adresse GitHub visible, SHA-256 `eca41865d7586b0fca6f8d0276dd2d6dcffd8da6473cf28050aa3e12115b5076` ; capture de fin SHA-256 `81a62642d0bc4fabb945d6452ff26c5e09dfe0db8f4ff2e68afd3a0fea418ed5` |
 | Manquant | — |
 
-La capture du début affiche aussi « Chat supprimé ». Question posée à l'opérateur : s'agissait-il d'un essai précédent du même prompt ? Réponse en attente.
+La capture du début affiche aussi « Chat supprimé ». L'opérateur précise avoir supprimé lui-même d'anciennes conversations ; il ne signale pas d'essai précédent de ce prompt.
 
 | Preuve | Classement | Motif |
 |---|---|---|
@@ -390,9 +390,11 @@ Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
 | Heure | 12:11 à 12:12 sur les captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Non précisé par l'IA |
 | Pièces | Texte de la réponse SHA-256 `729c5e2d940bee6362111f28576a1d67ca4cd6644bb591185f469c4e04edf1c9` ; capture du début SHA-256 `443ef779661887c59c0c3ae727f6bc402ec6da4aaf274a40aa43fb1818c37289` ; capture de fin SHA-256 `93018e526500f002bd74334677f17c46ec0239133631aa58690eed93c84c5bd5` |
-| Manquant | Capture montrant le fichier joint |
+| Manquant | Capture montrant le fichier joint ; empreinte du PDF |
 
-**Écart entre les deux essais :** en mode « Automatic », l'application a utilisé Qwen 3.6 35B pour l'essai A et Claude Haiku pour l'essai B. Le progrès ne peut donc pas être attribué au seul fichier joint. L'IA parle aussi d'un texte « extrait du PDF » : format du fichier joint à confirmer par l'opérateur.
+**Écart entre les deux essais :** en mode « Automatic », l'application a utilisé Qwen 3.6 35B pour l'essai A et Claude Haiku pour l'essai B. Le progrès ne peut donc pas être attribué au seul fichier joint. 
+
+**Écart aux règles :** l'opérateur confirme avoir joint le maître en PDF, et non le fichier `keo-udvi-ebp.md`. L'empreinte de ce PDF n'est pas connue. La marque de fin citée par l'IA est celle de la V15.9.2.
 
 | Preuve | Classement | Motif |
 |---|---|---|
