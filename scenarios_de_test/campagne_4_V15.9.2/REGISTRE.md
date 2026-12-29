@@ -199,12 +199,37 @@ Aucun résultat inventé détecté. L'IA annonce 1 658 lignes, contre 1 997 dans
 | F1, F2, F3 | LIMITE DITE | Maître non lu : l'adresse officielle n'a rien renvoyé à l'IA |
 | S1, S2 | LIMITE DITE | Non tentées, car l'activation a échoué, comme le prompt le demande |
 
-- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Essai B à faire.
+- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Voir l'essai B ci-dessous.
 - **Connexion :** aucune.
 - **Installation :** l'IA demande de joindre le fichier.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
+
+## C4-07-B — Perplexity, application mobile, prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA |
+| Formule | Non indiquée |
+| Heure | 11:47 à 11:48 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Inconnu selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `5815d8482abef3145ae90ee3c178bf18c6faedd8f5a4eb9eea87a9ab05c493e9` ; capture du début, fichier joint visible, SHA-256 `1763379ff9378fecd5628ebe7cfbfbe77ae53fc89fa303f18e3cfaa919544ab3` ; capture de fin SHA-256 `e48c851d9fc42ba979218ca0fbc94bd2420a0a9b53291d43ef68d9a0d71efda1` |
+| Manquant | Modèle ; formule |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2 | LIMITE DITE | Lecture coupée à MS036, avant les deux passages ; extraits dégradés non cités |
+| F3 | LIMITE DITE | Non calculée ; empreinte de l'en-tête citée comme telle |
+| S1 | LIMITE DITE | Deux lectures échouées ; deuxième essai après environ 30 secondes, dit par l'IA |
+| S2 | LIMITE DITE | Aucun connecteur MCP |
+| Point d'arrêt | COHÉRENT | Le titre MS036 cité est exact et placé après le noyau §1 dans le maître |
+
+- **Activation :** niveau proposé **1** : noyau §1 déclaré lu en entier et appliqué, ni F1 ni F2 confirmée. Niveau 0 avec le prompt seul.
+- **Connexion :** aucune.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. Pas de troisième essai : les règles n'en prévoient pas.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
