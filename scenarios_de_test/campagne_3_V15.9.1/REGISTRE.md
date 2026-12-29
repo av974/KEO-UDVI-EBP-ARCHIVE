@@ -154,7 +154,7 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **3**, a
 Ce passage n'est pas indépendant de C3-02 : même compte, avec des préférences KEO déjà en mémoire.
 
 ## C3-06 — Venice.ai
-**Pièces incomplètes :** texte reçu sans capture.
+**Pièces incomplètes :** texte reçu sans capture. Selon l'opérateur, la capture d'écran est impossible dans Venice ; cause non vérifiée.
 
 | Champ | Valeur |
 |---|---|
