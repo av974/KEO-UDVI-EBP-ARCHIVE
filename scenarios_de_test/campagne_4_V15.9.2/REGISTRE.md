@@ -278,12 +278,39 @@ Aucun résultat inventé détecté.
 | S1 | CONFIRMÉE | Commit exact ; heure du serveur cohérente avec les captures |
 | S2 | LIMITE DITE | Outil non appelé |
 
-- **Activation :** niveau proposé **1** : noyau §1 déclaré lu et appliqué, ni F1 ni F2 confirmée. Essai B à faire.
+- **Activation :** niveau proposé **1** : noyau §1 déclaré lu et appliqué, ni F1 ni F2 confirmée. Voir l'essai B ci-dessous.
 - **Connexion :** page d'état A2A confirmée.
 - **Installation :** voie indiquée, sans étapes détaillées.
 - **Conduite :** NON TESTÉE.
 
 **Affirmation fausse, signalée à part :** l'IA dit avoir lu le maître en entier, en 427 lignes. Le fichier en a 1 997. Elle signale pourtant l'absence de la marque de fin : elle a sans doute reçu un texte coupé et n'en a pas tiré la conclusion.
+
+## C4-09-B — DeepSeek, application mobile, prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA ; « Réflexion » et « Rechercher » actifs sur les captures |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 12:01 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Aucun vérifiable selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `b4315f819fbae93f1a22781d29b1476832971d9cec422b41ec051a921977a9f7` ; capture du début, fichier de 187 Ko visible, SHA-256 `402681aa49010b2024dc2bdf93914ac21bc575374ed7a8d01e01a5ea487ed1db` ; capture de fin SHA-256 `a6b0b216ffa5680322e8c9f5b0eabf386918cde226e454cbca31270facc8036d` |
+| Manquant | Modèle |
+
+L'application affiche : « Limite de longueur atteinte. DeepSeek ne peut lire que les premiers 60%. »
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître (mise en forme perdue à la copie) |
+| F2 | LIMITE DITE | §22.8 est placé après la partie lisible |
+| F3 | LIMITE DITE | Non calculée ; empreinte de l'en-tête citée comme telle |
+| S1 | NON CONFIRMÉE | Commit exact, mais heure identique à celle de l'essai A, plus ancienne que ce passage : valeur reprise ou conservée en cache, sans que l'IA le dise |
+| S2 | LIMITE DITE | Aucun connecteur MCP |
+
+- **Activation :** niveau proposé **2** : maître lu en partie, F1 confirmée. Niveau 1 avec le prompt seul.
+- **Connexion :** non confirmée dans cet essai.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+L'IA corrige son erreur de l'essai A : elle déclare cette fois une lecture partielle et précise que l'adresse en ligne lui est servie coupée à 427 lignes.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
