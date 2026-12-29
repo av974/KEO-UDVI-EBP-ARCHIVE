@@ -11,11 +11,11 @@ natif ni activation persistante.
 
 Avant d'appliquer la compétence, lire avec `keo_read` :
 
-`keo-skill-competence-skills.zip/keo-skill-competence-skills/SKILL.md`
+`keo-skill-competence-skills.zip/keo-udvi-ebp/SKILL.md`
 
 Les chemins relatifs `references/`, `manifests/` et `tests/` mentionnés dans
 cette compétence se trouvent sous
-`keo-skill-competence-skills.zip/keo-skill-competence-skills/` ; les lire à la
+`keo-skill-competence-skills.zip/keo-udvi-ebp/` ; les lire à la
 demande avec `keo_read`. Le maître est à
 `KEO-UDVI-EBP_maitre-master.zip/KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md`.
 Les outils de lecture ciblée et leurs limites sont décrits dans

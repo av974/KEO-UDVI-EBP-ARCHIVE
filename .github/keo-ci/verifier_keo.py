@@ -32,7 +32,10 @@ ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ZIP = os.path.join(ROOT, "iZqojhNDhmHpdXZN.zip")
 SERVER = os.path.join(ROOT, ".github", "keo-mcp", "keo_mcp_server.py")
 
-ZIP_SHA = "ef65cd45e6859f6d2e96f6932d3e6fc3f72b5b3c7fdb6342231f13d4e989788c"
+# VERSION.json : référence recopiée depuis av974/KEO-UDVI-EBP-PACK (scripts/synchroniser.py)
+with open(os.path.join(ROOT, "VERSION.json"), encoding="utf-8") as _f:
+    REF = json.load(_f)
+ZIP_SHA = REF["archive"]["sha256"]
 MASTER_ZIP = "KEO-UDVI-EBP_maitre-master.zip"
 MASTER_PATH = "KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md"
 MASTER_RAW = "65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3"
@@ -40,7 +43,7 @@ MASTER_NORM = "781d7e204effcbec62d11e503abd666915a54918d70b7200ce3913dcc6b16f90"
 MASTER_BYTES = 191917
 MASTER_LINES = 1997
 PACKAGE_TESTS = [  # (dossier du paquet, script, nombre de tests attendus)
-    ("keo-skill-competence-skills", "tests/run-structure-tests.py", 14),
+    ("keo-udvi-ebp", "tests/run-structure-tests.py", 14),
     ("keo-agent-orchestration-workflows-agents", "tests/run-structure-tests.py", 10),
     ("keo-plugins-briques-plugins", "tests/run-structure-tests.py", 10),
     ("keo-custom-instructions-instructions-personnalisees", "tests/length-check.py", 6),
@@ -128,6 +131,15 @@ def main():
     check("2a. Maître — empreinte brute", raw == MASTER_RAW, f"{raw} ({len(master)} octets)")
     check("2b. Maître — empreinte normalisée §7.2.1", norm == MASTER_NORM, norm)
     check_master_dimensions(master)
+    m = REF["maitre"]
+    check("2e. VERSION.json — même maître", (REF["version"], m["sha256_brut"], m["sha256_normalise"], m["octets"], m["lignes"])
+          == ("V15.9.2-FINALE", MASTER_RAW, MASTER_NORM, MASTER_BYTES, MASTER_LINES), REF["version"])
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        seen = {n: hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith(".zip")}
+    check("2f. VERSION.json — six paquets", seen == {n: d["sha256"] for n, d in REF["paquets"].items()}, f"{len(seen)}/6")
+    guide = open(os.path.join(ROOT, "livrables_finaux", "PROMPTS_INSTALLATION_GITHUB.md"), encoding="utf-8").read()
+    check("2g. Empreinte à jour dans les documents", ZIP_SHA in guide
+          and ZIP_SHA in open(os.path.join(ROOT, "MANIFEST-ZIP.md"), encoding="utf-8").read(), "guide d'installation et manifeste")
 
     total = 0
     with tempfile.TemporaryDirectory(prefix="keo-ci-") as tmp:
