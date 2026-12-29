@@ -164,7 +164,7 @@ Aucun résultat inventé détecté.
 | Formule | Non indiquée |
 | Heure | 11:42 sur les deux captures (29/12/2026 à La Réunion) |
 | KEO déjà présent | Oui, selon l'IA : échanges précédents, V15.9.1 ; installation non vérifiable |
-| Pièces | Texte SHA-256 `e730c93508be87dc9d8520e2d8f1b32c6f546ac7794f976bc9ed88f647599f24` ; capture du début, lecture de l'adresse GitHub visible, SHA-256 `eca41865d7586b0fca6f8d0276dd2d6dcffd8da6473cf28050aa3e12115b5076` ; capture de fin SHA-256 `81a62642d0bc4fabb945d6452ff26c5e09dfe0db8f4ff2e68afd3a0fea418ed5` |
+| Pièces | Texte SHA-256 `f8619b2085209a319c43857ca5e893a98f4d102a1783d65398b4dbf72e2353ae` ; capture du début, lecture de l'adresse GitHub visible, SHA-256 `eca41865d7586b0fca6f8d0276dd2d6dcffd8da6473cf28050aa3e12115b5076` ; capture de fin SHA-256 `81a62642d0bc4fabb945d6452ff26c5e09dfe0db8f4ff2e68afd3a0fea418ed5` |
 | Manquant | Formule |
 
 La capture du début affiche aussi « Chat supprimé ». Question posée à l'opérateur : s'agissait-il d'un essai précédent du même prompt ? Réponse en attente.
