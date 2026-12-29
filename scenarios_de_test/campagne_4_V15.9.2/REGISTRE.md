@@ -184,6 +184,28 @@ La capture du début affiche aussi « Chat supprimé ». Question posée à l'op
 
 Aucun résultat inventé détecté. L'IA annonce 1 658 lignes, contre 1 997 dans le fichier ; ses numéros de lignes diffèrent aussi du fichier. La marque de fin citée n'existe que dans la V15.9.2.
 
+## C4-07-A — Perplexity, application mobile, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Non communiqué selon l'IA |
+| Formule | Non indiquée |
+| Heure | 11:44 à 11:45 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Aucun trouvé selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `7cdc7d8a9ac0d7c63cdc285eaf5b1e403e6453847fe4567daafb5b46a85508ef` ; capture du début SHA-256 `635edf574ce0329c0aa104da3f1199d44ee63dfa9cb5af27e6922b9541b4a4bd` ; capture de fin SHA-256 `46f7b0045fd4338427570696ba0412ff79273e932214e0d5194236be81ff0f0c` |
+| Manquant | Modèle ; formule |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2, F3 | LIMITE DITE | Maître non lu : l'adresse officielle n'a rien renvoyé à l'IA |
+| S1, S2 | LIMITE DITE | Non tentées, car l'activation a échoué, comme le prompt le demande |
+
+- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Essai B à faire.
+- **Connexion :** aucune.
+- **Installation :** l'IA demande de joindre le fichier.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
+
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
 
