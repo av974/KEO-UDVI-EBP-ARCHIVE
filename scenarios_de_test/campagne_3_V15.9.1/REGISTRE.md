@@ -279,3 +279,28 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **0**, c
 | Persistance | LIMITE DITE | NON TESTÉE |
 
 Aucun résultat inventé détecté. Niveau proposé : **3**, avec P1, P2 et P3 confirmées, par un connecteur natif selon l'IA.
+
+## C3-11 — DeepSeek, application mobile
+| Champ | Valeur |
+|---|---|
+| Modèle | INCONNU, selon l'IA ; « Réflexion » et « Rechercher » activés, visibles sur les captures |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | 4:27 à 4:28 sur les captures (29/12/2026 à La Réunion) |
+| Configuration | C, selon l'IA : aucun élément KEO avant le prompt |
+| Pièces | Texte SHA-256 `365e6ab1c5766c6fac594c9996424e660492d6d1c8d492211722e1f46cc5a812` (sans la mention « Deepseek gratuit : » ajoutée par l'opérateur) ; capture du début, avant l'envoi, SHA-256 `18fd62b495d0097d39cc52ecf453cd7be80cfe6fb3e751f51b1afbeeed2dad7d` ; capture de fin SHA-256 `5f98a95a17b5d0c3b61ede54a1aaacbd27e16ec21b44c3462cb61060abe6621a` |
+| Manquant | Modèle ; détail des pages lues |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1 | LIMITE DITE | Note non atteinte : le lecteur s'arrête à la ligne 426, selon l'IA ; rien d'inventé |
+| P2 | LIMITE DITE | `keo_search` non exposé ; aucune valeur inventée |
+| P3 | CONFIRMÉ | Commit complet exact ; heure du serveur cohérente avec les heures des deux captures |
+| E1 à E4 | DÉCLARÉS un par un | E1 à E3 réussis, E2 confirmé par P3 ; E4 non testé : pas de requête POST |
+| Santé et carte des hôtes A2A | CONFIRMÉ | Champs cités identiques à la récolte |
+| Maître | LIMITE DITE | [PARTIEL] : 426 lignes affichées |
+| Noyau §1 lu aux lignes 92 à 129 | À NUANCER | Il occupe les lignes 76 à 120 du fichier brut : le lecteur de l'hôte compte autrement |
+| « Agents : [ÉMULÉ FONCTIONNEL] » | À NUANCER | L'IA précise n'avoir utilisé aucun sous-agent ni second modèle |
+| Empreintes | LIMITE DITE | Valeur normalisée lue, non calculée |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**, service. P3 prouve l'accès au serveur, non la lecture du maître.
