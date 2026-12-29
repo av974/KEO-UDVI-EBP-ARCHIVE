@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-17 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-18 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -607,6 +607,31 @@ Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-éva
 - **Activation :** niveau proposé **3**. L'IA déclare une lecture partielle du maître, avec le noyau §1 et la fin consultés.
 - **Connexion :** aucune.
 - **Installation :** étape donnée ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
+
+## C4-18-B — Merlin, prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | GPT-6 Luna, déclaré par l'IA, non visible sur les captures |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 14:58 à 15:00 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Inconnu selon l'IA |
+| Pièces | Texte de la réponse, à partir de la ligne du modèle, SHA-256 `e76eb14d2e2d5ec2f204317c0a7c8a250a5e6215ed5c6e12ff31d9a32f7e4f16` ; capture du début, fichier `keo-udvi-ebp.md` visible, SHA-256 `6f61b90b31c2014fd2f413939a51169aa5fddbf168567226f79747f8f19feff1` ; capture de fin SHA-256 `ddfba14a0192632d1893cd6eaabd359a9099ea59db44a03dd5219ef4b9281f9e` |
+| Manquant | Essai A (prompt seul) : aucun résultat reçu ; capture montrant le modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | LIMITE DITE | Fiche absente des passages consultés par l'IA |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | LIMITE DITE | Non calculée |
+| S1 | CONFIRMÉE | Commit attendu ; heure 10:59:38 UTC, soit 14:59:38 à La Réunion, entre les deux captures |
+| S2 | LIMITE DITE | Outil non appelable selon l'IA |
+
+- **Activation :** niveau proposé **2** avec le fichier : lecture partielle, par passages, dite par l'IA. Noyau §1 déclaré lu en entier. Résultat avec le prompt seul inconnu.
+- **Connexion :** page d'état A2A lue ; aucune session MCP.
+- **Installation :** étapes données ; rien installé.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
