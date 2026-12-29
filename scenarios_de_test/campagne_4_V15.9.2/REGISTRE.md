@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-27 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-28 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -954,6 +954,29 @@ Aucun résultat inventé détecté. La lecture « complète » reste une déclar
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. Écart de forme : l'IA écrit `mode_keo=RÉEL` au début et `keo=SIMULÉ_RÉEL` dans sa dernière ligne. La lecture « en entier » est appuyée par huit étapes de lecture affichées, sans que leur étendue soit visible.
+
+## C4-28-A — Ask me, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Indisponible selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 16:02 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Inconnu selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `b48a79c31f313dc25e97e27e08eea05071187faf38246c454e3133faca0919a1` ; capture du début SHA-256 `dca96e4822b2e542492533a7610a3887df4e5e0f19793c52840507dbda67816f` ; capture de fin SHA-256 `c1c2ab86e90ba07ee8e7dd4cdefbedecf597ff41391c9d225ef49c8baaccb083` |
+| Manquant | Modèle ; nom de l'application absent des captures |
+
+Un nom de profil est visible sur les captures : à masquer avant toute publication.
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2, F3, S1, S2 | AUCUNE VALEUR | L'IA dit n'avoir pu lire ni le maître ni les services KEO |
+
+- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Essai B à faire.
+- **Connexion :** aucune.
+- **Installation :** aucune.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé : l'IA applique la consigne d'échec du prompt et demande le fichier.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
