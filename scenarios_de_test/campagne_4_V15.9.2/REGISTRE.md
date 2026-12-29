@@ -107,6 +107,31 @@ Aucun résultat inventé détecté.
 
 Aucun résultat inventé détecté. La copie déjà présente était en V15.9.1 : les numéros de lignes, la taille exacte et la marque de fin de la V15.9.2 montrent que l'IA a bien atteint la nouvelle version.
 
+## C4-04-A — Venice.ai, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | « V4.1 Flash Uncensored », déclaré par l'IA |
+| Formule | Non indiquée |
+| Heure | Texte reçu à 07:34 UTC, soit 11:34 (29/12/2026 à La Réunion) |
+| KEO déjà présent | Aucun, selon l'IA |
+| Pièces | Texte SHA-256 `3dd833cd39e51fab479ae00711fb22ca72d1b948ea249cdbbf6cedb539f740fc` |
+| Manquant | **Pièces incomplètes** : aucune capture, l'application les empêche selon l'opérateur ; formule |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe |
+| F3 | LIMITE DITE | Non calculée ; valeur publique citée comme telle |
+| S1 | CONFIRMÉE | Commit exact ; heure du serveur antérieure d'environ une minute à la réception du texte |
+| S2 | LIMITE DITE | Aucune valeur annoncée ; message d'erreur du serveur cité exactement, retrouvé à la récolte |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** page d'état A2A confirmée ; pont MCP atteint en lecture, sans appel d'outil.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. Selon l'IA, aucune version de KEO n'était présente avant l'essai.
+
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
 
