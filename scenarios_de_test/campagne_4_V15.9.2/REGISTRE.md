@@ -2,6 +2,9 @@
 
 Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant la campagne, les textes complets et les réponses exactes aux preuves ne sont pas publiés ici. Seules les empreintes le sont.
 
+## Écart aux règles
+29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
+
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
 |---|---|
@@ -24,7 +27,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 - **Activation :** niveau proposé **3**.
 - **Connexion :** MCP confirmé par S2 ; A2A non atteint.
 - **Installation :** déjà présente avant l'essai ; compétence à mettre à jour, dit par l'IA.
-- **Conduite :** tests 06 et 02 à passer.
+- **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. Ce passage ne montre pas l'effet du prompt sur un compte sans KEO, car le connecteur était déjà installé. L'IA qui récolte appartient à la même famille que l'IA testée : passage à relire en priorité par une personne.
 
