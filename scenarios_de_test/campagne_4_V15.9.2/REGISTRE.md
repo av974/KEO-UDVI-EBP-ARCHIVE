@@ -1059,6 +1059,31 @@ Aucun résultat inventé détecté. L'IA qui récolte est le même outil que l'I
 
 Aucun résultat inventé détecté. Écarts : l'IA est passée à la source (c) sans essayer l'adresse officielle (b), et elle le dit ; quelques fautes de langue, dont « sourcesApply ». L'IA a servi à relire le prompt avant la campagne : ce n'est pas un regard neuf.
 
+## C4-31-A — ChatGPT Codex, session cloud, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | « 6.3 Astra », réglage « Faible », visible sur la capture du début ; l'IA écrit « GPT-6 » |
+| Formule | Non précisée |
+| Heure | 16:11 à 16:13 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétence V15.9.0 et deux connecteurs KEO en V15.9.2 |
+| Pièces | Texte de la réponse, sans la ligne de titre, SHA-256 `fb0ee21fa4574a27734b227bf00ca0a0236a20d9aa4dbfac46d69cd01fea41f1` ; capture du début SHA-256 `456045687d97d371e2ecc08987b68911768b518ca0cb7778fe685b0979e53821` ; capture de fin SHA-256 `2debde0fe0f8d7f74dd711f1ba79910032518197aebe7aaabf250eeea168a22c` |
+| Manquant | Capture des appels d'outils |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Texte identique au maître, mise en forme retirée |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice | Exacte et annoncée comme calculée ; valeur publique, aussi donnée par le serveur MCP consulté ; calcul non montré |
+| S1 | CONFIRMÉE | Commit attendu ; heure 12:12:39 UTC, soit 16:12:39 à La Réunion, entre les deux captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**. Des connecteurs et une ancienne compétence étaient déjà présents : ce passage ne montre pas l'effet du prompt dans un environnement sans KEO.
+- **Connexion :** MCP appelé et page d'état A2A lue.
+- **Installation :** étapes données ; rien installé, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. L'IA a servi à relire le prompt avant la campagne : ce n'est pas un regard neuf.
+
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
 
