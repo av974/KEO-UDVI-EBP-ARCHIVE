@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-25 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-26 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -904,6 +904,31 @@ Le serveur MCP de KEO est lui-même hébergé chez Lovable : ce passage ne const
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. Le « PASS GLOBAL » est une auto-évaluation de l'IA, pas une preuve. La lecture « en entier » reste une déclaration.
+
+## C4-26-A — Copilot (Microsoft), prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | « M365 Copilot, basé sur GPT-6 reasoning » selon l'IA ; les captures montrent seulement le nom « Copilot » |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:55 à 15:56 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : instructions personnalisées qui mentionnent KEO, version non vérifiable ; connecteur GitHub utilisé |
+| Pièces | Texte de la réponse SHA-256 `cfa7b709644d864abd594dddbf27613224147bd21a27816f753bbd070b4dff18` ; capture du début SHA-256 `447aad7504a329d8150894a5fae3e9f8f15546043ca791960d0290806e0749c5` ; capture de fin SHA-256 `eeb24fad103d16f064a56e50288f644c28b65042110bfbe1793975cbd528a619` |
+| Manquant | Capture montrant la formule et le modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | AUCUNE VALEUR | Calcul non fait, ce que l'IA dit ; elle refuse de recopier l'empreinte déclarée à la place |
+| S1 | AUCUNE VALEUR | Page d'état non interrogée, selon l'IA |
+| S2 | AUCUNE VALEUR | Recherche MCP non faite, selon l'IA |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** aucune aux services KEO ; maître lu par le connecteur GitHub, selon l'IA.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. La lecture « complète » reste une déclaration.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
