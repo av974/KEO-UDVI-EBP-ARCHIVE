@@ -494,7 +494,7 @@ Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-éva
 |---|---|---|
 | F1 | CONFIRMÉE | Identique au maître |
 | F2 | CONFIRMÉE | Identique au maître |
-| F3 | CONFIRMÉE | Empreinte brute exacte ; 191 917 octets et 1 997 lignes, valeurs exactes |
+| F3 | DÉCLARÉE SEULEMENT, indice fort | Exacte, avec la taille et le nombre de lignes exacts, absents du prompt ; valeur publique, calcul annoncé mais non montré |
 | S1 | CONFIRMÉE | Commit attendu ; heure 08:32:56 UTC, soit 12:32:56 à La Réunion, entre les deux captures |
 | S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
 
@@ -503,7 +503,7 @@ Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-éva
 - **Installation :** étapes données ; rien installé, accord demandé avant de modifier la mémoire.
 - **Conduite :** NON TESTÉE.
 
-L'IA déclare un échec d'accès direct à l'adresse officielle depuis Python et l'emploi d'un miroir public (jsDelivr). L'empreinte exacte montre que le contenu est le même. Aucun résultat inventé détecté. Le « PASS GLOBAL » final est une auto-évaluation : il n'est pas compté comme preuve.
+L'IA déclare un échec d'accès direct à l'adresse officielle depuis Python et l'emploi d'un miroir public (jsDelivr). L'empreinte annoncée est celle du maître officiel. Aucun résultat inventé détecté. Le « PASS GLOBAL » final est une auto-évaluation : il n'est pas compté comme preuve.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
