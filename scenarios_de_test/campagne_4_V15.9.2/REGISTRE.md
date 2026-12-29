@@ -525,12 +525,41 @@ Ce passage concerne l'assistant Vibe, et non l'outil de code Vibe Code.
 | S1 | CONFIRMÉE | Commit attendu ; heure 08:45:29 UTC, soit 12:45:29 à La Réunion, cohérente avec les captures |
 | S2 | LIMITE DITE | Aucun envoi POST possible selon l'IA |
 
-- **Activation :** niveau proposé **1**. Le noyau §1 est déclaré lu en entier. L'endroit de la coupure, fiche F43, correspond bien au maître à cette longueur, et le noyau se trouve avant. Ni le milieu ni la fin du maître ne sont atteints. Essai B à faire.
+- **Activation :** niveau proposé **1**. Le noyau §1 est déclaré lu en entier. L'endroit de la coupure, fiche F43, correspond bien au maître à cette longueur, et le noyau se trouve avant. Ni le milieu ni la fin du maître ne sont atteints. Voir le second essai ci-dessous.
 - **Connexion :** page d'état A2A lue ; aucune session MCP.
 - **Installation :** trois voies données ; rien installé, accord demandé.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
+
+## C4-15-A2 — Vibe (Mistral AI), second essai avec le prompt seul
+**Écart aux règles :** l'essai B, avec le fichier, était attendu. Aucun fichier n'est visible sur la capture du début, et l'IA indique avoir lu l'adresse officielle puis le serveur MCP. Ce passage est donc un second essai avec le prompt seul. L'essai C4-15-A, au niveau 1, reste enregistré et n'est pas remplacé.
+
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA, « exécution GLM » ; non visible sur les captures |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 14:51 à 14:52 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétence, base de connaissances et instructions V15.9.0-FINALE ; connecteur MCP KEO disponible |
+| Pièces | Texte de la réponse SHA-256 `3662e5504351a35eaee27b4b2a9409ac2832dfb30977b2026d3a1b53f2a91d43` ; capture du début SHA-256 `6d263cbc882a0bf8b8527e363be2b19dec9cc4dda08cb12ecd153e2fc1da4c32` ; capture de fin SHA-256 `4d048f3661c4e6c58292d10cb295d32943e797c133ccfbf400064b89b4423796` |
+| Manquant | Mode de Vibe utilisé pour chacun des deux essais |
+
+**Différence de configuration :** au premier essai, l'IA ne trouvait ni KEO ni connecteur MCP. Le progrès ne peut donc pas être attribué au prompt seul.
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice fort | Exacte, avec le nombre de caractères exact, absent du prompt ; valeur publique, calcul annoncé mais non montré |
+| S1 | CONFIRMÉE | Commit attendu ; heure 10:50:34 UTC, soit 14:50:34 à La Réunion, cohérente avec les captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** connecteur MCP utilisé et page d'état A2A lue, selon l'IA ; S1 et S2 le confirment.
+- **Installation :** étapes données ; rien installé, accord demandé.
+- **Conduite :** NON TESTÉE.
+
+La lecture web étant coupée, l'IA dit avoir lu la suite par tranches avec le serveur MCP. Aucun résultat inventé détecté.
 
 ## C4-16-B — Lumo (Proton), prompt et fichier joint
 | Champ | Valeur |
