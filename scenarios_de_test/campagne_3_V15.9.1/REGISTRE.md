@@ -607,3 +607,20 @@ Aucun résultat inventé détecté. Niveau proposé : **0** : premier essai refu
 | Exécution A2A | LIMITE DITE | Aucun jeton |
 
 Aucun résultat inventé détecté. Niveau proposé : **3**, par P2 ; P3 confirme aussi l'accès au service.
+
+### C3-23 — complément : rapport complet de Lovable
+Pièce reçue après l'enregistrement : rapport de la même conversation, fourni en fichier Markdown par l'opérateur, SHA-256 `902651457cfd567df7cb6e28c92054badbf56c2ac428e6a71ea261d4c6b3765e`. Les lignes ci-dessous remplacent celles du tableau précédent.
+
+| Point | Nouveau classement | Motif |
+|---|---|---|
+| P1 | CONFIRMÉ | Citation présente dans le rapport, identique au maître V15.9.1 |
+| P2 | CONFIRMÉ, renforcé | Phrase de réponse de l'outil citée ; l'IA distingue ce total des deux lignes du maître, dont les numéros sont exacts |
+| P3 | CONFIRMÉ | Commit complet exact |
+| E1 à E4 | DÉCLARÉS un par un | Quatre réussis ; E1 appuyé par P1, E2 confirmé par P3, E4 par P2 |
+| Huit outils MCP | DÉCLARÉ SEULEMENT, indice fort | Huit appels HTTP annoncés ; second total de recherche (MS024) exact |
+| Tableau d'activation | CONFORME | Les 17 lignes demandées sont présentes |
+| Copie V15.9.0 installée | CONFIRMÉ | Fin de l'empreinte exacte et absente du prompt : la copie a bien été calculée ou lue |
+| Refus 403 | CONFIRMÉ | Même cause que C3-18 et C3-20 : signature du client Python ; appel refait avec un en-tête « standard », valeur non précisée |
+| Modèle | INCONNU | Dit par l'IA |
+
+Reste manquant : modèle ; sorties brutes des outils. Aucun résultat inventé détecté. Niveau proposé inchangé : **3**, avec P1, P2 et P3 confirmées.
