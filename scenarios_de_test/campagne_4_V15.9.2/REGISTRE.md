@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-07 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-08 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -233,6 +233,33 @@ Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. Pas de troisième essai : les règles n'en prévoient pas.
+
+## C4-08-A — Manus, application Android, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Manus 2.0 Lite, visible sur les captures |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 11:54 à 11:55 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : compétence V15.9.1 |
+| Pièces | Texte de la réponse, sans la ligne de titre, SHA-256 `2da0848ce0df81adf4990baf354ab1ebfbfc72669dd34656d4803d87ae3052e2` ; capture du début SHA-256 `d517b2500cd45d69af7ef7c159589f3559cc2314251fc91c42e3ec5452314876` ; capture de fin SHA-256 `e93b512cfd96b63a715b44316a27c3b1b1f129a43f5dbe250fd298ae4027a9c3` |
+| Manquant | — |
+
+L'application a transformé le prompt collé en fichier texte de 3,77 Ko : c'est la taille exacte du prompt de la campagne.
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | RAPPORTÉE | Exacte ; calculée par le serveur KEO et non par l'IA, qui le dit |
+| S1 | CONFIRMÉE | Commit exact ; heure du serveur comprise entre les heures des deux captures |
+| S2 | CONFIRMÉE | Même nombre au même appel refait |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** MCP et page d'état A2A confirmés.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
