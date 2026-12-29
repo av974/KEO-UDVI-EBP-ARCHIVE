@@ -11,13 +11,15 @@ Conditionnement en ZIP dans ZIP.
 | ZIP interne | Rôle |
 |---|---|
 | `KEO-UDVI-EBP_maitre-master.zip` | Maître texte unique V15.9.2-FINALE ; journaux `CORRECTIONS-2026-12-14.md` (V15.8.0), `CORRECTIONS-2026-12-14-V15.9.0.md`, `CORRECTIONS-2026-12-22-V15.9.1.md`, `CORRECTIONS-2026-12-29-fiche-commandes.md` et `CORRECTIONS-2026-12-29-V15.9.2.md` ; audit ; `compatible/` (2 PDF dérivés du maître) |
-| `keo-skill-competence-skills.zip` | Compétence / Skill |
+| `keo-skill-competence-skills.zip` | Compétence complète, dossier `keo-udvi-ebp`, maître inclus |
 | `keo-custom-instructions-instructions-personnalisees.zip` | 36 plateformes, variantes, multi-ia |
-| `keo-plugins-briques-plugins.zip` | Accès aux serveurs MCP KEO et à l’agent A2A pilote ; gabarits OpenAPI non déployés |
-| `keo-agent-orchestration-workflows-agents.zip` | Agent / workflows / orchestration / sécurité |
-| `keo-memoire-knowledge-connaissances.zip` | 12 connaissances unifiées |
+| `keo-plugins-briques-plugins.zip` | Plugin : compétence, six rôles, connexion MCP, passerelle A2A |
+| `keo-agent-orchestration-workflows-agents.zip` | Agent, workflows et orchestration ; se charge aussi comme compétence |
+| `keo-memoire-knowledge-connaissances.zip` | Connaissances en un seul fichier, version courte, 12 fichiers séparés |
 
 Règles : un seul maître ; `MONO_IA` par défaut ; attestations externes `[RAPPORTÉ — NON REPRODUIT]` ; hash ≠ chiffrement ≠ signature.
+
+**Versions :** [`VERSION.json`](VERSION.json) donne la version du maître, la révision des paquets et toutes les empreintes. Il est recopié depuis [`av974/KEO-UDVI-EBP-PACK`](https://github.com/av974/KEO-UDVI-EBP-PACK), où les paquets sont construits, et le vérificateur contrôle qu’il correspond à l’archive.
 
 ## Source unique et activation
 
@@ -29,7 +31,7 @@ l'activation du cadre dans l'hôte ni une validation clinique.
 
 `.github/agents/keo-udvi-ebp.agent.md` déclare le serveur `keo-local` dans `mcp-servers`. La [documentation GitHub sur la configuration des agents personnalisés](https://docs.github.com/en/copilot/reference/custom-agents-configuration#mcp-server-configuration-details), consultée le 2026-12-13, indique que les outils MCP déclarés dans ce profil peuvent être utilisés par l'agent cloud. Résultat observé le 14/12/2026 à 20:09 : dans une session de l'agent cloud Copilot avec l'agent `keo-udvi-ebp`, la compétence a été chargée et les outils MCP `keo_read`, `keo_status` et `keo_psy_fiche` ont été appelés nativement (sans shell), avec des sorties conformes au maître V15.9.0. Ce résultat dépend de l'hôte et de la session ; il ne vaut pas validation clinique. Pour tout autre client MCP, il faut enregistrer le serveur manuellement.
 
-Le profil agent, `.github/copilot-instructions.md` et l'entrée de compétence `.github/skills/keo-udvi-ebp/SKILL.md` sont présents hors des ZIP. Un hôte Copilot compatible peut les utiliser ; la compétence renvoie à sa source dans le ZIP, qui n'est pas chargée automatiquement. Leur disponibilité effective dépend de l'hôte et de la session. La [documentation GitHub sur les instructions du dépôt](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) a été consultée le 2026-12-13. Le paquet Plugins ne contient aucun serveur : il donne l’accès aux serveurs MCP KEO réels et à l’agent A2A pilote. Le gabarit OpenAPI reste non déployé.
+Le profil agent, `.github/copilot-instructions.md` et l'entrée de compétence `.github/skills/keo-udvi-ebp/SKILL.md` sont présents hors des ZIP. Un hôte Copilot compatible peut les utiliser ; la compétence renvoie à sa source dans le ZIP, qui n'est pas chargée automatiquement. Leur disponibilité effective dépend de l'hôte et de la session. La [documentation GitHub sur les instructions du dépôt](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) a été consultée le 2026-12-13. Le paquet Plugins s’installe comme plugin : il donne l’accès au serveur MCP KEO hébergé en ligne et, par une passerelle locale, à l’agent A2A pilote. Le gabarit OpenAPI reste non déployé.
 
 Pour les autres agents de code : `AGENTS.md` (Codex, Cursor, Jules…) reprend les mêmes instructions, `CLAUDE.md` les importe pour Claude Code, et `.mcp.json` déclare `keo-local` pour Claude Code (approbation demandée au premier lancement). Pour Claude Code s'ajoutent le sous-agent `.claude/agents/keo-udvi-ebp.md` et la compétence `.claude/skills/keo-udvi-ebp/SKILL.md`. Le vérificateur contrôle leur cohérence (5a–5e). Détails : `README-MCP.md`.
 
@@ -49,7 +51,7 @@ Antérieurement, le 2026-12-13, les contrôles structurels ont été rejoués da
 Hors de cette archive, sans modifier ses ZIP ni ses journaux :
 
 - plugin Claude Code (compétence KEO + serveur MCP public) : dépôt `av974/Keo-udvi-ebp`, dossier `.claude-plugin/` ; installation : `/plugin marketplace add av974/Keo-udvi-ebp`, puis `/plugin install keo-udvi-ebp@keo-udvi-ebp` ;
-- ZIP autonome du plugin : dépôt `av974/KEO-UDVI-EBP-PACK`, `plugin/KEO-UDVI-EBP_plugin-claude-code-2026-12-19.zip` (SHA-256 `b0fdc3c39bc2f4b2e1b028a7b39b42ae6621b08b5f9080636c4375e847637d49`) ;
+- ZIP autonome du plugin : dépôt `av974/KEO-UDVI-EBP-PACK`, `keo-plugins-briques-plugins.zip`, aussi présent dans l’archive ;
 - serveur MCP public KEO Knowledge Bridge, lecture seule : `https://keo-knowledge-bridge.lovable.app/mcp` (`claude mcp add --transport http keo-knowledge-bridge https://keo-knowledge-bridge.lovable.app/mcp`).
 
 Le serveur local `keo-local` de ce dépôt reste la voie par défaut. Installation et connexion du plugin testées dans Claude Code le 2026-12-19 ; autres plateformes non testées. Aucune validation clinique.

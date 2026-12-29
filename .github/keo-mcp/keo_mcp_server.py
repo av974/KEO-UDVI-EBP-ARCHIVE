@@ -294,9 +294,14 @@ def call_tool(name, args):
         flt = str(args.get("path_contains", "")).lower()
         cap = max(1, min(int(args.get("max_results", 20)), MAX_RESULTS))
         hits, total = [], 0
+        seen = set()
         for path, data in _text_files():
             if flt and flt not in path.lower():
                 continue
+            digest = hashlib.sha256(data).digest()
+            if digest in seen:  # copie identique d'un fichier déjà lu (maître inclus dans plusieurs paquets)
+                continue
+            seen.add(digest)
             try:
                 text = data.decode("utf-8")
             except UnicodeDecodeError:
