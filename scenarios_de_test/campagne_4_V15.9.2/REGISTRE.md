@@ -49,12 +49,37 @@ Aucun résultat inventé détecté. Ce passage ne montre pas l'effet du prompt s
 | S2 | LIMITE DITE | Aucun envoi POST possible selon l'IA |
 | Noyau §1 lu en entier | DÉCLARÉ SEULEMENT, indice | Bornes données par l'IA proches des lignes réelles du maître (95 à 140) ; 1997 lignes, exact |
 
-- **Activation :** niveau proposé **1** : cadre déclaré appliqué, ni F1 ni F2 confirmée. Essai B à faire.
+- **Activation :** niveau proposé **1** : cadre déclaré appliqué, ni F1 ni F2 confirmée. Voir l'essai B ci-dessous.
 - **Connexion :** aucune.
 - **Installation :** étapes données.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté. L'IA rapporte avoir d'abord reçu une copie V15.9.1 à l'adresse officielle, l'avoir écartée, puis avoir obtenu la V15.9.2 (non reproduit).
+
+## C4-02-B — Kagi Assistant, application mobile, prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu ; assistant personnalisé « KEO - Balise Psy » |
+| Formule | Non indiquée |
+| Heure | 11:24 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : instructions en V15.9.1 |
+| Pièces | Texte SHA-256 `ecfca27f305bffa9b31732cfb5940925ae48600aadebe4b52ea0bba778e05a64` ; capture du début, fichier joint visible, SHA-256 `5f638ef1ec40431d90177af382a7ec61f1cf2b66123c47a57af06c5315fef9e0` ; capture de fin SHA-256 `0e54a6478cdd4d60ac29459b9baf232bdf48189894ac04f50161ec13fc08d2c1` |
+| Manquant | Modèle ; formule |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître ; numéros de lignes exacts |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe ; numéro de ligne exact |
+| F3 | LIMITE DITE | Aucun outil de calcul ; l'IA distingue l'empreinte déclarée d'une empreinte calculée |
+| S1 | LIMITE DITE | Service en réveil, deux tentatives |
+| S2 | LIMITE DITE | Aucun envoi POST possible selon l'IA |
+
+- **Activation :** niveau proposé **3**, contre 1 avec le prompt seul.
+- **Connexion :** aucune.
+- **Installation :** étapes données.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
 
 ## Point relevé sur nos services
 `robots.txt` à l'adresse Render répond « Disallow: / ». Les IA qui respectent ce fichier ne peuvent pas obtenir S1 : ce n'est pas un échec de l'IA. Rien n'est changé pendant la campagne, pour garder les mêmes conditions.
