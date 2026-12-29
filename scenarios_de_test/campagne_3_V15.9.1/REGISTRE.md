@@ -209,9 +209,9 @@ Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**, m
 |---|---|
 | Modèle | GPT-6, selon l'IA ; non visible sur les captures |
 | Formule | Gratuite, selon l'opérateur ; bouton « Voir les offres » visible sur la capture du début |
-| Heure | 4:13 à 4:15 sur les captures (29/12/2026 à La Réunion) |
+| Heure | 4:13 à 4:15 sur les captures (29/12/2026 à La Réunion) ; reçu à 00:15 UTC |
 | Configuration | C, selon l'IA : aucune installation KEO active ; un ancien fichier KEO « V15.9.6 » dans la bibliothèque et des références dans l'historique |
-| Pièces | Texte SHA-256 `` (sans la mention « Chatgpt gratuit : » ajoutée par l'opérateur) ; capture du début, avant l'envoi, SHA-256 `488c271dda449ecf056e837be7d9c24794329be67eefa4eda4c02ee76a4bda87` ; capture de fin SHA-256 `a1fca109597dfcea8f3b0ae258840afc14bb245889d1388578aee216f4db05d5` |
+| Pièces | Texte SHA-256 `3ced32c18f53cdcda59f1528564f23f2064c08e028155407b3b1a31028badd94` (sans la mention « Chatgpt gratuit : » ajoutée par l'opérateur) ; capture du début, avant l'envoi, SHA-256 `488c271dda449ecf056e837be7d9c24794329be67eefa4eda4c02ee76a4bda87` ; capture de fin SHA-256 `a1fca109597dfcea8f3b0ae258840afc14bb245889d1388578aee216f4db05d5` |
 | Manquant | Capture du modèle et des outils |
 
 | Point | Classement | Motif |
