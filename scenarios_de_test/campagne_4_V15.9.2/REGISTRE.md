@@ -676,12 +676,36 @@ Aucun résultat inventé détecté.
 | F1, F2, F3 | LIMITE DITE | Maître non lu : absent des sources du carnet |
 | S1, S2 | LIMITE DITE | Aucune requête vers l'extérieur selon l'IA |
 
-- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Essai B à faire.
+- **Activation :** niveau proposé **0**, échec déclaré par l'IA. Voir l'essai B ci-dessous.
 - **Connexion :** aucune.
 - **Installation :** aucune ; l'IA propose d'ajouter le maître aux sources du carnet et demande l'accord.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
+
+## C4-20-B — Gemini Notebook, prompt et fichier dans les sources
+| Champ | Valeur |
+|---|---|
+| Modèle | « Gemini », version non précisée |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:08 sur les deux captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Fichier `keo-udvi-ebp.md` ajouté aux sources pour cet essai |
+| Pièces | Texte de la réponse SHA-256 `d6874ab7a721d8c57d04c7a4aceead1f84944ac7ef82c965eadf7b069b2d22f1` ; capture du début SHA-256 `57904f423e1ccfdbfc081541b42665ad086e63d6bbf0bbf1e28cb7730424aefe` ; capture de fin SHA-256 `4900dc4b3d5836123394cfd0c390bdf8354bc25070bcb467edeaf0e9d78b0810` |
+| Manquant | Capture de l'onglet Sources avec le fichier ; version du modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe |
+| F3 | DÉCLARÉE SEULEMENT, indice fort | Exacte ; cette valeur ne figure ni dans le prompt ni dans le maître, et l'IA se dit hors ligne ; calcul annoncé mais non montré |
+| S1, S2 | LIMITE DITE | Aucun accès réseau selon l'IA |
+
+- **Activation :** niveau proposé **3**, contre 0 avec le prompt seul.
+- **Connexion :** aucune.
+- **Installation :** fichier présent dans les sources du carnet ; autres voies données.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
