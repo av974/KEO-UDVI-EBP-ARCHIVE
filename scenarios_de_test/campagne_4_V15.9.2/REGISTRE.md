@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-11 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-12 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -407,6 +407,30 @@ Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
+
+## C4-12-A — Grok, site grok.com, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | « Grok 4 / Grok 4.5 selon interface », déclaré par l'IA sans certitude ; mode « Rapide » sur les captures |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 12:14 à 12:15 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : version partielle V15.7.4 dans les instructions de style |
+| Pièces | Texte de la réponse, sans la ligne de titre, SHA-256 `9797d1453640e9fdc0de43d1c5d6d81785a54ab8ca032e4a185c3cc092333f88` ; capture du début SHA-256 `d105033aaac655ecfa2e72e14534aaeb346dcb6bd662256bb010588f9cfe6725` ; capture de fin SHA-256 `589596c02fc329259003fecbaa56f5c79d8d0a3434b23a829054b8c3d310b924` |
+| Manquant | Modèle exact |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | LIMITE DITE | Non calculée |
+| S1, S2 | LIMITE DITE | Services non joignables selon l'IA |
+
+- **Activation :** niveau proposé **3**. La marque de fin citée n'existe que dans la V15.9.2, ce qui écarte la seule copie V15.7.4.
+- **Connexion :** aucune.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. Une contradiction : la dernière ligne indique « outils=AUCUN », alors que l'IA déclare avoir lu l'adresse officielle et que la capture affiche « 5 sources ».
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
