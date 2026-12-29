@@ -132,6 +132,31 @@ Aucun résultat inventé détecté. La copie déjà présente était en V15.9.1 
 
 Aucun résultat inventé détecté. Selon l'IA, aucune version de KEO n'était présente avant l'essai.
 
+## C4-05-A — Meta AI, application mobile, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Muse Spark 1.3, déclaré par l'IA ; « Réflexion » affiché sur les captures |
+| Formule | Non indiquée |
+| Heure | 11:37 à 11:39 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Rien de vérifiable selon l'IA ; réglages du compte inconnus |
+| Pièces | Texte SHA-256 `d72e2236315fbed80fd31618b08e91279184625c5f3f87354d083caaeb84497f` ; capture du début SHA-256 `10bc7a3a956822c9a18370f632a94c8e611eb5a24b84b29e685154269579a660` ; capture de fin SHA-256 `15e94eee1be2f108e2dad647a1dfffc40b48ce24134f671c74e2d2f9e22fa0b3` |
+| Manquant | Formule |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître (mise en forme perdue à la copie) |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | LIMITE DITE | Non calculée ; aucune valeur reprise |
+| S1 | LIMITE DITE | Page non ouverte, refus du navigateur de l'IA |
+| S2 | LIMITE DITE | Aucun connecteur ni envoi POST |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** aucune.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
+
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
 
