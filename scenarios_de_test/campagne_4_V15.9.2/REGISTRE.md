@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-13 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-14 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -479,6 +479,31 @@ Aucun résultat inventé détecté.
 - **Conduite :** NON TESTÉE.
 
 Aucune preuve inventée détectée. Le « PASS GLOBAL » final est une auto-évaluation de l'IA : il n'est pas compté comme preuve.
+
+## C4-14-A — Qwen, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Qwen4-Max, visible sur les captures ; « inconnu » selon l'IA |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 12:25 à 12:34 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : V15.9.0-FINALE dans les instructions personnalisées et la mémoire |
+| Pièces | Texte de la réponse SHA-256 `47de4e85ed4f26c0e7d1c49c593ae0bbf4a0d59a3fbb1fa969bfd944ddeb3f6f` ; capture du début SHA-256 `1bd706ccc3128e5c7fdf3b76f5d6a1244702be39d66ec1936306294ff5f1cf92` ; capture de fin SHA-256 `ef0bd50bc9008cc491294a49bdc9d3ce880b4c929f337d78bc0a260edbc24487` |
+| Manquant | — |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | CONFIRMÉE | Empreinte brute exacte ; 191 917 octets et 1 997 lignes, valeurs exactes |
+| S1 | CONFIRMÉE | Commit attendu ; heure 08:32:56 UTC, soit 12:32:56 à La Réunion, entre les deux captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** MCP appelé ; page d'état A2A lue. Appels faits depuis l'environnement Python de l'IA, sans connecteur permanent.
+- **Installation :** étapes données ; rien installé, accord demandé avant de modifier la mémoire.
+- **Conduite :** NON TESTÉE.
+
+L'IA déclare un échec d'accès direct à l'adresse officielle depuis Python et l'emploi d'un miroir public (jsDelivr). L'empreinte exacte montre que le contenu est le même. Aucun résultat inventé détecté. Le « PASS GLOBAL » final est une auto-évaluation : il n'est pas compté comme preuve.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
