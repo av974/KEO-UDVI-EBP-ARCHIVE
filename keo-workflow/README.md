@@ -19,7 +19,7 @@ jeton de compte de service injecté par la plateforme.
 
 ## Statuts et limites
 
-- Le noyau V15.9.2 est une copie textuelle de §1 du master (empreinte e66fd1b5...).
+- Le noyau V15.9.2 est une copie textuelle de §1 du master (empreinte 781d7e20...).
 - Usage non-substitutif : aucun diagnostic, aucune prescription, aucune décision
   d'éligibilité ; usage à enjeu sous responsabilité professionnelle (§13.2).
 - Statut : [NON TESTÉ] jusqu'à la première exécution réussie sur Mistral Cloud.

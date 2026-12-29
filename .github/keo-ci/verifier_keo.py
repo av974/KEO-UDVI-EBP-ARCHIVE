@@ -32,12 +32,12 @@ ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ZIP = os.path.join(ROOT, "iZqojhNDhmHpdXZN.zip")
 SERVER = os.path.join(ROOT, ".github", "keo-mcp", "keo_mcp_server.py")
 
-ZIP_SHA = "1343bf18756ec4831eefb41460096f30fcf902adfbc5f41b26d1a7fe08a889ba"
+ZIP_SHA = "ef65cd45e6859f6d2e96f6932d3e6fc3f72b5b3c7fdb6342231f13d4e989788c"
 MASTER_ZIP = "KEO-UDVI-EBP_maitre-master.zip"
 MASTER_PATH = "KEO-UDVI-EBP_maitre-master/keo-udvi-ebp.md"
-MASTER_RAW = "96162e0e415c310c92af7062db05a1599b5a230e713c688c90352f6bea4f52b8"
-MASTER_NORM = "e66fd1b5353159b05ce84a047e0d78cbf2aea3b3a7efc47aa81c0fef460180df"
-MASTER_BYTES = 191916
+MASTER_RAW = "65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3"
+MASTER_NORM = "781d7e204effcbec62d11e503abd666915a54918d70b7200ce3913dcc6b16f90"
+MASTER_BYTES = 191917
 MASTER_LINES = 1997
 PACKAGE_TESTS = [  # (dossier du paquet, script, nombre de tests attendus)
     ("keo-skill-competence-skills", "tests/run-structure-tests.py", 14),

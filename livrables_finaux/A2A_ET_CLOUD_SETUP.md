@@ -18,7 +18,7 @@
    ```text
    KEO:ACTIVER — appelle l'outil MCP keo_status, puis keo_psy_fiche avec numero=22. Donne les sorties brutes des outils, sans rien modifier dans le dépôt. N'utilise ni shell ni Python.
    ```
-4. **Critère de réussite :** le journal de la session montre des appels natifs aux outils `keo_status` et `keo_psy_fiche` ; `keo_status` indique la version V15.9.2 et une empreinte conforme (`e66fd1b5…`).
+4. **Critère de réussite :** le journal de la session montre des appels natifs aux outils `keo_status` et `keo_psy_fiche` ; `keo_status` indique la version V15.9.2 et une empreinte conforme (`781d7e20…`).
 5. **Critère d'échec :** l'agent indique que l'outil ou le serveur `keo-local` n'est pas disponible, ou calcule l'empreinte par un autre moyen (shell) : le test MCP n'est alors **pas** réussi.
 6. Consigner le résultat (date, sortie brute, verdict). Ne pas inscrire `PASS` sans la sortie de l'outil.
 

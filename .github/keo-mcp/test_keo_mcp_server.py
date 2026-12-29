@@ -120,7 +120,7 @@ class TargetedToolsTest(unittest.TestCase):
 
 class KeoReadCursorTest(unittest.TestCase):
     """keo_read par cursor/nextCursor (2026-12-16), sans changer la lecture par offset."""
-    MASTER_SHA = "96162e0e415c310c92af7062db05a1599b5a230e713c688c90352f6bea4f52b8"
+    MASTER_SHA = "65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3"
 
     @classmethod
     def setUpClass(cls):

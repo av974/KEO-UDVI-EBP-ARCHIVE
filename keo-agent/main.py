@@ -1,7 +1,7 @@
 """Agent KEO-UDVI-EBP V15.9.2-FINALE (Mistral Agents SDK).
 
 Source : keo-udvi-ebp.md V15.9.2-FINALE (2026-12-29), empreinte normalisee 7.2.1
-e66fd1b5353159b05ce84a047e0d78cbf2aea3b3a7efc47aa81c0fef460180df (depot github.com/av974/Keo-udvi-ebp).
+781d7e204effcbec62d11e503abd666915a54918d70b7200ce3913dcc6b16f90 (depot github.com/av974/Keo-udvi-ebp).
 Usage a enjeu : sous responsabilite professionnelle habilitee (13.2 de la source).
 Statut : NON TESTE localement (SDK absent de l'environnement de redaction) ; le premier
 `agents chat` local puis le build du deployment feront foi.

@@ -61,7 +61,7 @@ SYSTEM_INSTRUCTIONS = ORCH + "SYSTEM_INSTRUCTIONS.md"
 ROUTING = ORCH + "workflows/routing.md"
 MEMOIRE_CATALOG = ("keo-memoire-knowledge-connaissances.zip/keo-memoire-knowledge-connaissances/"
                    "knowledge/ps-ms-catalog.md")
-EXPECTED_MASTER_SHA = "e66fd1b5353159b05ce84a047e0d78cbf2aea3b3a7efc47aa81c0fef460180df"
+EXPECTED_MASTER_SHA = "781d7e204effcbec62d11e503abd666915a54918d70b7200ce3913dcc6b16f90"
 
 # Module de crise C3 (correctif du 2026-12-16), utilisé sans modification.
 CRISE_C3 = os.environ.get("KEO_CRISE_C3", os.path.join(

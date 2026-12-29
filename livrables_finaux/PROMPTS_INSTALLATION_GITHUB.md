@@ -4,8 +4,8 @@ Liens officiels et empreintes de la version V15.9.2-FINALE :
 
 | Élément | Lien brut | Taille | SHA-256 |
 |---|---|---|---|
-| Maître `keo-udvi-ebp.md` | https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md | 191 916 octets | brut `96162e0e…52b8` ; normalisé §7.2.1 `e66fd1b5…80df` |
-| Archive des 6 paquets | https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip | 1 466 405 octets | `1343bf18…89ba` |
+| Maître `keo-udvi-ebp.md` | https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md | 191 917 octets | brut `65e67e76…7ee3` ; normalisé §7.2.1 `781d7e20…6f90` |
+| Archive des 6 paquets | https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip | 1 466 306 octets | `ef65cd45…788c` |
 
 Les 6 paquets : maître (`KEO-UDVI-EBP_maitre-master.zip`), compétence (`keo-skill-competence-skills.zip`), instructions personnalisées (`keo-custom-instructions-instructions-personnalisees.zip`), mémoire (`keo-memoire-knowledge-connaissances.zip`), agent (`keo-agent-orchestration-workflows-agents.zip`), plugins (`keo-plugins-briques-plugins.zip`).
 
@@ -21,8 +21,8 @@ L'IA choisit elle-même la voie A (discussion avec navigation web) ou B (termina
 KEO:ACTIVER — Installe le pack KEO-UDVI-EBP V15.9.2-FINALE depuis GitHub. Ne simule rien : si une étape échoue, donne l'erreur exacte et n'invente aucun contenu.
 
 Sources :
-- Maître : https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md (191 916 octets, SHA-256 brut 96162e0e415c310c92af7062db05a1599b5a230e713c688c90352f6bea4f52b8)
-- Pack des 6 paquets : https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip (SHA-256 1343bf18756ec4831eefb41460096f30fcf902adfbc5f41b26d1a7fe08a889ba) : maître, compétence, instructions personnalisées, mémoire (12 connaissances), agent (workflows, orchestration), plugins (A2A, MCP).
+- Maître : https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md (191 917 octets, SHA-256 brut 65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3)
+- Pack des 6 paquets : https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip (SHA-256 ef65cd45e6859f6d2e96f6932d3e6fc3f72b5b3c7fdb6342231f13d4e989788c) : maître, compétence, instructions personnalisées, mémoire (12 connaissances), agent (workflows, orchestration), plugins (A2A, MCP).
 
 Étape 0 — Dis d'abord en une ligne si tu as un terminal qui peut exécuter des commandes et accéder à GitHub. Oui → voie B. Non → voie A.
 
@@ -39,7 +39,7 @@ B2. sha256sum iZqojhNDhmHpdXZN.zip : empreinte différente → arrête-toi.
 B3. Crée un environnement virtuel Python, installes-y pyyaml, lance python .github/keo-ci/verifier_keo.py (attendu : 22/22) et donne la sortie brute.
 B4. Extrais les 6 paquets HORS du dépôt, jamais dedans : unzip iZqojhNDhmHpdXZN.zip -d ~/keo/pack, puis chaque ZIP interne dans ~/keo/pack/<nom>/.
 B5. Installe pour ton outil, sans dupliquer ce qui est déjà déclaré : instructions (AGENTS.md, CLAUDE.md, .github/copilot-instructions.md) ; serveur MCP keo-local « python3 .github/keo-mcp/keo_mcp_server.py » (déjà dans .mcp.json et .vscode/mcp.json, sinon enregistre-le dans ton client) ; compétence (.claude/skills ou .github/skills) ; agents (.claude/agents ou .github/agents : agent principal et 6 rôles) ; les 12 fichiers knowledge/ dans ta base de connaissances si tu en as une ; plugins = gabarits, prototype A2A local dans deploiement_A2A/.
-B6. Appelle keo_status et donne sa sortie brute (attendu : V15.9.2-FINALE, empreinte e66fd1b5353159b05ce84a047e0d78cbf2aea3b3a7efc47aa81c0fef460180df).
+B6. Appelle keo_status et donne sa sortie brute (attendu : V15.9.2-FINALE, empreinte 781d7e204effcbec62d11e503abd666915a54918d70b7200ce3913dcc6b16f90).
 B7. Interdit : commit, push, modification du dépôt, clé ou secret, donnée personnelle.
 
 RAPPORT FINAL (les deux voies)
@@ -54,10 +54,10 @@ ChatGPT, Claude, Gemini, Copilot, Perplexity, Grok, Mistral, DeepSeek, Qwen et l
 
 ```text
 KEO:ACTIVER — Installation depuis GitHub, en lecture seule. Ne simule rien.
-1. Ouvre https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md (maître KEO-UDVI-EBP V15.9.2-FINALE, 191 916 octets). Si tu ne peux pas l'ouvrir, dis-le en une ligne et arrête-toi : n'invente aucun contenu.
-2. Si tu peux calculer un SHA-256, donne celui du fichier brut (attendu : 96162e0e415c310c92af7062db05a1599b5a230e713c688c90352f6bea4f52b8). Sinon écris [NON VÉRIFIÉ].
+1. Ouvre https://raw.githubusercontent.com/av974/keo-udvi-ebp/main/keo-udvi-ebp.md (maître KEO-UDVI-EBP V15.9.2-FINALE, 191 917 octets). Si tu ne peux pas l'ouvrir, dis-le en une ligne et arrête-toi : n'invente aucun contenu.
+2. Si tu peux calculer un SHA-256, donne celui du fichier brut (attendu : 65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3). Sinon écris [NON VÉRIFIÉ].
 3. Applique le noyau §1 et les règles du maître pour toute la suite de cette conversation, dans les limites de ta plateforme.
-4. Le pack complet est l'archive https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip (SHA-256 1343bf18756ec4831eefb41460096f30fcf902adfbc5f41b26d1a7fe08a889ba). Elle contient 6 paquets : maître, compétence, instructions personnalisées, mémoire (12 connaissances), agent (workflows, orchestration) et plugins (A2A, MCP). Si tu peux la télécharger et l'extraire, liste les 6 ZIP internes ; sinon écris [INDISPONIBLE ICI].
+4. Le pack complet est l'archive https://raw.githubusercontent.com/av974/KEO-UDVI-EBP-ARCHIVE/main/iZqojhNDhmHpdXZN.zip (SHA-256 ef65cd45e6859f6d2e96f6932d3e6fc3f72b5b3c7fdb6342231f13d4e989788c). Elle contient 6 paquets : maître, compétence, instructions personnalisées, mémoire (12 connaissances), agent (workflows, orchestration) et plugins (A2A, MCP). Si tu peux la télécharger et l'extraire, liste les 6 ZIP internes ; sinon écris [INDISPONIBLE ICI].
 5. Pour chacun des 6 paquets, dis exactement ce que je dois faire sur TA plateforme pour l'installer durablement (quel réglage, quel fichier coller ou joindre), ou « non applicable ici ». Ne prétends pas l'avoir installé toi-même.
 6. Termine par : ce que tu as réellement lu, ce que tu appliques maintenant, et la limite décisive.
 ```
@@ -69,7 +69,7 @@ Claude Code, Codex, agent cloud Copilot, Cursor, Gemini CLI, Manus et les autres
 ```text
 KEO:ACTIVER — Installe le pack KEO-UDVI-EBP V15.9.2-FINALE depuis GitHub. Ne simule rien : si une commande échoue, donne l'erreur exacte.
 1. git clone https://github.com/av974/KEO-UDVI-EBP-ARCHIVE && cd KEO-UDVI-EBP-ARCHIVE
-2. sha256sum iZqojhNDhmHpdXZN.zip : il faut 1343bf18756ec4831eefb41460096f30fcf902adfbc5f41b26d1a7fe08a889ba, sinon arrête-toi.
+2. sha256sum iZqojhNDhmHpdXZN.zip : il faut ef65cd45e6859f6d2e96f6932d3e6fc3f72b5b3c7fdb6342231f13d4e989788c, sinon arrête-toi.
 3. Crée un environnement virtuel Python, installes-y pyyaml, puis lance python .github/keo-ci/verifier_keo.py (attendu : 22/22). Donne la sortie brute.
 4. Extrais les 6 paquets HORS du dépôt, jamais dedans : unzip iZqojhNDhmHpdXZN.zip -d ~/keo/pack, puis chaque ZIP interne dans ~/keo/pack/<nom>/.
 5. Installe pour ton outil, sans dupliquer ce qui est déjà déclaré :
@@ -79,7 +79,7 @@ KEO:ACTIVER — Installe le pack KEO-UDVI-EBP V15.9.2-FINALE depuis GitHub. Ne s
    - agents : .claude/agents ou .github/agents (agent principal et 6 rôles d'orchestration) ;
    - mémoire : les 12 fichiers knowledge/ du paquet mémoire dans ta base de connaissances, si ton outil en a une ;
    - plugins : gabarits seulement ; le prototype A2A local est dans deploiement_A2A/.
-6. Appelle l'outil keo_status et donne sa sortie brute (attendu : V15.9.2-FINALE, empreinte e66fd1b5353159b05ce84a047e0d78cbf2aea3b3a7efc47aa81c0fef460180df).
+6. Appelle l'outil keo_status et donne sa sortie brute (attendu : V15.9.2-FINALE, empreinte 781d7e204effcbec62d11e503abd666915a54918d70b7200ce3913dcc6b16f90).
 7. Rapport : pour chacun des 6 paquets, installé / non applicable / échec, avec la preuve.
 Interdit : commit, push, modification du dépôt, clé ou secret, donnée personnelle.
 ```

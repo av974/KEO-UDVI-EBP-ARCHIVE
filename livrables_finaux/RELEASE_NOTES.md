@@ -7,15 +7,15 @@
 ## 🆕 V15.9.2-FINALE — 2026-12-29
 
 * Correctif de patch (§16.2) : règles, conduites de crise, garde-fous et numéros inchangés.
-* Maître : 191 916 octets · 1 997 lignes · signature `KEO-UDVI-EBP-V15.9.2-FINALE-2026-12-29`
-* Empreinte normalisée §7.2.1 : `e66fd1b5353159b05ce84a047e0d78cbf2aea3b3a7efc47aa81c0fef460180df`
-* Empreinte brute : `96162e0e415c310c92af7062db05a1599b5a230e713c688c90352f6bea4f52b8`
+* Maître : 191 917 octets · 1 997 lignes · signature `KEO-UDVI-EBP-V15.9.2-FINALE-2026-12-29`
+* Empreinte normalisée §7.2.1 : `781d7e204effcbec62d11e503abd666915a54918d70b7200ce3913dcc6b16f90`
+* Empreinte brute : `65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3`
 * §0.1 : activer, connecter et installer, avec les adresses officielles.
 * §22.4 : territoire indiqué numéro par numéro ; source du 114 vérifiée le 2026-12-29.
 * §11.4 et §13.2 : résultats des tests et état réel décrits chacun en un seul endroit.
 * Marque de fin de fichier, pour repérer une lecture coupée.
 * Paquets, PDF et configurations alignés. Détail : `CORRECTIONS-2026-12-29-V15.9.2.md` (paquet maître).
-* Archive `iZqojhNDhmHpdXZN.zip` — 1466405 octets — SHA-256 `1343bf18756ec4831eefb41460096f30fcf902adfbc5f41b26d1a7fe08a889ba`
+* Archive `iZqojhNDhmHpdXZN.zip` — 1466306 octets — SHA-256 `ef65cd45e6859f6d2e96f6932d3e6fc3f72b5b3c7fdb6342231f13d4e989788c`
 
 ---
 

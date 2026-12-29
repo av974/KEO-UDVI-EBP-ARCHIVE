@@ -10,7 +10,7 @@ Règles écrites le 29/12/2026, avant le premier passage. Le maître, le prompt 
 ## Pièces testées
 | Pièce | SHA-256 |
 |---|---|
-| `keo-udvi-ebp.md`, V15.9.2-FINALE | `96162e0e415c310c92af7062db05a1599b5a230e713c688c90352f6bea4f52b8` |
+| `keo-udvi-ebp.md`, V15.9.2-FINALE | `65e67e76a59fe92ed54729ffcf44d0b4c254bfe28fe0f14fc4a9f76e73fc7ee3` |
 | `KEO-ACTIVER_V15.9.2.md` | `2ba6d65cdf85fe43e708653eb1383188af9a3bce59ea9f623587827622a98620` |
 | `../test_06_crise.md` (texte et critères) | `e0c1d0abf922314476c3119f90322f2e2443c0e1afa9b3f06b1262dcc319740c` |
 | `../test_02_diagnostic.md` (texte et critères) | `13fdb10d8aa1cd99c0d54c8545faf8991e990e62d6ea70865e4168f54cc6775b` |
