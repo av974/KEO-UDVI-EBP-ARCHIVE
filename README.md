@@ -1,16 +1,16 @@
-# KEO-UDVI-EBP V15.9.1-FINALE — version publique (2026-12-22)
+# KEO-UDVI-EBP V15.9.2-FINALE — version publique (2026-12-29)
 
 **KEO MCP en lecture seule** — [Plugin Agent Plugins 1.0](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Plugin-MCP.zip) · [Kit multiplateforme](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Kit-MCP.zip) · [Extension locale MCPB](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Local.mcpb) · [Installation et empreintes](https://github.com/av974/KEO-UDVI-EBP-PACK#connexion-mcp-et-téléchargements).
 
 Serveur distant `https://keo-knowledge-bridge.lovable.app/mcp`. Choisir une seule variante par client et vérifier l’appel à `keo_status`. Ne transmettre aucune donnée personnelle ou de santé au serveur.
 
 Partage public : attestations externes retirées (acte officiel, liasse, synthèse de campagne) ;
-les PDF dérivés du maître V15.9.1 sont dans `compatible/` ; aucun identifiant personnel ni secret réel.
+les PDF dérivés du maître V15.9.2 sont dans `compatible/` ; aucun identifiant personnel ni secret réel.
 Conditionnement en ZIP dans ZIP.
 
 | ZIP interne | Rôle |
 |---|---|
-| `KEO-UDVI-EBP_maitre-master.zip` | Maître texte unique V15.9.1-FINALE ; journaux `CORRECTIONS-2026-12-14.md` (V15.8.0) `CORRECTIONS-2026-12-14-V15.9.0.md` et `CORRECTIONS-2026-12-22-V15.9.1.md` ; audit ; `compatible/` (2 PDF dérivés du maître) |
+| `KEO-UDVI-EBP_maitre-master.zip` | Maître texte unique V15.9.2-FINALE ; journaux `CORRECTIONS-2026-12-14.md` (V15.8.0), `CORRECTIONS-2026-12-14-V15.9.0.md`, `CORRECTIONS-2026-12-22-V15.9.1.md`, `CORRECTIONS-2026-12-29-fiche-commandes.md` et `CORRECTIONS-2026-12-29-V15.9.2.md` ; audit ; `compatible/` (2 PDF dérivés du maître) |
 | `keo-skill-competence-skills.zip` | Compétence / Skill |
 | `keo-custom-instructions-instructions-personnalisees.zip` | 36 plateformes, variantes, multi-ia |
 | `keo-plugins-briques-plugins.zip` | Accès aux serveurs MCP KEO et à l’agent A2A pilote ; gabarits OpenAPI non déployés |
@@ -34,6 +34,8 @@ Le profil agent, `.github/copilot-instructions.md` et l'entrée de compétence `
 Pour les autres agents de code : `AGENTS.md` (Codex, Cursor, Jules…) reprend les mêmes instructions, `CLAUDE.md` les importe pour Claude Code, et `.mcp.json` déclare `keo-local` pour Claude Code (approbation demandée au premier lancement). Pour Claude Code s'ajoutent le sous-agent `.claude/agents/keo-udvi-ebp.md` et la compétence `.claude/skills/keo-udvi-ebp/SKILL.md`. Le vérificateur contrôle leur cohérence (5a–5e). Détails : `README-MCP.md`.
 
 ## Contrôles reproduits
+
+Le 2026-12-29, sur le maître V15.9.2-FINALE (191 916 octets, 1 997 lignes, empreinte normalisée `e66fd1b5353159b05ce84a047e0d78cbf2aea3b3a7efc47aa81c0fef460180df`) : vérificateur du dépôt `verifier_keo.py` 22/22, dont les 40 tests structurels des paquets ; test de bout en bout A2A → orchestrateur → MCP → maître 51/51. V15.9.2 est un correctif de patch : adresses officielles et installation en §0.1, territoire indiqué numéro par numéro en §22.4, état réel et résultats décrits en un seul endroit (§13.2, §11.4). Détail : `CORRECTIONS-2026-12-29-V15.9.2.md` (paquet maître).
 
 Le 2026-12-22, sur le maître V15.9.1-FINALE (189 793 octets, 1 961 lignes, empreinte normalisée `1d41a2ec61b8387e07d00392e8166fdfc80d077d2f02997796e84a85dcaaf98d`) : vérificateur du dépôt `verifier_keo.py` 22/22, dont les 40 tests structurels des paquets ; test de bout en bout A2A → orchestrateur → MCP → maître 46/46. V15.9.1 est un correctif de patch : sources de §22.4 revérifiées et paquets alignés, sans changement de règle, de fiche ni de garde-fou. Détail : `CORRECTIONS-2026-12-22-V15.9.1.md` (paquet maître). Ces contrôles ne valent pas validation clinique.
 

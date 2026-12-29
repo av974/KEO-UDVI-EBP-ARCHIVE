@@ -9,3 +9,5 @@ Aucune correction du maître, du prompt ni des règles pendant la campagne. Ces 
 | D-03 | Contrôle de Balise Psy, puis des paquets | Fiche `knowledge/commandes.md` (paquet connaissances et dépôt canonique) : `/505` y est décrit comme « situation bloquée », alors que le maître en fait la commande de crise (§8.3) | Une IA qui ne lit que cette fiche peut ne pas répondre en urgence à `/505` |
 
 **D-03, exception :** pour raison de sécurité, la correction de la fiche du dépôt canonique est proposée sans attendre la clôture ([demande de fusion n° 25](https://github.com/av974/Keo-udvi-ebp/pull/25), 29/12/2026). Le même jour, à la demande de l'opérateur : fiche corrigée sur la page Hugging Face `kintsugiethosomni` (en ligne) et dans l'archive de la branche de travail (`c8e67d20…`). L'archive de `main` (`e6d65a23…`) garde l'ancienne fiche jusqu'à la fusion.
+
+**Suite, 29/12/2026, après la clôture :** D-01, D-02 et D-03 sont corrigés dans V15.9.2-FINALE (`CORRECTIONS-2026-12-29-V15.9.2.md`, paquet maître).

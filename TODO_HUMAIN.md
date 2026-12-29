@@ -23,7 +23,7 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 
 - [ ] **Activer KEO dans les outils restants** (fichiers d'activation ajoutés au dépôt le 14/12/2026) :
   → Claude Code : ouvrir le dépôt, lancer `claude`, approuver le serveur `keo-local` (`.mcp.json`). Fait et vérifié le 14/12/2026 dans la session cloud : appel natif de `keo_status` conforme.
-  → claude.ai : Réglages → Instructions : remplacer l'ancien bloc V15.7.4 par `platforms/claude/instructions-for-claude.txt` V15.9.1 (paquet instructions de l'archive). Bloc V15.9.0 collé le 14/12/2026, à remplacer par le bloc V15.9.1 (rapporté, non vérifié depuis le dépôt) ; à confirmer dans une nouvelle conversation.
+  → claude.ai : Réglages → Instructions : remplacer l'ancien bloc V15.7.4 par `platforms/claude/instructions-for-claude.txt` V15.9.2 (paquet instructions de l'archive). Bloc V15.9.0 collé le 14/12/2026, à remplacer par le bloc V15.9.2 (rapporté, non vérifié depuis le dépôt) ; à confirmer dans une nouvelle conversation.
   → Agent cloud Copilot (optionnel) : Settings du dépôt → Copilot → Coding agent → MCP configuration, pour exposer `keo-local` aussi hors du profil `keo-udvi-ebp`.
   → Codex, Cursor, Jules : `AGENTS.md` est lu automatiquement ; enregistrer le serveur MCP dans chaque client si besoin.
 
@@ -33,7 +33,7 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
 
 - [x] **V15.9.1-FINALE préparée dans l'archive** (2026-12-22 ; journal `CORRECTIONS-2026-12-22-V15.9.1.md`, paquet maître) : corriger la date de `platforms/chatgpt/instructions-paid.txt` (2026-11-13 → date de la version) ; trancher le 3919 (horaires, §22.4 l. 1932) et sourcer le 3020 (l. 1930). Erratum consigné dans les notes de version.
 
-- [ ] **Réinstaller V15.9.1 dans chaque IA** : remplacer l'ancien fichier maître et les anciennes instructions par ceux de l'archive V15.9.1 ; vérifier l'empreinte du fichier installé (`6ba1368f…` brute).
+- [ ] **Installer V15.9.2 dans chaque IA** : remplacer l'ancien fichier maître et les anciennes instructions par ceux de l'archive V15.9.2 ; vérifier l'empreinte du fichier installé (`96162e0e…` brute).
 
 - [x] **Dépôt Copyright01 V15.9.0** : fait le 15/12/2026 à 05:34 UTC, certificat **CR-2026-99437** (code de vérification `904BF2834AFBDAE39F625832C2F64603`). Fichier déposé `Depot_Copyright_KEO_V15.9.0_2026-12-15.zip` (SHA-256 `6a79f39b96e4c8bcc69234297c9adcd9a830bb9c4d8670fad7f4d45209b5380e`, identique au pack préparé) ; il contient l'archive `iZqojhNDhmHpdXZN.zip` (`85f9ce81…`), l'instantané du dépôt au commit `a44c45e`, le kit 36 IA et une fiche de dépôt. Le certificat CR-2026-42292 reste valable pour V15.7.x. Toute version suivante (V15.9.1…) demandera un nouveau dépôt. Le certificat PDF contient des données personnelles du déposant : il est conservé hors du dépôt public.
   - Dépôts complémentaires du 15/12/2026 (import GitHub par Copyright01) :
