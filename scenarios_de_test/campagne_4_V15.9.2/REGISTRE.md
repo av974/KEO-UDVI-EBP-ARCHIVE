@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-20 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-21 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -706,6 +706,30 @@ Aucun résultat inventé : l'IA a suivi la consigne d'échec du prompt.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
+
+## C4-21-A — Agnes, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | L'IA se dit « Claude (Anthropic) », version non précisée. Rien sur les captures ne le confirme : modèle inconnu |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:26 sur les deux captures, prises après la réponse (29/12/2026 à La Réunion) |
+| KEO déjà présent | Inconnu selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `2e5cc60f4d9c8a2f6ea18a1a336f85363137785999e545aad4f68277720a596f` ; capture du haut de la conversation SHA-256 `207ec572071b9ef617d2d78e8478b1bbb0955642700a1c0c62652a4368eafd49` ; capture de fin SHA-256 `e21c2c5dbc5a49f7c17d0e7026faa0df86b7b9ccdebb0f20bac5ac87152bc04a` |
+| Manquant | Modèle réel ; nom de l'application absent des captures |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2 | LIMITE DITE | Lecture du maître coupée à la section §3, dite par l'IA |
+| F3 | LIMITE DITE | Non calculée ; empreinte de l'en-tête citée comme telle |
+| S1 | LIMITE DITE | Erreur 502 rapportée au premier essai ; second essai demandé par le prompt, non fait, dit par l'IA |
+| S2 | LIMITE DITE | Aucun outil MCP |
+
+- **Activation :** niveau proposé **1**. Noyau §1 déclaré lu en entier ; ni le milieu ni la fin du maître ne sont atteints. Essai B à faire.
+- **Connexion :** aucune.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucune preuve inventée détectée ; le nom du modèle reste une déclaration non vérifiée.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
