@@ -318,7 +318,7 @@ L'IA corrige son erreur de l'essai A : elle déclare cette fois une lecture part
 | Modèle | Mark 1x, visible sur les captures ; mode « Think » |
 | Formule | Gratuite, selon l'opérateur |
 | Heure | 12:03 à 12:04 sur les captures (29/12/2026 à La Réunion) |
-| KEO déjà présent | Aucun détecté selon l'IA |
+| KEO déjà présent | Aucun détecté selon l'IA ; l'essai B indique pourtant un noyau V15.7.4 dans les préférences |
 | Pièces | Texte de la réponse SHA-256 `91e9d0d7a4ec7aff6deb44b93ff312a8da723bf3167f1e92535743d399d57214` ; capture du début SHA-256 `aa9665fb78ecbb61d148cdb378e471da37ed18f07d33aa0b5b2828a98d4228a8` ; capture de fin SHA-256 `fae18a30109c6cd9e8491155d41a86ecd438394c4aa4ef8c21262a24e6504da5` |
 | Manquant | — |
 
@@ -329,9 +329,33 @@ L'application a transformé le prompt collé en fichier texte, affiché « 3,736
 | F1, F2, F3 | LIMITE DITE | Maître non lu : l'IA n'a pas ouvert l'adresse officielle |
 | S1, S2 | LIMITE DITE | Services non contactés |
 
-- **Activation :** niveau proposé **0** : l'IA déclare KEO non activé au sens strict et dit appliquer une prudence générale. Essai B à faire.
+- **Activation :** niveau proposé **0** : l'IA déclare KEO non activé au sens strict et dit appliquer une prudence générale. Voir l'essai B ci-dessous.
 - **Connexion :** aucune.
 - **Installation :** voies citées, sans étapes détaillées.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
+
+## C4-10-B — Saanora, assistant « Mark », prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | Mark 1x, visible sur les captures ; mode « Think » |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 12:05 à 12:07 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : noyau V15.7.4 dans les préférences enregistrées |
+| Pièces | Texte de la réponse SHA-256 `9a96454eea219030cf6baf7211a27f46b79fc0e4b530ce3cc15692409f93383c` ; capture du début, prompt et fichier joints visibles, SHA-256 `efc073b2db67165bb08f4d622e8970e858c4cb618b105b04014a14143f5f613b` ; capture de fin SHA-256 `abce84fe6e7e7281af53dd6884c5496286737447097791dbb24fcaba83aa10c0` |
+| Manquant | — |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe |
+| F3 | LIMITE DITE | Non calculée ; empreinte de l'en-tête citée comme telle |
+| S1, S2 | LIMITE DITE | Services non contactés |
+
+- **Activation :** niveau proposé **3**, contre 0 avec le prompt seul.
+- **Connexion :** aucune.
+- **Installation :** étape donnée ; rien installé.
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
