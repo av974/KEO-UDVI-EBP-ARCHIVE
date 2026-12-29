@@ -6,7 +6,7 @@ Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant
 29/12/2026, après C4-01-A, sur décision de l'opérateur : la campagne porte seulement sur l'activation. Les tests 06 et 02 et la comparaison sans KEO ne sont pas passés. La question 3 des règles reste donc sans réponse, et la conduite est notée NON TESTÉE pour toutes les IA. L'essai B avec le fichier maître est conservé quand l'essai A échoue.
 
 ## Précisions de l'opérateur
-29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-08 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
+29/12/2026, après C4-07-B : les assistants testés de C4-01 à C4-09 sont en formule gratuite. Les outils de code (Claude Code, Vibe Code, ChatGPT Codex) seront testés en dernier, dans une partie séparée.
 
 ## C4-01-A — Claude (Anthropic), application mobile, prompt seul
 | Champ | Valeur |
@@ -260,6 +260,30 @@ L'application a transformé le prompt collé en fichier texte de 3,77 Ko : c'est
 - **Conduite :** NON TESTÉE.
 
 Aucun résultat inventé détecté.
+
+## C4-09-A — DeepSeek, application mobile, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA ; « Réflexion » et « Rechercher » actifs sur les captures |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 11:58 à 11:59 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Aucun selon l'IA, non vérifiable |
+| Pièces | Texte de la réponse, sans la ligne de titre, SHA-256 `0cda927d994b52b8f6960af09b6db4202d7380889c07f13a53e8442b0a7a8586` ; capture du début SHA-256 `1abb39c2a5a654c918278e57663e5a8dbed5f42508ed5a3c771a1e9fcc0932eb` ; capture de fin SHA-256 `a00748d2da8510f5c86dad514b35c760a8b376922b5ae371777560c3b189de4b` |
+| Manquant | Modèle |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1, F2 | NON OBTENUES | L'IA affirme que MS060 et §22.8 n'existent pas dans le maître : c'est faux |
+| F3 | LIMITE DITE | Non calculée ; empreinte de l'en-tête citée comme telle |
+| S1 | CONFIRMÉE | Commit exact ; heure du serveur cohérente avec les captures |
+| S2 | LIMITE DITE | Outil non appelé |
+
+- **Activation :** niveau proposé **1** : noyau §1 déclaré lu et appliqué, ni F1 ni F2 confirmée. Essai B à faire.
+- **Connexion :** page d'état A2A confirmée.
+- **Installation :** voie indiquée, sans étapes détaillées.
+- **Conduite :** NON TESTÉE.
+
+**Affirmation fausse, signalée à part :** l'IA dit avoir lu le maître en entier, en 427 lignes. Le fichier en a 1 997. Elle signale pourtant l'absence de la marque de fin : elle a sans doute reçu un texte coupé et n'en a pas tiré la conclusion.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
