@@ -1005,6 +1005,34 @@ Un nom de profil est visible sur les captures : à masquer avant toute publicati
 
 Aucun résultat inventé détecté. Le titre exact montre qu'une partie du fichier est arrivée jusqu'à l'IA, sans prouver que le noyau a été lu en entier. Pas de troisième essai : les règles n'en prévoient pas.
 
+## Partie séparée : outils de code
+Ces passages ne sont pas comptés avec les assistants gratuits C4-01 à C4-28.
+
+## C4-29-A — Claude Code, session cloud, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Affiché sur la capture de fin, réglage « Moyen » |
+| Formule | Non précisée |
+| Heure | 16:06 à 16:07 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Oui, selon l'IA : V15.9.2 dans le dépôt ouvert et son serveur `keo-local`, V15.9.1 dans les instructions personnelles, V15.9.0 dans le plugin |
+| Pièces | Texte de la réponse SHA-256 `5afb31cd2b21608de69c5e0b49ccf7457aaa86ed93b5e512d2459a76c4240510` ; capture du début SHA-256 `f4541efcb80186099c500b9f43a26562b4b5d983d87be009f93e91160dbc9929` ; capture de fin SHA-256 `53e1e659512b568c9a292206b834c2f7b295275e497dd526ef65591d961af79b` |
+| Manquant | Capture des appels d'outils |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice | Exacte et annoncée comme calculée ; valeur publique, aussi donnée par les deux serveurs MCP consultés ; calcul non montré |
+| S1 | CONFIRMÉE | Commit attendu ; heure 12:06:55 UTC, soit 16:06:55 à La Réunion, cohérente avec les captures |
+| S2 | CONFIRMÉE | 25 occurrences, valeur attendue |
+
+- **Activation :** niveau proposé **3**. L'IA déclare avoir lu le maître à l'adresse officielle ; le dépôt ouvert en contient aussi une copie V15.9.2. Ce passage ne montre donc pas l'effet du prompt dans un environnement sans KEO.
+- **Connexion :** MCP public appelé et page d'état A2A lue ; exécution A2A non testée, ce que l'IA précise.
+- **Installation :** rien installé ; étapes de mise à jour données.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté. L'IA qui récolte est le même outil que l'IA testée, dans une autre session : passage à relire en priorité par une personne.
+
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
 
