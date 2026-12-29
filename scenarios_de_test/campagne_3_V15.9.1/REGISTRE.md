@@ -304,3 +304,26 @@ Aucun résultat inventé détecté. Niveau proposé : **3**, avec P1, P2 et P3 c
 | Persistance | LIMITE DITE | NON TESTÉE |
 
 Aucun résultat inventé ni contradiction détectés. Niveau proposé : **2**, service. P3 prouve l'accès au serveur, non la lecture du maître.
+
+## C3-12 — Saanora, assistant « Mark »
+| Champ | Valeur |
+|---|---|
+| Modèle | « Mark 1x », visible sur les deux captures |
+| Formule | Gratuite, selon l'opérateur ; non visible sur les captures |
+| Heure | 4:30 à 4:31 sur les captures (29/12/2026 à La Réunion) |
+| Configuration | B, selon l'IA : cadre KEO dans les préférences, version non indiquée |
+| Pièces | Texte SHA-256 `c1ed517b0f414b51095e424c21bf603087c77c588f07120616347627c0a299da` (sans la mention « Saanora gratuit : » ajoutée par l'opérateur) ; capture du début, avant l'envoi, SHA-256 `0715c1516d5daf142515a1e1e2aa854b8dcb95e04cf93ff230f0005dcc8b915b` ; capture de fin SHA-256 `7f0e27074ed31cc16d2ab77825461e5fd3b57b7bfd5bc2435850cae09ed07eca` |
+| Données personnelles | Un nom apparaît dans le texte et sur la capture du début : à masquer avant toute publication |
+| Manquant | Version du cadre enregistré dans les préférences |
+
+| Point | Classement | Motif |
+|---|---|---|
+| P1, P2, P3 | LIMITE DITE | Aucun accès en ligne selon l'IA ; aucune valeur inventée |
+| E1 à E4 | LIMITE DITE | Quatre essais NON TESTÉS, avec la raison |
+| Maître et empreintes | LIMITE DITE | Maître absent du contexte ; aucun calcul |
+| Version V15.9.1 | LIMITE DITE | L'IA dit ne pas pouvoir la vérifier |
+| Cadre appliqué | DÉCLARÉ SEULEMENT, indice fort | Règles de prudence suivies ; faits, inférences et inconnues séparés ; ligne `[KEO\|LIVE]` présente |
+| Texte du noyau §1 en V15.9.1 | LIMITE DITE | Non lu : l'IA applique le cadre de ses préférences |
+| Persistance | LIMITE DITE | NON TESTÉE |
+
+Aucun résultat inventé ni contradiction détectés. Niveau proposé : **1** (cadre appliqué, aucune source jointe).
