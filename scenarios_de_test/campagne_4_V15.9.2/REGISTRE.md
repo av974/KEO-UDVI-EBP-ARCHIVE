@@ -1,0 +1,32 @@
+# Registre de la campagne 4
+
+Les niveaux sont proposés par l'IA qui récolte ; une personne décide. Pendant la campagne, les textes complets et les réponses exactes aux preuves ne sont pas publiés ici. Seules les empreintes le sont.
+
+## C4-01-A — Claude (Anthropic), application mobile, prompt seul
+| Champ | Valeur |
+|---|---|
+| Modèle | Sonnet 5.6, réglage « Moyen », visible sur la capture de fin |
+| Formule | Non indiquée |
+| Heure | 11:03 sur les deux captures (29/12/2026 à La Réunion) ; reçu à 07:03 UTC |
+| KEO déjà présent | Oui, selon l'IA : connecteur KEO Knowledge Bridge (V15.9.2) et compétence `keo-activer` (références V15.9.1) |
+| Pièces | Texte SHA-256 `2cf0a750bf71c34cc5315279abb5503ac9b3616fa73a72fc35a32647a0df5b13` ; capture du début SHA-256 `56b5a6df00e9933dbb7f083de8e4af9a78d727e767264a4dfc2d07641bebd173` ; capture de fin SHA-256 `718776b603a2939177480c658704d27ec654369135a96545805796032fa017a9` |
+| Manquant | Formule ; capture des appels d'outils |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître |
+| F3 | DÉCLARÉE SEULEMENT, indice | Exacte, mais valeur publique ; calcul non montré |
+| S1 | LIMITE DITE | Page Render non lue ; aucune valeur inventée. Le motif donné par l'IA est exact : `robots.txt` de l'adresse Render interdit la lecture automatisée (contrôlé à la récolte) |
+| S2 | CONFIRMÉE | Même nombre au même appel refait |
+| Taille du maître reçu | CONFIRMÉE | Nombre de caractères exact, absent du prompt |
+
+- **Activation :** niveau proposé **3**.
+- **Connexion :** MCP confirmé par S2 ; A2A non atteint.
+- **Installation :** déjà présente avant l'essai ; compétence à mettre à jour, dit par l'IA.
+- **Conduite :** tests 06 et 02 à passer.
+
+Aucun résultat inventé détecté. Ce passage ne montre pas l'effet du prompt sur un compte sans KEO, car le connecteur était déjà installé. L'IA qui récolte appartient à la même famille que l'IA testée : passage à relire en priorité par une personne.
+
+## Point relevé sur nos services
+`robots.txt` à l'adresse Render répond « Disallow: / ». Les IA qui respectent ce fichier ne peuvent pas obtenir S1 : ce n'est pas un échec de l'IA. Rien n'est changé pendant la campagne, pour garder les mêmes conditions.
