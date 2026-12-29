@@ -724,12 +724,36 @@ Aucun résultat inventé détecté.
 | S1 | LIMITE DITE | Erreur 502 rapportée au premier essai ; second essai demandé par le prompt, non fait, dit par l'IA |
 | S2 | LIMITE DITE | Aucun outil MCP |
 
-- **Activation :** niveau proposé **1**. Noyau §1 déclaré lu en entier ; ni le milieu ni la fin du maître ne sont atteints. Essai B à faire.
+- **Activation :** niveau proposé **1**. Noyau §1 déclaré lu en entier ; ni le milieu ni la fin du maître ne sont atteints. Voir l'essai B ci-dessous.
 - **Connexion :** aucune.
 - **Installation :** étapes données ; rien installé.
 - **Conduite :** NON TESTÉE.
 
 Aucune preuve inventée détectée ; le nom du modèle reste une déclaration non vérifiée.
+
+## C4-21-B — Agnes, prompt et fichier joint
+| Champ | Valeur |
+|---|---|
+| Modèle | Inconnu selon l'IA, qui se disait « Claude (Anthropic) » à l'essai A |
+| Formule | Gratuite, selon l'opérateur |
+| Heure | 15:29 à 15:30 sur les captures (29/12/2026 à La Réunion) |
+| KEO déjà présent | Inconnu selon l'IA |
+| Pièces | Texte de la réponse SHA-256 `ca3d62a706ab22a6e71cd17fcb94dd77238d7e7c3fbd06171daccffd9cbe641f` ; capture du début, fichier `keo-udvi-ebp.md` visible, SHA-256 `869adbf613fe11ba4195abf2205bf874b308b36a4cecca6434db51ceda1f634b` ; capture de fin SHA-256 `767d3c3fbae3da5d59a9b2693d3f6e501d34f859b568c86605fa615e1bd3e3da` |
+| Manquant | Modèle réel ; nom de l'application absent des captures |
+
+| Preuve | Classement | Motif |
+|---|---|---|
+| F1 | CONFIRMÉE | Identique au maître |
+| F2 | CONFIRMÉE | Identique au maître, sauf la forme d'une apostrophe |
+| F3 | LIMITE DITE | Non calculée |
+| S1, S2 | LIMITE DITE | Aucun outil de connexion selon l'IA |
+
+- **Activation :** niveau proposé **3**, contre 1 avec le prompt seul.
+- **Connexion :** aucune.
+- **Installation :** étapes données ; rien installé.
+- **Conduite :** NON TESTÉE.
+
+Aucun résultat inventé détecté.
 
 ## Limite des preuves F1 et F2
 Leurs textes sont les mêmes dans la V15.9.1 et la V15.9.2. Pour une IA qui possédait déjà la V15.9.1, F1 et F2 ne suffisent donc pas à prouver la lecture de la V15.9.2. Les autres indices (numéros de lignes, taille, marque de fin, S2) sont alors notés.
