@@ -24,6 +24,8 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check "pyyaml==6.0.2"
       - name: Tests des outils MCP ciblés
         run: python3 -B .github/keo-mcp/test_keo_mcp_server.py
+      - name: Tests du point d'accès MCP Vercel
+        run: python3 -B .github/keo-mcp/test_vercel_mcp.py
       - name: Contrôles KEO-UDVI-EBP
         run: python3 .github/keo-ci/verifier_keo.py
 
