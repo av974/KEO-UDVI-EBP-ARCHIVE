@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEO-UDVI-EBP — serveur de fiches</title>
+<meta name="description" content="Connecteur MCP gratuit, en lecture seule, pour lire les fiches KEO-UDVI-EBP dans une IA.">
+<style>
+:root{color-scheme:light dark;--f:#fff;--t:#17212b;--c:#f1f5f8;--l:#075985;--b:#cbd5e1}
+@media(prefers-color-scheme:dark){:root{--f:#0f1720;--t:#e8eef4;--c:#1a2530;--l:#7dd3fc;--b:#3b4a5a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:var(--t);font:1.06rem/1.6 system-ui,sans-serif}
+main,footer{max-width:44rem;margin:auto;padding:1.5rem 1.1rem}
+h1{font-size:1.7rem;line-height:1.25}h2{font-size:1.2rem;margin-top:2rem}
+a{color:var(--l)}
+.box{background:var(--c);border:1px solid var(--b);border-radius:.7rem;padding:1rem}
+code{display:block;font-size:1rem;overflow-wrap:anywhere;margin-bottom:.8rem}
+button{font:inherit;font-weight:600;min-height:44px;padding:.5rem 1.1rem;border:0;border-radius:.5rem;background:var(--l);color:var(--f);cursor:pointer}
+:focus-visible{outline:3px solid var(--l);outline-offset:3px}
+footer{border-top:1px solid var(--b);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<h1>KEO-UDVI-EBP : les fiches dans votre IA</h1>
+<p>Cette adresse permet à une IA de lire le texte maître et les fiches KEO, version V15.9.2-FINALE. C’est gratuit, sans compte et en lecture seule.</p>
+<div class="box">
+<strong>Adresse du connecteur</strong>
+<code id="adresse">/mcp</code>
+<button type="button" id="copier">Copier l’adresse</button>
+<span id="etat" role="status"></span>
+</div>
+<h2>Comment l’utiliser</h2>
+<ol>
+<li>Dans votre IA, ouvrez les réglages des connecteurs.</li>
+<li>Ajoutez un connecteur personnalisé, aussi appelé « serveur MCP ».</li>
+<li>Collez l’adresse, sans clé ni mot de passe.</li>
+<li>Dans une conversation, écrivez : « Utilise keo_status ».</li>
+</ol>
+<p>Votre IA n’a pas de connecteur ? Utilisez le <a href="https://av974.github.io/Keo-udvi-ebp-site/installer/">guide d’installation</a>.</p>
+<h2>Ce que ce serveur ne fait pas</h2>
+<p>Il ne répond pas aux personnes en détresse et ne pose aucun diagnostic. Il ne remplace pas un professionnel. KEO n’a aucune certification clinique.</p>
+<p><strong>En danger immédiat, contactez les secours de l’endroit où vous êtes.</strong></p>
+<h2>Vos données</h2>
+<p>Le serveur KEO n’enregistre pas le contenu des demandes. L’hébergeur peut traiter des données techniques, comme l’adresse IP. N’envoyez jamais de nom ni d’information médicale dans une recherche.</p>
+</main>
+<footer>
+<p>Éditeur : Andy Virin, <a href="mailto:keo.manicotti012@passinbox.com">keo.manicotti012@passinbox.com</a>.<br>
+Hébergeur : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
+<p><a href="https://av974.github.io/Keo-udvi-ebp-site/">Site KEO</a> · <a href="https://av974.github.io/Keo-udvi-ebp-site/mentions-legales/">Mentions légales</a> · <a href="https://github.com/av974/KEO-UDVI-EBP-ARCHIVE">Code source</a> · Licence CC BY-NC-SA 4.0</p>
+</footer>
+<script>
+const a=document.getElementById("adresse"),e=document.getElementById("etat");
+a.textContent=location.origin+"/mcp";
+document.getElementById("copier").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(a.textContent);e.textContent=" Adresse copiée."}
+  catch{e.textContent=" Copie impossible : sélectionnez l’adresse à la main."}
+});
+</script>
+</body>
+</html>

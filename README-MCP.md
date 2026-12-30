@@ -107,6 +107,15 @@ Les numéros hors plage ou les sections manquantes produisent une erreur
 explicite. `keo_status` compare l'empreinte normalisée calculée à celle de
 l'en-tête ; une divergence produit une erreur.
 
+## Version en ligne (Vercel)
+
+`api/mcp.py` expose les mêmes outils par HTTP, à l'adresse `/mcp`, et `public/index.html`
+sert de page d'accueil. Les fiches sont lues dans le ZIP d'archive du dépôt : rien n'est
+recopié. Réglages : `vercel.json`. Aucune clé ni variable n'est nécessaire. En ligne,
+`local_sha256` n'accepte que les chemins donnés par `keo_list`.
+
+Test : `python3 -B .github/keo-mcp/test_vercel_mcp.py`
+
 ## Limites
 
 Le serveur est **en lecture seule** : il ne modifie ni n'active les instructions
