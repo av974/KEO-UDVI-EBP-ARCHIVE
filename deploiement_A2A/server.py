@@ -85,7 +85,7 @@ def _url_publique(env=os.environ):
 
 
 PUBLIC_URL = _url_publique()
-# Bandeau des sites Balise Psy pour le pilote C3 (conditions du rôle garde-fou, 2026-12-16).
+# Bandeau des démonstrations KEO pour le pilote C3 (conditions du rôle garde-fou, 2026-12-16).
 AVERTISSEMENT = ("Outil en test. Pas un service d’urgence. Réponses possiblement incomplètes. "
                  "Français et anglais seulement. Aucune validation clinique. "
                  "En danger immédiat, contacte les secours locaux.")
@@ -105,7 +105,7 @@ AGENT_CARD = AgentCard(
     name="keo-udvi-ebp-coordinator",
     description=("Agent KEO-UDVI-EBP V15.9.2-FINALE (prototype) : routage méthodologique, "
                  "fiches PSY/MS lues dans le maître via MCP, orientation de crise non substitutive "
-                 "par le module de crise C3 (le même que les sites Balise Psy). "
+                 "par le module de crise C3 (le même que les démonstrations KEO). "
                  "Aucun diagnostic, aucune prescription. Régime URGENCE toujours par règles ; "
                  "rédaction par modèle d'IA en option, désactivée par défaut. " + AVERTISSEMENT),
     version="0.3.0",
