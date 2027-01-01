@@ -1,2 +1,2 @@
-mistralai-workflows>=3.10
+mistralai-workflows>=4.5.0
 pyyaml
