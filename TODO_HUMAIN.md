@@ -13,7 +13,8 @@ Fait depuis la dernière mise à jour :
 
 À faire, en plus des cases ouvertes plus bas :
 
-- [ ] **Relancer ou retirer les deux serveurs A2A publics** : constaté le 2027-01-02, Render répond 502 et le Space Hugging Face est en pause. Après relance, vérifier `/health`, puis lancer `deploiement_A2A/test_refus_sans_cle.py`. De préférence après la relecture du module de crise C3 (case plus bas).
+- [x] **Serveur A2A Render relancé** (2027-01-02, commit `565377d`) : il répondait 502 ; après relance, `test_en_ligne.py` donne 11/11. La relecture du module de crise C3 reste à faire (case plus bas).
+- [ ] **Relancer ou retirer le Space Hugging Face A2A**, en pause au 2027-01-02. De préférence après la relecture du module de crise C3.
 - [ ] **Avant toute séance avec des participants** : écrit sur les responsables des données et la nécessité d'une AIPD, attestations d'assurance, documents de consentement et de séance prêts, numéros d'urgence revérifiés pour le territoire.
 - [ ] **Tester un don réel de 1 €** avec chaque moyen de paiement.
 
@@ -67,10 +68,10 @@ Fait depuis la dernière mise à jour :
   → Pour chaque déploiement institutionnel ou à enjeu : `livrables_finaux/VALIDATION_A_SIGNER.md` (cinq conditions §13.2).
   → Ne rien publier de non signé ; obtenir l'accord écrit des signataires avant toute publication ; calculer l'empreinte de la version signée.
 
-- [x] **A2A (optionnel)** : serveur réel en ligne (pilote) sur Render et Hugging Face depuis le 2026-12-16, revérifié le 2026-12-22. Hors service au 2027-01-02 (voir le point en tête de fichier).
+- [x] **A2A (optionnel)** : serveur réel en ligne (pilote) sur Render et Hugging Face depuis le 2026-12-16, revérifié le 2026-12-22. Render relancé et Hugging Face en pause au 2027-01-02 (voir le point en tête de fichier).
   → `deploiement_A2A/DEPLOIEMENT_EN_LIGNE.md` ; `livrables_finaux/A2A_ET_CLOUD_SETUP.md`, partie 2.
 
-- [ ] **Faire relire le module de crise C3 par la référente clinique**, avant tout usage réel. Le module a été mis en ligne (pilote) ; les serveurs A2A ne répondaient plus le 2027-01-02.
+- [ ] **Faire relire le module de crise C3 par la référente clinique**, avant tout usage réel. Le module est en ligne (pilote) sur Render.
   → `correctifs/2026-12-16-crise-v3/a-relire-referente.md`.
 
 - [x] **KEO activé et testé dans 31 assistants IA** (12 au 14/12/2026). Résultats dans le rapport d'évaluation interne au thème Balise Psy (hors dépôt public) : à publier seulement après la signature du dossier consolidé et avec l'accord écrit de l'association.
