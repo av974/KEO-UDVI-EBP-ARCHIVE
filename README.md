@@ -2,6 +2,8 @@
 
 **Site officiel :** [av974.github.io/Keo-udvi-ebp-site](https://av974.github.io/Keo-udvi-ebp-site/) — présentation, installation et application.
 
+**Soutenir KEO :** [faire un don](https://av974.github.io/Keo-udvi-ebp-site/soutenir/), libre et sans contrepartie. KEO reste gratuit.
+
 **KEO MCP en lecture seule** — [Plugin Agent Plugins 1.0](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Plugin-MCP.zip) · [Kit multiplateforme](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Kit-MCP.zip) · [Extension locale MCPB](https://github.com/av974/KEO-UDVI-EBP-PACK/raw/refs/heads/main/mcp/KEO-Local.mcpb) · [Installation et empreintes](https://github.com/av974/KEO-UDVI-EBP-PACK#connexion-mcp-et-téléchargements).
 
 Serveur distant `https://keo-knowledge-bridge.lovable.app/mcp`. Choisir une seule variante par client et vérifier l’appel à `keo_status`. Ne transmettre aucune donnée personnelle ou de santé au serveur.
