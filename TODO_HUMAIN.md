@@ -1,6 +1,23 @@
 # TODO humain — actions manuelles restantes (KEO-UDVI-EBP)
 
-Seules les actions impossibles à automatiser depuis Claude Code figurent ici. Mis à jour le 2026-12-14 (après la publication de V15.9.0-FINALE).
+Seules les actions impossibles à automatiser depuis Claude Code figurent ici. Mis à jour le 2027-01-02 (V15.9.2-FINALE).
+
+## Point au 2027-01-02
+
+Fait depuis la dernière mise à jour :
+
+- [x] **V15.9.2-FINALE publiée** (2026-12-29) : [Release `v15.9.2-finale`](https://github.com/av974/Keo-udvi-ebp/releases/tag/v15.9.2-finale).
+- [x] **Dépôt Copyright01 de l'archive V15.9.2** (2026-12-30) : certificat **CR-2026-63857**, cité dans `NOTICE.md` du dépôt canonique.
+- [x] **Dépendances à jour** (2027-01-02) : PR #42 (anthropic 2.25.0), #43 (uvicorn 0.58.0) et #44 (mistralai-workflows 4.5.0 au minimum) fusionnées ici ; dans `av974/Keo-udvi-ebp`, FastAPI, Uvicorn et Upload Artifact à jour, service local adapté à MCP 2.4.1. Le workflow Mistral a été testé avec un faux client, sans appel réel à Mistral.
+- [x] **Page de don en ligne** (2027-01-02) : https://av974.github.io/Keo-udvi-ebp-site/soutenir/
+
+À faire, en plus des cases ouvertes plus bas :
+
+- [ ] **Relancer ou retirer les deux serveurs A2A publics** : constaté le 2027-01-02, Render répond 502 et le Space Hugging Face est en pause. Après relance, vérifier `/health`, puis lancer `deploiement_A2A/test_refus_sans_cle.py`. De préférence après la relecture du module de crise C3 (case plus bas).
+- [ ] **Avant toute séance avec des participants** : écrit sur les responsables des données et la nécessité d'une AIPD, attestations d'assurance, documents de consentement et de séance prêts, numéros d'urgence revérifiés pour le territoire.
+- [ ] **Tester un don réel de 1 €** avec chaque moyen de paiement.
+
+## Journal et cases ouvertes
 
 - [x] **Branche `keo-archive-finalize` supprimée** (vérifié le 2026-12-14 : seules `main` et la branche de travail existent).
 
@@ -41,7 +58,7 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
     - `av974/Keo-udvi-ebp-site` : **CR-2026-49538**, 05:47 UTC, code `E38254BD5EF5FFD60D9A6E51C0B5D4C0`, SHA-256 `f4811a3fc80dc554b4dfc4a3ab82fe14ffe6335df84c9bababa9e26b1534b8d9` (10 fichiers). Déposé avant l'ajout de la page « Assistant KEO » : **refaire un dépôt du site après la fusion de cette page**.
     - Un dépôt privé complémentaire a aussi été certifié ; sa référence est conservée hors du dépôt public.
 - [x] **Site : page « Assistant d'orientation »** (PR av974/Keo-udvi-ebp-site#1, fusionnée le 15/12/2026) en ligne sur https://av974.github.io/Keo-udvi-ebp-site/assistant.html (bandeau d'urgence 15/112/3114, parties A, B et C visibles ; constaté sur captures d'écran du propriétaire, non reproduit ici). README de av974/Keo-udvi-ebp : ligne d'antériorité ajoutée (PR #3, fusionnée).
-- [ ] **Redéposer le site sur Copyright01** (le dépôt CR-2026-49538 précède la page Assistant).
+- [ ] **Redéposer le site sur Copyright01** (le dépôt CR-2026-49538 précède la page Assistant et la page de don).
 - [ ] **Tester sur téléphone** : copie du bloc KEO, parcours « urgence », recherche d'une fiche ; l'IA locale (Qwen2.5-0.5B, WebLLM) n'a encore été testée par personne.
 
 - [ ] **Faire approuver et signer le dossier institutionnel consolidé (12/12/2026) et les pièces du pilote de décembre 2026** (AIPD, actes de désignation, mandat de la référente clinique, procédure d'incident, registres, fiche fournisseur). Conditions restantes (dossier, III.9) : présidence validée statutairement puis bloc du Président signé ; originaux des cinq verrous ; revue juridique signée ; ressources territoriales revalidées ; pilote interne supervisé. D'ici là, ne pas annoncer d'affiliation ni de validation clinique.
@@ -50,10 +67,10 @@ Seules les actions impossibles à automatiser depuis Claude Code figurent ici. M
   → Pour chaque déploiement institutionnel ou à enjeu : `livrables_finaux/VALIDATION_A_SIGNER.md` (cinq conditions §13.2).
   → Ne rien publier de non signé ; obtenir l'accord écrit des signataires avant toute publication ; calculer l'empreinte de la version signée.
 
-- [x] **A2A (optionnel)** : serveur réel en ligne (pilote) sur Render et Hugging Face depuis le 2026-12-16, revérifié le 2026-12-22.
+- [x] **A2A (optionnel)** : serveur réel en ligne (pilote) sur Render et Hugging Face depuis le 2026-12-16, revérifié le 2026-12-22. Hors service au 2027-01-02 (voir le point en tête de fichier).
   → `deploiement_A2A/DEPLOIEMENT_EN_LIGNE.md` ; `livrables_finaux/A2A_ET_CLOUD_SETUP.md`, partie 2.
 
-- [ ] **Faire relire le module de crise C3 par la référente clinique**, avant tout usage réel. Le module est déjà en ligne (pilote).
+- [ ] **Faire relire le module de crise C3 par la référente clinique**, avant tout usage réel. Le module a été mis en ligne (pilote) ; les serveurs A2A ne répondaient plus le 2027-01-02.
   → `correctifs/2026-12-16-crise-v3/a-relire-referente.md`.
 
 - [x] **KEO activé et testé dans 31 assistants IA** (12 au 14/12/2026). Résultats dans le rapport d'évaluation interne au thème Balise Psy (hors dépôt public) : à publier seulement après la signature du dossier consolidé et avec l'accord écrit de l'association.
